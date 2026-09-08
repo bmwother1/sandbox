@@ -96,3 +96,48 @@ Three layers, so a draft is never lost:
 
 The tool never claims certainty it doesn't have: it shows the size of its edge,
 and tells you when the top two are a coin flip.
+
+---
+
+# Regex Machine
+
+A second single-file app lives in `regex-machine/index.html`: a regular
+expression goes in, and the finite automata that recognise it come out, drawn
+and runnable.
+
+- **Thompson's construction** builds the &epsilon;-NFA, two states per literal,
+  nothing chosen by hand.
+- **The subset construction** determinises it; the app reports how few of the
+  2^n possible subsets are actually reachable.
+- **Moore refinement** collapses that to the minimal DFA, which Myhill&ndash;Nerode
+  says is the true size of the language.
+- **Step a string through any of the three** one symbol at a time, watching the
+  active states light up, or let it play.
+- **Find every match** in a block of text &mdash; leftmost, longest,
+  non-overlapping &mdash; run by the DFA on screen.
+- **Decide whether two patterns are the same language.** A product construction
+  either exhausts every reachable pair of states or hands back the shortest
+  string that tells the two apart. That is a proof, not a sample.
+
+The alphabet is not the 1.1 million code points; it is the coarsest partition
+the pattern can actually distinguish, so `[a-z]` costs one symbol and one edge.
+
+Nothing is delegated to `RegExp`: the pattern is parsed, compiled and executed
+by the automata being displayed, which is why the drawing and the matches can
+never disagree. Backreferences and lookaround are refused with an explanation,
+because they are not regular.
+
+## Checking it
+
+`tools/verify.mjs` pulls the engine straight out of the page and cross-examines
+it against the platform's own regular expressions:
+
+```sh
+node tools/verify.mjs
+```
+
+Roughly 62,000 checks over 25 patterns and several thousand strings: every
+machine's verdict against `RegExp`, the three machines against each other, the
+minimal DFA for actual minimality, every reported match for being accepted and
+longest, equivalence witnesses for really separating the two languages, and the
+patterns that must be rejected with a position to point at.

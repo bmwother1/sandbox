@@ -1,0 +1,1517 @@
+<title>Regex Machine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* ============================================================
+   Regex Machine - tokens. Light is the base set; the two dark
+   blocks redefine values only, never introduce new ones.
+   ============================================================ */
+:root{
+  --bg:#EBEFEE; --surface:#FFFFFF; --surface-2:#F4F7F6; --sunk:#E2E8E7;
+  --line:#D3DCDA; --line-strong:#AEBDBA; --grid:#DFE6E4;
+  --text:#12201F; --muted:#546663; --faint:#7F918D;
+  --accent:#0D5C61; --accent-ink:#0A4A4E; --accent-bg:#DCEBEA; --accent-line:#9AC4C4;
+  --signal:#B31E5B; --signal-ink:#8E1748; --signal-bg:#FAE3ED; --signal-line:#E5A5C0;
+  --ok:#2C7A4E; --ok-bg:#E1F0E7; --no:#A63A2C; --no-bg:#F8E6E2;
+  --eps:#7F918D;
+  --shadow:0 1px 2px rgba(18,32,31,.05),0 10px 26px -16px rgba(18,32,31,.28);
+  --r:5px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1413; --surface:#111F1E; --surface-2:#162827; --sunk:#0D1B1A;
+  --line:#1F3634; --line-strong:#375B58; --grid:#1B302E;
+  --text:#E2ECEA; --muted:#94A8A4; --faint:#6C817D;
+  --accent:#5CBEC0; --accent-ink:#8AD6D6; --accent-bg:#0F2E2F; --accent-line:#2B5D5E;
+  --signal:#FF74A1; --signal-ink:#FFA0BF; --signal-bg:#331522; --signal-line:#6B2B43;
+  --ok:#4FB68C; --ok-bg:#102A21; --no:#E0705C; --no-bg:#2E1815;
+  --eps:#6C817D;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px -18px rgba(0,0,0,.9);
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1413; --surface:#111F1E; --surface-2:#162827; --sunk:#0D1B1A;
+  --line:#1F3634; --line-strong:#375B58; --grid:#1B302E;
+  --text:#E2ECEA; --muted:#94A8A4; --faint:#6C817D;
+  --accent:#5CBEC0; --accent-ink:#8AD6D6; --accent-bg:#0F2E2F; --accent-line:#2B5D5E;
+  --signal:#FF74A1; --signal-ink:#FFA0BF; --signal-bg:#331522; --signal-line:#6B2B43;
+  --ok:#4FB68C; --ok-bg:#102A21; --no:#E0705C; --no-bg:#2E1815;
+  --eps:#6C817D;
+  --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 28px -18px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+  font-family:'IBM Plex Serif',Georgia,'Times New Roman',serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;font-family:'IBM Plex Sans Condensed',var(--sans-fb,'Arial Narrow'),system-ui,sans-serif;
+  font-weight:600;text-wrap:balance;letter-spacing:.01em}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.m{font-family:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.lbl{font-family:'IBM Plex Sans Condensed',system-ui,sans-serif;font-size:11.5px;font-weight:600;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px 56px}
+@media (max-width:720px){.wrap{padding:0 11px 44px}}
+
+/* ---------- masthead ---------- */
+.mast{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;
+  padding:20px 0 12px;border-bottom:1px solid var(--line-strong)}
+.mast h1{font-size:27px;line-height:1;letter-spacing:.005em}
+.mast .sub{font-size:13.5px;color:var(--muted);font-style:italic;flex:1 1 260px;
+  max-width:52ch;line-height:1.35}
+.tglt{margin-left:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:5px 10px;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tglt:hover{border-color:var(--line-strong);color:var(--text)}
+
+/* ---------- layout ---------- */
+.cols{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;
+  align-items:start;margin-top:16px}
+@media (max-width:900px){.cols{grid-template-columns:1fr}}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  box-shadow:var(--shadow)}
+.panel>header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:10px 14px;border-bottom:1px solid var(--line)}
+.panel>header h2{font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent-ink)}
+.panel>header .note{font-size:12px;color:var(--faint);font-style:italic;margin-left:auto}
+.pad{padding:14px}
+.tight{padding:10px 14px 14px}
+
+/* ---------- pattern field ---------- */
+.field{display:flex;align-items:stretch;border:1px solid var(--line-strong);border-radius:var(--r);
+  background:var(--surface-2);overflow:hidden}
+.field .slash{display:flex;align-items:center;padding:0 9px;background:var(--sunk);color:var(--faint);
+  font-family:'IBM Plex Mono',monospace;font-size:17px;border-right:1px solid var(--line)}
+.field input{flex:1;min-width:0;border:0;background:transparent;padding:11px 10px;
+  font-family:'IBM Plex Mono',monospace;font-size:16px;letter-spacing:.01em}
+.field input:focus{outline:none}
+.field:focus-within{border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
+.err{margin-top:8px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--no);
+  background:var(--no-bg);border-left:2px solid var(--no);padding:7px 9px;white-space:pre-wrap}
+.caret{color:var(--no);font-weight:600}
+
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.preset{background:var(--surface-2);border:1px solid var(--line);border-radius:99px;
+  padding:4px 10px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.preset:hover{border-color:var(--accent-line);color:var(--accent-ink);background:var(--accent-bg)}
+.preset[aria-pressed="true"]{background:var(--accent-bg);border-color:var(--accent-line);color:var(--accent-ink)}
+
+/* ---------- readout chips ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);
+  border-top:1px solid var(--line)}
+.stat{background:var(--surface);padding:9px 12px}
+.stat b{display:block;font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;
+  line-height:1.15;letter-spacing:-.01em}
+.stat b.txt{font-size:14.5px;letter-spacing:.02em;padding-top:3px}
+.stat span{display:block;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:10.5px;
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:2px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- machine plate ---------- */
+.tabs{display:flex;gap:2px;background:var(--sunk);border:1px solid var(--line);
+  border-radius:var(--r);padding:2px}
+.tab{border:0;background:transparent;border-radius:3px;padding:5px 11px;
+  font-family:'IBM Plex Sans Condensed',sans-serif;font-size:12.5px;font-weight:600;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent-ink);box-shadow:var(--shadow)}
+.plate{position:relative;background:var(--surface-2);border-bottom:1px solid var(--line);
+  overflow:auto;max-height:min(60vh,520px)}
+.plate svg{display:block}
+.zoom{position:absolute;right:8px;top:8px;display:flex;gap:3px}
+.zoom button{width:26px;height:26px;line-height:1;border:1px solid var(--line);background:var(--surface);
+  border-radius:4px;color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:14px}
+.zoom button:hover{color:var(--text);border-color:var(--line-strong)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:9px 14px;font-size:12px;color:var(--muted);
+  border-bottom:1px solid var(--line)}
+.legend i{font-style:normal;color:var(--faint)}
+.node-c{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.5}
+.node-l{font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;fill:var(--text);
+  text-anchor:middle;dominant-baseline:central}
+.edge{fill:none;stroke:var(--line-strong);stroke-width:1.4}
+.edge-l{font-family:'IBM Plex Mono',monospace;font-size:11.5px;fill:var(--accent-ink);
+  text-anchor:middle;paint-order:stroke;stroke:var(--surface-2);stroke-width:3.5px;
+  stroke-linejoin:round}
+.edge-l.eps{fill:var(--eps);font-style:italic}
+.ring{fill:none;stroke:var(--line-strong);stroke-width:1.4}
+.ah{fill:var(--line-strong)}
+.ah-hot{fill:var(--signal)}
+.on .ring{stroke:var(--signal);stroke-width:2}
+.dead .ring{stroke:var(--faint)}
+.on .node-c{fill:var(--signal-bg);stroke:var(--signal);stroke-width:2.2}
+.on .node-l{fill:var(--signal-ink);font-weight:600}
+.edge.hot{stroke:var(--signal);stroke-width:2.2}
+.edge-l.hot{fill:var(--signal-ink);font-weight:600}
+.dead .node-c{stroke-dasharray:3 3;stroke:var(--faint)}
+.dead .node-l{fill:var(--faint)}
+.startmark{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:10px;font-weight:600;
+  letter-spacing:.12em;fill:var(--faint);text-transform:uppercase}
+
+/* even split for the wide strips under the workbench */
+.cols.even{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.cols.even{grid-template-columns:1fr}}
+
+/* ---------- tape ---------- */
+.tape{display:flex;gap:3px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.cell{flex:none;min-width:30px;height:38px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);background:var(--surface-2);border-radius:3px;
+  font-family:'IBM Plex Mono',monospace;font-size:15px;padding:0 5px}
+.cell.done{background:var(--sunk);color:var(--faint);border-style:dashed}
+.cell.now{border-color:var(--signal);background:var(--signal-bg);color:var(--signal-ink);
+  font-weight:600;box-shadow:0 0 0 3px var(--signal-bg)}
+.cell.eot{min-width:24px;color:var(--faint);font-size:12px;border-style:dotted}
+.tape-empty{color:var(--faint);font-style:italic;font-size:13px;padding:10px 2px}
+.drive{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.btn{background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--r);
+  padding:6px 12px;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:13px;font-weight:600;
+  letter-spacing:.06em;color:var(--text)}
+.btn:hover{background:var(--surface-2);border-color:var(--accent-line)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.go{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn.go:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.verdict{margin-left:auto;font-family:'IBM Plex Sans Condensed',sans-serif;font-size:12px;
+  font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:99px;
+  border:1px solid transparent}
+.verdict.yes{color:var(--ok);background:var(--ok-bg);border-color:var(--ok)}
+.verdict.no{color:var(--no);background:var(--no-bg);border-color:var(--no)}
+.verdict.mid{color:var(--muted);background:var(--surface-2);border-color:var(--line)}
+.trace{margin-top:9px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r);padding:8px 10px;
+  max-height:96px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+
+/* ---------- transition table ---------- */
+.tblwrap{overflow:auto;max-height:280px}
+table.d{border-collapse:collapse;width:100%;font-family:'IBM Plex Mono',monospace;font-size:12.5px}
+table.d th,table.d td{border:1px solid var(--grid);padding:5px 9px;text-align:left;white-space:nowrap}
+table.d thead th{position:sticky;top:0;background:var(--surface-2);color:var(--muted);
+  font-weight:500;z-index:1}
+table.d tbody th{font-weight:500;background:var(--surface)}
+table.d td.dash{color:var(--faint)}
+table.d tr.acc th{color:var(--ok);font-weight:600}
+table.d tr.on-row th,table.d tr.on-row td{background:var(--signal-bg)}
+
+/* ---------- prose + matches ---------- */
+.prose{font-size:14.5px;line-height:1.62;max-width:66ch;color:var(--text)}
+.prose p{margin:0 0 10px}
+.prose.tri{max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 30px}
+.prose.tri p{margin:0}
+@media (max-width:900px){.prose.tri{grid-template-columns:1fr;gap:10px;max-width:66ch}}
+.prose p:last-child{margin-bottom:0}
+.prose code,code.m{font-family:'IBM Plex Mono',monospace;font-size:.9em;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:3px;padding:0 4px}
+.prose em{color:var(--muted)}
+textarea.corpus{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line-strong);
+  border-radius:var(--r);background:var(--surface-2);padding:10px;
+  font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.6}
+textarea.corpus:focus{outline:none;border-color:var(--signal);box-shadow:0 0 0 3px var(--signal-bg)}
+.hits{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:var(--r);padding:10px;max-height:230px;overflow:auto}
+.hit{background:var(--signal-bg);color:var(--signal-ink);border-bottom:2px solid var(--signal);
+  border-radius:2px;padding:1px 1px}
+.hit.z{border-bottom-style:dotted;padding:0 2px}
+.count{font-family:'IBM Plex Sans Condensed',sans-serif;font-size:12px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- equivalence ---------- */
+.eqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+@media (max-width:560px){.eqrow{grid-template-columns:1fr}}
+.eqout{margin-top:12px;border:1px solid var(--line);border-left-width:3px;border-radius:var(--r);
+  padding:11px 13px;background:var(--surface-2);font-size:14px}
+.eqout.same{border-left-color:var(--ok)}
+.eqout.diff{border-left-color:var(--signal)}
+.eqout h3{font-size:14.5px;letter-spacing:.06em;margin-bottom:5px;text-transform:none}
+.eqout.same h3{color:var(--ok)}
+.eqout.diff h3{color:var(--signal-ink)}
+.witness{display:inline-block;margin-top:6px;font-family:'IBM Plex Mono',monospace;font-size:14px;
+  background:var(--signal-bg);border:1px solid var(--signal-line);border-radius:3px;padding:2px 7px;
+  color:var(--signal-ink)}
+.words{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.word{font-family:'IBM Plex Mono',monospace;font-size:12.5px;background:var(--surface);
+  border:1px solid var(--line);border-radius:3px;padding:2px 7px;color:var(--muted)}
+.word.emptyw{font-style:italic;color:var(--faint)}
+.alpha{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.sym{font-family:'IBM Plex Mono',monospace;font-size:12px;background:var(--accent-bg);
+  border:1px solid var(--accent-line);color:var(--accent-ink);border-radius:3px;padding:1px 7px}
+.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;
+  color:var(--faint);font-style:italic;max-width:70ch}
+.foot b{font-style:normal;font-weight:500;color:var(--muted)}
+</style>
+<div class="wrap">
+
+<header class="mast">
+  <h1>Regex Machine</h1>
+  <p class="sub">A pattern is a machine. Type one and watch it get built: Thompson&rsquo;s
+    &epsilon;-NFA, the subset construction that determinises it, and the coarsest partition
+    that survives Moore refinement.</p>
+  <button class="tglt" id="tgl" type="button">Theme</button>
+</header>
+
+<div class="cols">
+
+  <!-- ============ left column ============ -->
+  <div class="stack">
+
+    <section class="panel">
+      <header><h2>Pattern</h2><span class="note" id="alpha-note"></span></header>
+      <div class="tight">
+        <div class="field">
+          <span class="slash">/</span>
+          <input id="pat" class="m" spellcheck="false" autocapitalize="off" autocomplete="off"
+                 autocorrect="off" aria-label="Regular expression" value="(a|b)*abb">
+          <span class="slash">/</span>
+        </div>
+        <div id="pat-err" hidden class="err"></div>
+        <div class="presets" id="presets"></div>
+        <div class="alpha" id="alpha"></div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section class="panel">
+      <header><h2>Run a string</h2><span class="note">one symbol per step</span></header>
+      <div class="tight">
+        <div class="field">
+          <input id="subj" class="m" spellcheck="false" autocapitalize="off" autocomplete="off"
+                 autocorrect="off" aria-label="Test string" value="abaabb">
+        </div>
+        <div class="tape" id="tape"></div>
+        <div class="drive">
+          <button class="btn" id="rew" type="button" title="Back to the start">Reset</button>
+          <button class="btn" id="back" type="button">Back</button>
+          <button class="btn go" id="step" type="button">Step</button>
+          <button class="btn" id="play" type="button">Play</button>
+          <span class="verdict mid" id="verdict">at rest</span>
+        </div>
+        <div class="trace m" id="trace"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ============ right column ============ -->
+  <div class="stack">
+
+    <section class="panel">
+      <header>
+        <h2>The machine</h2>
+        <div class="tabs" role="tablist" id="tabs">
+          <button class="tab" role="tab" data-k="nfa" aria-selected="false">&epsilon;-NFA</button>
+          <button class="tab" role="tab" data-k="dfa" aria-selected="false">DFA</button>
+          <button class="tab" role="tab" data-k="min" aria-selected="true">Minimal DFA</button>
+        </div>
+        <span class="note" id="mach-note"></span>
+      </header>
+      <div class="legend">
+        <span><i>double ring</i> &mdash; accepting</span>
+        <span><i>&epsilon;</i> &mdash; free move, consumes nothing</span>
+        <span><i>dashed</i> &mdash; the sink, nothing escapes</span>
+        <span id="live-note"></span>
+      </div>
+      <div class="plate" id="plate">
+        <div class="zoom">
+          <button type="button" id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
+          <button type="button" id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="pad" style="padding:10px 14px">
+        <div class="lbl" style="margin-bottom:7px">Transition table &delta;</div>
+        <div class="tblwrap"><table class="d" id="dtable"></table></div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div class="cols even" style="margin-top:16px">
+
+  <section class="panel">
+    <header><h2>Find every match</h2><span class="note" id="hit-note"></span></header>
+    <div class="tight">
+      <textarea class="corpus m" id="corpus" spellcheck="false" aria-label="Text to search"></textarea>
+      <div class="hits" id="hits"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <header><h2>Are two patterns the same?</h2><span class="note">decided, not sampled</span></header>
+    <div class="tight">
+      <div class="eqrow">
+        <div class="field">
+          <span class="slash">/</span>
+          <input id="pat2" class="m" spellcheck="false" autocapitalize="off" autocomplete="off"
+                 autocorrect="off" aria-label="Second regular expression" value="[ab]*abb">
+          <span class="slash">/</span>
+        </div>
+        <button class="btn go" id="cmp" type="button">Compare</button>
+      </div>
+      <div class="eqout" id="eqout"></div>
+    </div>
+  </section>
+
+</div>
+
+<section class="panel" style="margin-top:16px">
+  <header><h2>What just happened</h2></header>
+  <div class="pad prose tri" id="notes"></div>
+</section>
+
+<p class="foot"><b>Everything here runs in the page.</b> Nothing is handed to
+  <code class="m">RegExp</code>: the pattern is parsed, compiled and executed by the automata on
+  screen, which is why the machine and the matches can never disagree. Supported syntax is the
+  regular core &mdash; literals, <code class="m">.</code>, classes, escapes
+  <code class="m">\d \w \s</code> and their negations, groups, <code class="m">|</code>,
+  <code class="m">* + ?</code> and <code class="m">{m,n}</code>. Backreferences and lookaround are
+  deliberately absent: they are not regular, and no finite automaton can hold them.</p>
+
+</div>
+
+<script id="engine">
+/* =====================================================================
+   Regex Machine engine. No RegExp, no DOM: a pattern in, automata out.
+   Pipeline: parse -> alphabet partition -> Thompson -> subsets -> Moore.
+   ===================================================================== */
+var RM = (function(){
+'use strict';
+
+var MAXCP = 0x10FFFF;
+
+/* ---------- character sets: sorted, disjoint, inclusive ranges ---------- */
+function norm(rs){
+  var out = [], i, lo, hi, last;
+  rs = rs.slice().sort(function(a,b){ return a[0]-b[0] || a[1]-b[1]; });
+  for(i=0;i<rs.length;i++){
+    lo = rs[i][0]; hi = rs[i][1];
+    if(hi < lo) continue;
+    last = out[out.length-1];
+    if(last && lo <= last[1]+1){ if(hi > last[1]) last[1] = hi; }
+    else out.push([lo,hi]);
+  }
+  return out;
+}
+function negate(rs){
+  var out = [], p = 0, i;
+  for(i=0;i<rs.length;i++){
+    if(rs[i][0] > p) out.push([p, rs[i][0]-1]);
+    if(rs[i][1]+1 > p) p = rs[i][1]+1;
+  }
+  if(p <= MAXCP) out.push([p, MAXCP]);
+  return out;
+}
+function inSet(rs, c){
+  var lo = 0, hi = rs.length-1, mid;
+  while(lo <= hi){
+    mid = (lo+hi) >> 1;
+    if(c < rs[mid][0]) hi = mid-1;
+    else if(c > rs[mid][1]) lo = mid+1;
+    else return true;
+  }
+  return false;
+}
+function sizeOf(rs){ var n=0,i; for(i=0;i<rs.length;i++) n += rs[i][1]-rs[i][0]+1; return n; }
+
+var CLASSES = {
+  d: [[48,57]],
+  w: [[48,57],[65,90],[95,95],[97,122]],
+  s: [[9,13],[32,32],[0xa0,0xa0],[0x1680,0x1680],[0x2000,0x200a],[0x2028,0x2029],
+      [0x202f,0x202f],[0x205f,0x205f],[0x3000,0x3000],[0xfeff,0xfeff]]
+};
+
+/* ---------- display ---------- */
+function charLabel(c){
+  if(c === 10) return '\\n';
+  if(c === 9)  return '\\t';
+  if(c === 13) return '\\r';
+  if(c === 32) return "' '";
+  if(c >= 33 && c <= 126) return String.fromCodePoint(c);
+  if(c < 256) return '\\x' + ('0'+c.toString(16)).slice(-2);
+  return '\\u' + ('000'+c.toString(16)).slice(-4);
+}
+function renderRanges(rs){
+  var n = sizeOf(rs), parts = [], i, lo, hi, comp;
+  if(n === 0) return '(none)';
+  if(n <= 4){
+    for(i=0;i<rs.length;i++) for(lo=rs[i][0]; lo<=rs[i][1]; lo++) parts.push(charLabel(lo));
+    return parts.join(',');
+  }
+  if(rs.length <= 3 && n <= 4096 && rs[rs.length-1][1] <= 0x2fff){
+    for(i=0;i<rs.length;i++) parts.push(charLabel(rs[i][0]) + '-' + charLabel(rs[i][1]));
+    return parts.join(',');
+  }
+  comp = negate(rs);
+  if(sizeOf(comp) <= 5){
+    for(i=0;i<comp.length;i++) for(lo=comp[i][0], hi=comp[i][1]; lo<=hi; lo++) parts.push(charLabel(lo));
+    return 'not ' + parts.join(',');
+  }
+  return 'any';
+}
+
+/* ---------- parser ---------- */
+function ParseError(msg, pos){ this.message = msg; this.pos = pos; }
+ParseError.prototype = Object.create(Error.prototype);
+
+function parse(src){
+  var s = Array.from(src), i = 0;
+
+  function err(msg, at){ throw new ParseError(msg, at == null ? i : at); }
+  function peek(){ return i < s.length ? s[i] : null; }
+
+  function alt(){
+    var parts = [cat()];
+    while(peek() === '|'){ i++; parts.push(cat()); }
+    return parts.length === 1 ? parts[0] : {t:'alt', parts:parts};
+  }
+  function cat(){
+    var items = [], c;
+    for(;;){ c = peek(); if(c === null || c === '|' || c === ')') break; items.push(rep()); }
+    if(items.length === 0) return {t:'eps'};
+    return items.length === 1 ? items[0] : {t:'cat', items:items};
+  }
+  function rep(){
+    var node = atom(), c, q, save;
+    for(;;){
+      c = peek();
+      if(c === '*'){ i++; node = {t:'rep', node:node, min:0, max:Infinity}; }
+      else if(c === '+'){ i++; node = {t:'rep', node:node, min:1, max:Infinity}; }
+      else if(c === '?'){ i++; node = {t:'rep', node:node, min:0, max:1}; }
+      else if(c === '{'){
+        save = i; q = brace();
+        if(!q){ i = save; break; }
+        if(q.min > q.max) err('{' + q.min + ',' + q.max + '} counts down', save);
+        node = {t:'rep', node:node, min:q.min, max:q.max};
+      }
+      else break;
+      if(peek() === '?') i++;   /* lazy marker: same language, no effect here */
+    }
+    return node;
+  }
+  function brace(){
+    var j = i+1, digits = '', min, max;
+    while(j < s.length && s[j] >= '0' && s[j] <= '9'){ digits += s[j]; j++; }
+    if(!digits) return null;
+    min = parseInt(digits, 10); max = min;
+    if(s[j] === ','){
+      j++; digits = '';
+      while(j < s.length && s[j] >= '0' && s[j] <= '9'){ digits += s[j]; j++; }
+      max = digits ? parseInt(digits, 10) : Infinity;
+    }
+    if(s[j] !== '}') return null;
+    i = j+1;
+    return {min:min, max:max};
+  }
+  function atom(){
+    var c = peek(), start = i, node;
+    if(c === null) err('the pattern ends where a character was expected');
+    if(c === '*' || c === '+' || c === '?') err('nothing for ' + c + ' to repeat');
+    if(c === '^' || c === '$')
+      err(c + ' anchors a match to a position, which a plain automaton has no notion of. ' +
+          'Whole strings are matched by default; use Find every match to search inside text.');
+    if(c === '('){
+      i++;
+      if(peek() === '?'){
+        if(s[i+1] === ':'){ i += 2; }
+        else if(s[i+1] === '<' && s[i+2] !== '=' && s[i+2] !== '!'){
+          i += 2; while(i < s.length && s[i] !== '>') i++;
+          if(s[i] !== '>') err('unclosed group name', start);
+          i++;
+        }
+        else err('lookaround is not a regular operation, so no finite automaton can express it', start);
+      }
+      node = alt();
+      if(peek() !== ')') err('unclosed group opened here', start);
+      i++;
+      return node;
+    }
+    if(c === '['){ return klass(); }
+    if(c === '.'){ i++; return {t:'set', set:negate([[10,10]]), src:'.'}; }
+    if(c === ')') err('unmatched )');
+    if(c === '\\') return {t:'set', set:esc(false), src:srcSince(start)};
+    i++;
+    return {t:'set', set:[[c.codePointAt(0), c.codePointAt(0)]], src:charLabel(c.codePointAt(0))};
+  }
+  function srcSince(start){ return s.slice(start, i).join(''); }
+  function esc(inClass){
+    var start = i, c, hex, cp;
+    i++;
+    c = peek();
+    if(c === null) err('the pattern ends with a lone backslash', start);
+    i++;
+    if(CLASSES[c.toLowerCase()]){
+      var base = CLASSES[c.toLowerCase()];
+      return c === c.toLowerCase() ? base : negate(base);
+    }
+    if(c === 'n') return [[10,10]];
+    if(c === 't') return [[9,9]];
+    if(c === 'r') return [[13,13]];
+    if(c === 'f') return [[12,12]];
+    if(c === 'v') return [[11,11]];
+    if(c === '0') return [[0,0]];
+    if(c === 'x' || c === 'u'){
+      var want = c === 'x' ? 2 : 4;
+      if(c === 'u' && peek() === '{'){
+        i++; hex = '';
+        while(i < s.length && s[i] !== '}'){ hex += s[i]; i++; }
+        if(s[i] !== '}') err('unclosed \\u{...}', start);
+        i++;
+      } else {
+        hex = s.slice(i, i+want).join('');
+        if(hex.length < want || /[^0-9a-fA-F]/.test(hex)) err('\\' + c + ' needs ' + want + ' hex digits', start);
+        i += want;
+      }
+      cp = parseInt(hex, 16);
+      if(!(cp >= 0 && cp <= MAXCP)) err('code point out of range', start);
+      return [[cp,cp]];
+    }
+    if(c >= '1' && c <= '9')
+      err('a backreference remembers what a group matched, which is beyond a finite automaton', start);
+    if(!inClass && (c === 'b' || c === 'B'))
+      err('\\' + c + ' tests a position between characters, not a character', start);
+    cp = c.codePointAt(0);
+    return [[cp,cp]];
+  }
+  function klass(){
+    var start = i, neg = false, rs = [], first = true, lo, hi, c;
+    i++;
+    if(peek() === '^'){ neg = true; i++; }
+    for(;;){
+      c = peek();
+      if(c === null) err('unclosed character class opened here', start);
+      if(c === ']' && !first){ i++; break; }
+      first = false;
+      lo = classItem();
+      if(peek() === '-' && i+1 < s.length && s[i+1] !== ']'){
+        i++;
+        hi = classItem();
+        if(lo.set || hi.set) err('a shorthand class cannot be one end of a range', start);
+        if(hi[0] < lo[0]) err('range runs backwards', start);
+        rs.push([lo[0], hi[0]]);
+      } else if(lo.set){
+        rs.push.apply(rs, lo.set);
+      } else {
+        rs.push([lo[0], lo[0]]);
+      }
+    }
+    if(rs.length === 0) err('an empty class matches nothing at all', start);
+    rs = norm(rs);
+    if(neg) rs = negate(rs);
+    return {t:'set', set:rs, src:s.slice(start, i).join('')};
+  }
+  /* returns [cp] for a single character, or {set:[...]} for \d and friends */
+  function classItem(){
+    var c = peek(), set;
+    if(c === '\\'){
+      set = esc(true);
+      if(set.length === 1 && set[0][0] === set[0][1]) return [set[0][0]];
+      return {set:set};
+    }
+    i++;
+    return [c.codePointAt(0)];
+  }
+
+  var ast = alt();
+  if(i < s.length) err('unmatched )');
+  return ast;
+}
+
+/* ---------- {m,n} unrolling ---------- */
+function clone(n){
+  if(n.t === 'set') return {t:'set', set:n.set, src:n.src};
+  if(n.t === 'eps') return n;
+  if(n.t === 'cat') return {t:'cat', items:n.items.map(clone)};
+  if(n.t === 'alt') return {t:'alt', parts:n.parts.map(clone)};
+  if(n.t === 'star') return {t:'star', node:clone(n.node)};
+  if(n.t === 'opt') return {t:'opt', node:clone(n.node)};
+  return {t:'rep', node:clone(n.node), min:n.min, max:n.max};
+}
+function unroll(n){
+  var k, items, inner;
+  if(n.t === 'cat') return {t:'cat', items:n.items.map(unroll)};
+  if(n.t === 'alt') return {t:'alt', parts:n.parts.map(unroll)};
+  if(n.t !== 'rep') return n;
+  inner = unroll(n.node);
+  items = [];
+  for(k=0;k<n.min;k++) items.push(clone(inner));
+  if(n.max === Infinity) items.push({t:'star', node:clone(inner)});
+  else for(k=n.min;k<n.max;k++) items.push({t:'opt', node:clone(inner)});
+  if(items.length === 0) return {t:'eps'};
+  return items.length === 1 ? items[0] : {t:'cat', items:items};
+}
+function leaves(n){
+  if(n.t === 'set') return 1;
+  if(n.t === 'eps') return 0;
+  if(n.t === 'cat') return n.items.reduce(function(a,x){ return a + leaves(x); }, 0);
+  if(n.t === 'alt') return n.parts.reduce(function(a,x){ return a + leaves(x); }, 0);
+  return leaves(n.node);
+}
+function collectSets(n, out){
+  if(n.t === 'set'){ out.push(n.set); return out; }
+  if(n.t === 'cat'){ n.items.forEach(function(x){ collectSets(x, out); }); return out; }
+  if(n.t === 'alt'){ n.parts.forEach(function(x){ collectSets(x, out); }); return out; }
+  if(n.node) collectSets(n.node, out);
+  return out;
+}
+
+/* ---------- alphabet: the coarsest partition the pattern can tell apart ---------- */
+function alphabetOf(setLists){
+  var pts = {}, arr, ivs = [], k, i;
+  for(i=0;i<setLists.length;i++)
+    for(k=0;k<setLists[i].length;k++){
+      pts[setLists[i][k][0]] = 1;
+      pts[setLists[i][k][1]+1] = 1;
+    }
+  arr = Object.keys(pts).map(Number).sort(function(a,b){ return a-b; });
+  for(k=0;k<arr.length-1;k++){
+    var iv = [arr[k], arr[k+1]-1];
+    for(i=0;i<setLists.length;i++) if(inSet(setLists[i], iv[0])){ ivs.push(iv); break; }
+  }
+  return ivs;
+}
+function symsOfSet(alpha, set){
+  var out = [], i;
+  for(i=0;i<alpha.length;i++) if(inSet(set, alpha[i][0])) out.push(i);
+  return out;
+}
+function symOfChar(alpha, cp){
+  var lo = 0, hi = alpha.length-1, mid;
+  while(lo <= hi){
+    mid = (lo+hi) >> 1;
+    if(cp < alpha[mid][0]) hi = mid-1;
+    else if(cp > alpha[mid][1]) lo = mid+1;
+    else return mid;
+  }
+  return -1;
+}
+function labelForSyms(alpha, syms){
+  var rs = [], i;
+  for(i=0;i<syms.length;i++) rs.push(alpha[syms[i]]);
+  return renderRanges(norm(rs));
+}
+
+/* ---------- Thompson's construction: one fragment per operator ---------- */
+function thompson(ast, alpha){
+  var edges = [], n = 0;
+  function state(){ return n++; }
+  function link(a, b, syms, lab){ edges.push({from:a, to:b, syms:syms, lab:lab}); }
+  function go(node){
+    var s, e, f, g, i, prev;
+    switch(node.t){
+      case 'eps':
+        s = state(); e = state(); link(s, e, null, null); return [s, e];
+      case 'set':
+        s = state(); e = state(); link(s, e, symsOfSet(alpha, node.set), node.src); return [s, e];
+      case 'cat':
+        f = go(node.items[0]); prev = f[1];
+        for(i=1;i<node.items.length;i++){ g = go(node.items[i]); link(prev, g[0], null, null); prev = g[1]; }
+        return [f[0], prev];
+      case 'alt':
+        s = state(); e = state();
+        for(i=0;i<node.parts.length;i++){
+          g = go(node.parts[i]); link(s, g[0], null, null); link(g[1], e, null, null);
+        }
+        return [s, e];
+      case 'star':
+        s = state(); e = state(); g = go(node.node);
+        link(s, g[0], null, null); link(s, e, null, null);
+        link(g[1], g[0], null, null); link(g[1], e, null, null);
+        return [s, e];
+      case 'opt':
+        s = state(); e = state(); g = go(node.node);
+        link(s, g[0], null, null); link(g[1], e, null, null); link(s, e, null, null);
+        return [s, e];
+    }
+    throw new Error('unknown node ' + node.t);
+  }
+  var se = go(ast);
+  return {n:n, start:se[0], accept:se[1], edges:edges};
+}
+
+/* ---------- machine: the one shape the view and the simulator both read ---------- */
+function machine(kind, n, start, accepting, edges, names, dead, tips){
+  var out = {kind:kind, n:n, start:start, accepting:accepting, edges:edges,
+             names:names, dead:dead || {}, tips:tips || null, byFrom:[]};
+  var i;
+  for(i=0;i<n;i++) out.byFrom.push([]);
+  for(i=0;i<edges.length;i++) out.byFrom[edges[i].from].push(edges[i]);
+  return out;
+}
+function closure(m, set){
+  var stack = Object.keys(set).map(Number), out = {}, i, e, list, s;
+  for(i=0;i<stack.length;i++) out[stack[i]] = 1;
+  while(stack.length){
+    s = stack.pop(); list = m.byFrom[s];
+    for(i=0;i<list.length;i++){
+      e = list[i];
+      if(e.syms === null && !out[e.to]){ out[e.to] = 1; stack.push(e.to); }
+    }
+  }
+  return out;
+}
+function move(m, set, sym){
+  var out = {}, s, i, list, e;
+  for(s in set){
+    list = m.byFrom[s];
+    for(i=0;i<list.length;i++){
+      e = list[i];
+      if(e.syms && e.syms.indexOf(sym) >= 0) out[e.to] = 1;
+    }
+  }
+  return closure(m, out);
+}
+function accepts(m, set){
+  for(var s in set) if(m.accepting[s]) return true;
+  return false;
+}
+
+/* ---------- subset construction ---------- */
+function determinise(nfa, nsym){
+  var start = closure(nfa, keyed([nfa.start])), seen = {}, order = [], rows = [], q = [];
+  function push(set){
+    var key = Object.keys(set).map(Number).sort(function(a,b){ return a-b; }).join(',');
+    if(seen[key] === undefined){
+      seen[key] = order.length;
+      order.push(set);
+      q.push(order.length-1);
+    }
+    return seen[key];
+  }
+  push(start);
+  var head = 0, i, a, id, tgt;
+  while(head < q.length){
+    id = q[head++];
+    var row = new Int32Array(nsym);
+    for(a=0;a<nsym;a++){
+      tgt = move(nfa, order[id], a);
+      row[a] = Object.keys(tgt).length ? push(tgt) : -1;
+    }
+    rows[id] = row;
+  }
+  var acc = rows.map(function(_, k){ return accepts(nfa, order[k]) ? 1 : 0; });
+  return {n:rows.length, start:0, rows:rows, acc:acc, sets:order};
+}
+function keyed(arr){ var o = {}, i; for(i=0;i<arr.length;i++) o[arr[i]] = 1; return o; }
+
+/* Adds the sink every total transition function needs. */
+function complete(dfa, nsym){
+  var needs = false, i, a;
+  for(i=0;i<dfa.n;i++) for(a=0;a<nsym;a++) if(dfa.rows[i][a] < 0) needs = true;
+  if(!needs) return {n:dfa.n, start:dfa.start, rows:dfa.rows, acc:dfa.acc, sets:dfa.sets, dead:-1};
+  var d = dfa.n, rows = [], acc = dfa.acc.slice();
+  for(i=0;i<dfa.n;i++){
+    var r = new Int32Array(nsym);
+    for(a=0;a<nsym;a++) r[a] = dfa.rows[i][a] < 0 ? d : dfa.rows[i][a];
+    rows.push(r);
+  }
+  var dr = new Int32Array(nsym); for(a=0;a<nsym;a++) dr[a] = d;
+  rows.push(dr); acc.push(0);
+  return {n:d+1, start:dfa.start, rows:rows, acc:acc, sets:dfa.sets, dead:d};
+}
+
+/* ---------- Moore: refine {accepting, rest} until nothing splits ---------- */
+function minimise(cdfa, nsym){
+  var part = cdfa.acc.map(function(a){ return a ? 1 : 0; }), i, a, changed = true, k = 2;
+  if(cdfa.n === 0) return cdfa;
+  while(changed){
+    var sig = {}, next = new Array(cdfa.n), count = 0;
+    for(i=0;i<cdfa.n;i++){
+      var key = part[i] + '|';
+      for(a=0;a<nsym;a++) key += part[cdfa.rows[i][a]] + ',';
+      if(sig[key] === undefined) sig[key] = count++;
+      next[i] = sig[key];
+    }
+    changed = count !== k;
+    part = next; k = count;
+  }
+  /* renumber so the start block is 0 and the order follows a walk from it */
+  var map = {}, order = [], queue = [part[cdfa.start]];
+  map[part[cdfa.start]] = 0; order.push(part[cdfa.start]);
+  var h = 0;
+  while(h < queue.length){
+    var b = queue[h++], rep = part.indexOf(b);
+    for(a=0;a<nsym;a++){
+      var nb = part[cdfa.rows[rep][a]];
+      if(map[nb] === undefined){ map[nb] = order.length; order.push(nb); queue.push(nb); }
+    }
+  }
+  var rows = [], acc = [], members = [];
+  for(i=0;i<order.length;i++){ rows.push(new Int32Array(nsym)); members.push([]); acc.push(0); }
+  for(i=0;i<cdfa.n;i++){
+    var id = map[part[i]];
+    if(id === undefined) continue;          /* unreachable block */
+    members[id].push(i);
+    if(cdfa.acc[i]) acc[id] = 1;
+    for(a=0;a<nsym;a++) rows[id][a] = map[part[cdfa.rows[i][a]]];
+  }
+  var dead = -1;
+  for(i=0;i<rows.length;i++){
+    if(acc[i]) continue;
+    var sink = true;
+    for(a=0;a<nsym;a++) if(rows[i][a] !== i) sink = false;
+    if(sink) dead = i;
+  }
+  return {n:rows.length, start:0, rows:rows, acc:acc, dead:dead, members:members};
+}
+
+/* ---------- a DFA table becomes a drawable machine ---------- */
+function dfaMachine(kind, dfa, alpha, nsym, tips){
+  var edges = [], names = [], acc = {}, dead = {}, i, a, bucket;
+  for(i=0;i<dfa.n;i++){
+    names.push('q' + i);
+    if(dfa.acc[i]) acc[i] = 1;
+    bucket = {};
+    for(a=0;a<nsym;a++){
+      var t = dfa.rows[i][a];
+      if(t < 0) continue;
+      (bucket[t] = bucket[t] || []).push(a);
+    }
+    for(var t2 in bucket)
+      edges.push({from:i, to:+t2, syms:bucket[t2], lab:labelForSyms(alpha, bucket[t2])});
+  }
+  if(dfa.dead >= 0) dead[dfa.dead] = 1;
+  return machine(kind, dfa.n, dfa.start, acc, edges, names, dead, tips);
+}
+
+/* ---------- running strings ---------- */
+function symbolise(alpha, text){
+  var cps = Array.from(text), out = [], i;
+  for(i=0;i<cps.length;i++) out.push({ch:cps[i], sym:symOfChar(alpha, cps[i].codePointAt(0))});
+  return out;
+}
+function runTrace(m, syms){
+  var cur = closure(m, keyed([m.start])), steps = [{set:cur, taken:null}], i, nxt;
+  for(i=0;i<syms.length;i++){
+    nxt = syms[i].sym < 0 ? {} : move(m, cur, syms[i].sym);
+    steps.push({set:nxt, taken:syms[i].sym, from:cur});
+    cur = nxt;
+  }
+  return steps;
+}
+function tableRun(dfa, alpha, text, nsym){
+  var cps = Array.from(text), s = dfa.start, i, a;
+  for(i=0;i<cps.length;i++){
+    a = symOfChar(alpha, cps[i].codePointAt(0));
+    if(a < 0) return false;
+    s = dfa.rows[s][a];
+    if(s < 0) return false;
+  }
+  return !!dfa.acc[s];
+}
+/* leftmost, longest, non-overlapping */
+function matchAll(dfa, alpha, text, limit){
+  var cps = Array.from(text), out = [], i = 0, s, j, last, a;
+  while(i <= cps.length && out.length < (limit || 500)){
+    s = dfa.start; last = dfa.acc[s] ? i : -1;
+    for(j=i;j<cps.length;j++){
+      a = symOfChar(alpha, cps[j].codePointAt(0));
+      if(a < 0){ s = -1; break; }
+      s = dfa.rows[s][a];
+      if(s < 0 || s === dfa.dead) break;
+      if(dfa.acc[s]) last = j+1;
+    }
+    if(last >= 0){
+      out.push({start:i, end:last, text:cps.slice(i, last).join('')});
+      i = last > i ? last : i+1;
+    } else i++;
+  }
+  return out;
+}
+
+/* ---------- shortest strings in the language ---------- */
+function repChar(alpha, a){
+  var lo = alpha[a][0], hi = alpha[a][1], c;
+  for(c=97;c<=122;c++) if(c >= lo && c <= hi) return c;   /* prefer a-z */
+  for(c=48;c<=57;c++)  if(c >= lo && c <= hi) return c;
+  for(c=33;c<=126;c++) if(c >= lo && c <= hi) return c;
+  return lo;
+}
+function shortestWords(dfa, alpha, nsym, want, maxLen){
+  var q = [{s:dfa.start, w:''}], out = [], seen = {}, head = 0, guard = 0;
+  while(head < q.length && out.length < want && guard++ < 60000){
+    var cur = q[head++];
+    if(dfa.acc[cur.s] && !seen['w' + cur.w]){ seen['w' + cur.w] = 1; out.push(cur.w); }
+    if(cur.w.length >= maxLen) continue;
+    for(var a=0;a<nsym;a++){
+      var t = dfa.rows[cur.s][a];
+      if(t < 0 || t === dfa.dead) continue;
+      q.push({s:t, w:cur.w + String.fromCodePoint(repChar(alpha, a))});
+    }
+  }
+  return out;
+}
+/* infinite iff some cycle sits on a path from the start to an accepting state */
+function isInfinite(dfa, nsym){
+  var live = new Array(dfa.n).fill(false), i, a, changed = true;
+  for(i=0;i<dfa.n;i++) if(dfa.acc[i]) live[i] = true;
+  while(changed){
+    changed = false;
+    for(i=0;i<dfa.n;i++){
+      if(live[i]) continue;
+      for(a=0;a<nsym;a++){ var t = dfa.rows[i][a]; if(t >= 0 && live[t]){ live[i] = true; changed = true; break; } }
+    }
+  }
+  var color = new Array(dfa.n).fill(0), found = false;
+  function walk(s){
+    if(found || !live[s]) return;
+    color[s] = 1;
+    for(var a=0;a<nsym;a++){
+      var t = dfa.rows[s][a];
+      if(t < 0 || !live[t]) continue;
+      if(color[t] === 1){ found = true; return; }
+      if(color[t] === 0) walk(t);
+    }
+    color[s] = 2;
+  }
+  walk(dfa.start);
+  return found;
+}
+
+/* ---------- equivalence by product construction ---------- */
+function compare(a, b, alpha, nsym){
+  var seen = {}, q = [[a.start, b.start, '']], head = 0;
+  seen[a.start + ':' + b.start] = 1;
+  while(head < q.length){
+    var cur = q[head++], sa = cur[0], sb = cur[1], w = cur[2];
+    if(!!a.acc[sa] !== !!b.acc[sb])
+      return {same:false, witness:w, side: a.acc[sa] ? 'first' : 'second',
+              pairs: Object.keys(seen).length};
+    for(var x=0;x<nsym;x++){
+      var ta = a.rows[sa][x], tb = b.rows[sb][x], k = ta + ':' + tb;
+      if(seen[k]) continue;
+      seen[k] = 1;
+      q.push([ta, tb, w + String.fromCodePoint(repChar(alpha, x))]);
+    }
+  }
+  return {same:true, pairs: Object.keys(seen).length};
+}
+
+/* ---------- the whole pipeline, once, for one or two patterns ---------- */
+function compileAll(patterns){
+  var asts = patterns.map(function(p){ return unroll(parse(p)); }), sets = [], i;
+  for(i=0;i<asts.length;i++){
+    if(leaves(asts[i]) > 500)
+      throw new ParseError('this expands to ' + leaves(asts[i]) +
+        ' literal positions; the machine would be too large to draw', 0);
+    collectSets(asts[i], sets);
+  }
+  var alpha = alphabetOf(sets), nsym = alpha.length;
+  var units = asts.map(function(ast){
+    var t = thompson(ast, alpha), names = [], k;
+    for(k=0;k<t.n;k++) names.push('n' + k);
+    var nfa = machine('nfa', t.n, t.start, keyed([t.accept]), t.edges, names, {}, null);
+    var raw = determinise(nfa, nsym);
+    var cdfa = complete(raw, nsym);
+    var min = minimise(cdfa, nsym);
+    var tips = raw.sets.map(function(s){
+      return '{' + Object.keys(s).map(Number).sort(function(a,b){ return a-b; })
+        .map(function(x){ return 'n' + x; }).join(', ') + '}';
+    });
+    var minTips = min.members.map(function(ms){
+      return '{' + ms.map(function(x){ return 'q' + x; }).join(', ') + '}';
+    });
+    var mach = {
+      nfa: nfa,
+      dfa: dfaMachine('dfa', cdfa, alpha, nsym, tips),
+      min: dfaMachine('min', min, alpha, nsym, minTips)
+    };
+    mach.nfa.alphaRef = alpha; mach.dfa.alphaRef = alpha; mach.min.alphaRef = alpha;
+    return {
+      ast: ast, alpha: alpha, nsym: nsym, literals: leaves(ast),
+      nfa: nfa, dfa: cdfa, min: min,
+      machines: mach,
+      infinite: isInfinite(min, nsym)
+    };
+  });
+  return {alpha:alpha, nsym:nsym, units:units};
+}
+
+/* ---------- layout: layers by distance from the start state ---------- */
+function layout(m, hideDead){
+  var R = 19, DX = 138, DY = 88, PADX = 66, PADTOP = 64, PADBOT = 26;
+  var visible = [], isVis = {}, i, e;
+  for(i=0;i<m.n;i++){ if(hideDead && m.dead[i]) continue; visible.push(i); isVis[i] = 1; }
+  if(!visible.length){ visible = [m.start]; isVis[m.start] = 1; }
+
+  var depth = {}, orderIn = [], q = [m.start], head = 0;
+  depth[m.start] = 0;
+  while(head < q.length){
+    var s = q[head++]; orderIn.push(s);
+    var list = m.byFrom[s];
+    for(i=0;i<list.length;i++){
+      e = list[i];
+      if(!isVis[e.to] || depth[e.to] !== undefined) continue;
+      depth[e.to] = depth[s] + 1; q.push(e.to);
+    }
+  }
+  for(i=0;i<visible.length;i++) if(depth[visible[i]] === undefined){
+    depth[visible[i]] = 0; orderIn.push(visible[i]);
+  }
+
+  var cols = {}, maxCol = 0;
+  for(i=0;i<orderIn.length;i++){
+    var d = depth[orderIn[i]];
+    (cols[d] = cols[d] || []).push(orderIn[i]);
+    if(d > maxCol) maxCol = d;
+  }
+  var tallest = 1;
+  for(var c in cols) tallest = Math.max(tallest, cols[c].length);
+  var H = PADTOP + PADBOT + (tallest-1)*DY + R*2, W = PADX*2 + maxCol*DX + R*2;
+  var mid = PADTOP + R + ((tallest-1)*DY)/2, pos = {};
+  for(c in cols){
+    var col = cols[c], span = (col.length-1)*DY;
+    for(i=0;i<col.length;i++)
+      pos[col[i]] = {x: PADX + R + (+c)*DX, y: mid - span/2 + i*DY};
+  }
+
+  /* one drawn edge per ordered pair, labels merged */
+  var pairs = {}, order = [];
+  for(i=0;i<m.edges.length;i++){
+    e = m.edges[i];
+    if(!isVis[e.from] || !isVis[e.to]) continue;
+    var k = e.from + '>' + e.to;
+    if(!pairs[k]){ pairs[k] = {from:e.from, to:e.to, labs:[], syms:[], eps:false}; order.push(k); }
+    if(e.syms === null){ pairs[k].eps = true; }
+    else {
+      pairs[k].syms = pairs[k].syms.concat(e.syms);
+      if(pairs[k].labs.indexOf(e.lab) < 0) pairs[k].labs.push(e.lab);
+    }
+  }
+  var edges = order.map(function(k){
+    var p = pairs[k], lab = p.labs.length > 1 ? labelForSyms(m.alphaRef, p.syms) : p.labs.join(',');
+    if(p.eps) lab = lab ? lab + ',\u03b5' : '\u03b5';
+    return {from:p.from, to:p.to, lab:lab, syms:p.syms, eps:p.eps && !p.labs.length,
+            path:'', lx:0, ly:0};
+  });
+
+  edges.forEach(function(ed){
+    var a = pos[ed.from], b = pos[ed.to], rev = pairs[ed.to + '>' + ed.from];
+    if(ed.from === ed.to){
+      ed.path = 'M ' + (a.x-11) + ' ' + (a.y-R+3) + ' C ' + (a.x-42) + ' ' + (a.y-R-52) +
+                ' ' + (a.x+42) + ' ' + (a.y-R-52) + ' ' + (a.x+12) + ' ' + (a.y-R+2);
+      ed.lx = a.x; ed.ly = a.y - R - 42;
+      return;
+    }
+    var dd = depth[ed.to] - depth[ed.from], k = 0;
+    if(dd <= 0) k = -36; else if(dd > 1) k = -26;
+    if(rev) k += (ed.from < ed.to ? 20 : -20);
+    if(dd === 0) k = (ed.from < ed.to ? -1 : 1) * 30;
+    var dx = b.x-a.x, dy = b.y-a.y, len = Math.sqrt(dx*dx + dy*dy) || 1;
+    var nx = -dy/len, ny = dx/len;
+    var mx = (a.x+b.x)/2 + nx*k, my = (a.y+b.y)/2 + ny*k;
+    var d1x = mx-a.x, d1y = my-a.y, l1 = Math.sqrt(d1x*d1x + d1y*d1y) || 1;
+    var d2x = mx-b.x, d2y = my-b.y, l2 = Math.sqrt(d2x*d2x + d2y*d2y) || 1;
+    var p1x = a.x + d1x/l1*R, p1y = a.y + d1y/l1*R;
+    var p2x = b.x + d2x/l2*(R+7), p2y = b.y + d2y/l2*(R+7);
+    ed.path = 'M ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + ' Q ' + mx.toFixed(1) + ' ' +
+              my.toFixed(1) + ' ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1);
+    var off = k === 0 ? -7 : (k > 0 ? 9 : -9);
+    ed.lx = 0.25*p1x + 0.5*mx + 0.25*p2x + nx*off;
+    ed.ly = 0.25*p1y + 0.5*my + 0.25*p2y + ny*off + 4;
+  });
+
+  return {w:W, h:H, r:R, pos:pos, nodes:visible, edges:edges};
+}
+
+return {
+  parse: parse, unroll: unroll, compileAll: compileAll, layout: layout,
+  symbolise: symbolise, runTrace: runTrace, closure: closure, move: move, accepts: accepts,
+  keyed: keyed, matchAll: matchAll, tableRun: tableRun, compare: compare,
+  shortestWords: shortestWords, labelForSyms: labelForSyms, charLabel: charLabel,
+  renderRanges: renderRanges, repChar: repChar, ParseError: ParseError, leaves: leaves
+};
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+var $ = function(id){ return document.getElementById(id); };
+var EPS = '\u03b5';
+var S = {unit:null, tab:'min', step:0, timer:null, showDead:false, zoom:0};
+
+var PRESETS = [
+  {p:'(a|b)*abb', s:'abaabb', c:'abb babb ab abab aabb\nbbabb a b abbb'},
+  {p:'(0|1(01*0)*1)*', s:'110', c:'0 11 110 1001 101 111 1111\n10110 100100'},
+  {p:'\\d{3}-\\d{2}-\\d{4}', s:'078-05-1120', c:'file 078-05-1120 and 12-345-6789\nnext 123-45-6789.'},
+  {p:'[A-Za-z_]\\w*', s:'x9_ok', c:'let count_2 = fn(a1, _tmp) + 7;'},
+  {p:'a?a?a?aaa', s:'aaaa', c:'aa aaa aaaa aaaaa aaaaaaa'},
+  {p:'(ab|ba)+', s:'abba', c:'ab ba abab abba baab a b abb'}
+];
+
+function esc(t){
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function plural(n, w){
+  if(n === 1) return '1 ' + w;
+  return n + ' ' + w + (/(ch|sh|s|x)$/.test(w) ? 'es' : 's');
+}
+
+/* ---------------- compile ---------------- */
+function compile(){
+  var src = $('pat').value;
+  try{
+    var r = RM.compileAll([src]);
+    S.unit = r.units[0];
+    $('pat-err').hidden = true;
+  }catch(e){
+    S.unit = null;
+    var pos = (e.pos == null ? 0 : e.pos);
+    $('pat-err').hidden = false;
+    $('pat-err').innerHTML = esc(src.slice(0, pos)) + '<span class="caret">|</span>' +
+      esc(src.slice(pos)) + '\n' + esc(e.message);
+  }
+  S.step = 0;
+  stop();
+}
+
+/* ---------------- stats + alphabet ---------------- */
+function renderStats(){
+  var box = $('stats'), u = S.unit;
+  if(!u){ box.innerHTML = ''; $('alpha').innerHTML = ''; $('alpha-note').textContent = ''; return; }
+  var live = u.min.n - (u.min.dead >= 0 ? 1 : 0);
+  var cells = [
+    [u.nfa.n, EPS + '-NFA states'],
+    [u.dfa.n - (u.dfa.dead >= 0 ? 1 : 0), 'DFA states'],
+    [live, 'minimal'],
+    [u.infinite ? 'infinite' : 'finite', 'language']
+  ];
+  box.innerHTML = cells.map(function(c){
+    var word = typeof c[0] === 'string';
+    return '<div class="stat"><b' + (word ? ' class="txt"' : '') + '>' + esc(c[0]) +
+      '</b><span>' + esc(c[1]) + '</span></div>';
+  }).join('');
+  $('alpha').innerHTML = u.alpha.map(function(iv){
+    return '<span class="sym">' + esc(RM.renderRanges([iv])) + '</span>';
+  }).join('') || '<span class="sym">no symbols</span>';
+  $('alpha-note').textContent = u.nsym + ' symbol class' + (u.nsym === 1 ? '' : 'es');
+}
+
+/* ---------------- the diagram ---------------- */
+function activeSet(){
+  var u = S.unit; if(!u) return {};
+  var m = u.machines[S.tab];
+  var steps = RM.runTrace(m, RM.symbolise(u.alpha, $('subj').value));
+  var i = Math.min(S.step, steps.length-1);
+  return {set: steps[i].set, prev: i > 0 ? steps[i-1].set : null, sym: i > 0 ? steps[i].taken : null,
+          steps: steps};
+}
+function renderMachine(){
+  var plate = $('plate'), u = S.unit;
+  var keep = plate.querySelector('.zoom');
+  plate.innerHTML = ''; plate.appendChild(keep);
+  if(!u) return;
+  var m = u.machines[S.tab], L = RM.layout(m, !S.showDead), act = activeSet();
+  var hot = act.set, prev = act.prev, sym = act.sym;
+  var fit = Math.min(1.3, (plate.clientWidth - 22) / L.w) || 1;
+  var z = S.zoom || fit;
+  var parts = [];
+  parts.push('<svg width="' + Math.round(L.w*z) + '" height="' + Math.round(L.h*z) +
+    '" viewBox="0 0 ' + L.w + ' ' + L.h + '" role="img" aria-label="state diagram">');
+  parts.push('<defs>' +
+    '<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M 0 0 L 10 5 L 0 10 z"/></marker>' +
+    '<marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah-hot" d="M 0 0 L 10 5 L 0 10 z"/></marker>' +
+    '</defs>');
+
+  L.edges.forEach(function(e){
+    var live = prev && hot && prev[e.from] && hot[e.to] &&
+               (e.eps ? false : (sym != null && e.syms.indexOf(sym) >= 0));
+    var cls = 'edge' + (live ? ' hot' : '');
+    parts.push('<path class="' + cls + '" d="' + e.path + '" marker-end="url(#' +
+      (live ? 'ahh' : 'ah') + ')"/>');
+    parts.push('<text class="edge-l' + (live ? ' hot' : '') + (e.eps ? ' eps' : '') +
+      '" x="' + e.lx.toFixed(1) + '" y="' + e.ly.toFixed(1) + '">' + esc(e.lab) + '</text>');
+  });
+
+  var sp = L.pos[m.start];
+  parts.push('<path class="edge" d="M ' + (sp.x - L.r - 40) + ' ' + sp.y + ' L ' +
+    (sp.x - L.r - 4) + ' ' + sp.y + '" marker-end="url(#ah)"/>');
+  parts.push('<text class="startmark" x="' + (sp.x - L.r - 41) + '" y="' + (sp.y - 10) + '">start</text>');
+
+  L.nodes.forEach(function(id){
+    var p = L.pos[id], on = hot && hot[id];
+    var cls = 'node' + (on ? ' on' : '') + (m.dead[id] ? ' dead' : '');
+    parts.push('<g class="' + cls + '">');
+    parts.push('<title>' + esc(m.names[id] + (m.tips ? '  ' + m.tips[id] : '') +
+      (m.accepting[id] ? '  accepting' : '')) + '</title>');
+    parts.push('<circle class="node-c" cx="' + p.x + '" cy="' + p.y + '" r="' + L.r + '"/>');
+    if(m.accepting[id])
+      parts.push('<circle class="ring" cx="' + p.x + '" cy="' + p.y + '" r="' + (L.r-4) + '"/>');
+    parts.push('<text class="node-l" x="' + p.x + '" y="' + p.y + '">' + esc(m.names[id]) + '</text>');
+    parts.push('</g>');
+  });
+  parts.push('</svg>');
+  plate.insertAdjacentHTML('beforeend', parts.join(''));
+
+  var note = m.n + ' states, ' + plural(m.edges.length, 'transition');
+  if(Object.keys(m.dead).length)
+    note += S.showDead ? ', sink shown' : ', sink hidden';
+  $('mach-note').textContent = note;
+}
+
+/* ---------------- transition table ---------------- */
+function renderTable(){
+  var u = S.unit, t = $('dtable');
+  if(!u){ t.innerHTML = ''; return; }
+  var m = u.machines[S.tab], act = activeSet().set, rows = [], head = [];
+  if(S.tab === 'nfa'){
+    head.push('<th>state</th><th>on symbol</th><th>goes to</th>');
+    m.edges.slice(0, 400).forEach(function(e){
+      rows.push('<tr' + (act[e.from] ? ' class="on-row"' : '') + '><th>' + esc(m.names[e.from]) +
+        '</th><td>' + esc(e.syms === null ? EPS : e.lab) + '</td><td>' + esc(m.names[e.to]) + '</td></tr>');
+    });
+  } else {
+    var d = S.tab === 'dfa' ? u.dfa : u.min;
+    head.push('<th>state</th>');
+    u.alpha.forEach(function(iv){ head.push('<th>' + esc(RM.renderRanges([iv])) + '</th>'); });
+    for(var i=0;i<d.n;i++){
+      if(!S.showDead && d.dead === i) continue;
+      var cells = '';
+      for(var a=0;a<u.nsym;a++){
+        var tgt = d.rows[i][a], hide = (!S.showDead && tgt === d.dead) || tgt < 0;
+        cells += hide ? '<td class="dash">&mdash;</td>' : '<td>q' + tgt + '</td>';
+      }
+      rows.push('<tr class="' + (d.acc[i] ? 'acc' : '') + (act[i] ? ' on-row' : '') + '"><th>' +
+        (d.start === i ? '&rarr;' : '') + 'q' + i + (d.acc[i] ? '*' : '') + '</th>' + cells + '</tr>');
+    }
+  }
+  t.innerHTML = '<thead><tr>' + head.join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody>';
+}
+
+/* ---------------- tape ---------------- */
+function renderTape(){
+  var u = S.unit, tape = $('tape'), v = $('verdict'), tr = $('trace');
+  var chars = Array.from($('subj').value);
+  if(!u){ tape.innerHTML = ''; v.className = 'verdict mid'; v.textContent = 'no machine'; tr.textContent = ''; return; }
+  if(S.step > chars.length) S.step = chars.length;
+  if(!chars.length){
+    tape.innerHTML = '<div class="tape-empty">empty string ' + EPS + ' &mdash; the machine reads nothing and answers from the start state</div>';
+  } else {
+    tape.innerHTML = chars.map(function(c, i){
+      var cls = 'cell' + (i < S.step ? ' done' : '') + (i === S.step ? ' now' : '');
+      return '<div class="' + cls + '">' + esc(c === ' ' ? '\u2423' : c) + '</div>';
+    }).join('') + '<div class="cell eot">end</div>';
+  }
+  var act = activeSet(), m = u.machines[S.tab], steps = act.steps;
+  var done = S.step >= chars.length;
+  var live = Object.keys(act.set).length;
+  if(!live){ v.className = 'verdict no'; v.textContent = 'stuck'; }
+  else if(!done){ v.className = 'verdict mid'; v.textContent = 'reading'; }
+  else if(RM.accepts(m, act.set)){ v.className = 'verdict yes'; v.textContent = 'accepted'; }
+  else { v.className = 'verdict no'; v.textContent = 'rejected'; }
+
+  var line = [], i;
+  for(i=0;i<=S.step && i<steps.length;i++){
+    var names = Object.keys(steps[i].set).map(Number).sort(function(a,b){ return a-b; })
+      .map(function(x){ return m.names[x]; });
+    if(i > 0) line.push(' -' + (chars[i-1] === ' ' ? '\u2423' : chars[i-1]) + '-> ');
+    line.push(names.length ? '{' + names.join(',') + '}' : '{}');
+  }
+  tr.textContent = line.join('');
+  $('back').disabled = S.step === 0;
+  $('step').disabled = done;
+  $('play').textContent = S.timer ? 'Pause' : 'Play';
+}
+
+/* ---------------- matches ---------------- */
+function renderMatches(){
+  var u = S.unit, box = $('hits');
+  var text = $('corpus').value;
+  if(!u){ box.textContent = ''; $('hit-note').textContent = ''; return; }
+  var ms = RM.matchAll(u.min, u.alpha, text, 400);
+  var cps = Array.from(text), out = '', at = 0;
+  ms.forEach(function(m){
+    out += esc(cps.slice(at, m.start).join(''));
+    out += '<span class="hit' + (m.end === m.start ? ' z' : '') + '">' +
+      (m.end === m.start ? EPS : esc(m.text)) + '</span>';
+    at = m.end;
+  });
+  out += esc(cps.slice(at).join(''));
+  box.innerHTML = out || '<span style="color:var(--faint)">nothing to search</span>';
+  var nonEmpty = ms.filter(function(m){ return m.end > m.start; }).length;
+  $('hit-note').innerHTML = '<span class="count">' + plural(nonEmpty, 'match') + '</span>';
+}
+
+/* ---------------- notes ---------------- */
+function renderNotes(){
+  var u = S.unit, n = $('notes');
+  if(!u){ n.innerHTML = '<p>Fix the pattern and the account of its construction comes back.</p>'; return; }
+  var live = u.min.n - (u.min.dead >= 0 ? 1 : 0);
+  var dfaLive = u.dfa.n - (u.dfa.dead >= 0 ? 1 : 0);
+  var pow = u.nfa.n > 40 ? '2^' + u.nfa.n : Math.pow(2, u.nfa.n).toLocaleString('en-US');
+  n.innerHTML =
+    '<p><b>Thompson (1968).</b> Every literal in <code class="m">' + esc($('pat').value) +
+    '</code> buys two states and one edge; each <code class="m">|</code>, <code class="m">*</code> ' +
+    'and <code class="m">?</code> buys two more and stitches the pieces with ' + EPS +
+    '-moves. Nothing is chosen: ' + plural(u.literals, 'literal position') + ' mechanically becomes ' +
+    plural(u.nfa.n, 'state') + ' and ' + plural(u.nfa.edges.length, 'transition') + '.</p>' +
+    '<p><b>Rabin and Scott (1959).</b> The subset construction replaces "the machine is in some set of ' +
+    'states" with a single state named by that set. In principle it could reach ' + pow +
+    ' of them; here only ' + dfaLive + ' subsets are actually reachable' +
+    (u.dfa.dead >= 0 ? ', plus the sink that swallows everything else' : '') +
+    '. That gap is the usual case, and it is why determinising is practical.</p>' +
+    '<p><b>Moore (1956).</b> Refinement starts from two blocks &mdash; accepting and not &mdash; and ' +
+    'splits any block whose members disagree about where a symbol sends them. It stops at ' + live +
+    ' distinguishable state' + (live === 1 ? '' : 's') + ', which Myhill&ndash;Nerode says is the ' +
+    'true count: no automaton with fewer accepts exactly this language. The language itself is ' +
+    (u.infinite ? '<em>infinite</em> &mdash; some cycle lies on a path to an accepting state.' :
+      '<em>finite</em> &mdash; no cycle survives on any accepting path.') + '</p>';
+}
+
+/* ---------------- equivalence ---------------- */
+function words(list){
+  if(!list.length) return '<span class="word emptyw">(no strings at all)</span>';
+  return list.map(function(w){
+    return '<span class="word' + (w === '' ? ' emptyw' : '') + '">' + (w === '' ? EPS : esc(w)) + '</span>';
+  }).join('');
+}
+function doCompare(){
+  var box = $('eqout'), a = $('pat').value, b = $('pat2').value;
+  var r;
+  try{ r = RM.compileAll([a, b]); }
+  catch(e){
+    box.className = 'eqout diff';
+    box.innerHTML = '<h3>That pair will not compile</h3><p>' + esc(e.message) + '</p>';
+    return;
+  }
+  var A = r.units[0].min, B = r.units[1].min;
+  var res = RM.compare(A, B, r.alpha, r.nsym);
+  if(res.same){
+    box.className = 'eqout same';
+    box.innerHTML = '<h3>Same language</h3><p>The product automaton reached ' +
+      plural(res.pairs, 'reachable pair') + ' of states and never found one where the two machines ' +
+      'disagree. That is a proof over all strings, not a sample.</p>' +
+      '<div class="words">' + words(RM.shortestWords(A, r.alpha, r.nsym, 7, 12)) + '</div>';
+  } else {
+    box.className = 'eqout diff';
+    box.innerHTML = '<h3>Different languages</h3><p>The shortest string that tells them apart, ' +
+      'found by walking both machines in lockstep:</p>' +
+      '<div><span class="witness">' + (res.witness === '' ? EPS + ' (the empty string)' : esc(res.witness)) +
+      '</span></div><p style="margin-top:8px">Only the <b>' + res.side + '</b> pattern accepts it.</p>' +
+      '<div class="words"><span class="count" style="margin-right:4px">first</span>' +
+      words(RM.shortestWords(A, r.alpha, r.nsym, 5, 10)) + '</div>' +
+      '<div class="words"><span class="count" style="margin-right:4px">second</span>' +
+      words(RM.shortestWords(B, r.alpha, r.nsym, 5, 10)) + '</div>';
+  }
+}
+
+/* ---------------- driving ---------------- */
+function render(){
+  renderStats(); renderMachine(); renderTable(); renderTape(); renderMatches(); renderNotes();
+  markPresets();
+}
+function recompile(){ compile(); S.zoom = 0; render(); }
+function stop(){ if(S.timer){ clearInterval(S.timer); S.timer = null; } }
+function stepFwd(){
+  var n = Array.from($('subj').value).length;
+  if(S.step >= n){ stop(); return; }
+  S.step++; renderMachine(); renderTable(); renderTape();
+}
+function markPresets(){
+  var cur = $('pat').value;
+  Array.prototype.forEach.call(document.querySelectorAll('.preset'), function(b){
+    b.setAttribute('aria-pressed', b.dataset.p === cur ? 'true' : 'false');
+  });
+}
+
+/* presets */
+$('presets').innerHTML = PRESETS.map(function(p, i){
+  return '<button type="button" class="preset" data-i="' + i + '" data-p="' + esc(p.p) + '">' +
+    esc(p.p) + '</button>';
+}).join('');
+$('presets').addEventListener('click', function(e){
+  var b = e.target.closest('.preset'); if(!b) return;
+  var p = PRESETS[+b.dataset.i];
+  $('pat').value = p.p; $('subj').value = p.s; $('corpus').value = p.c;
+  recompile();
+});
+
+/* legend gets the sink switch, so the drawing stays classic by default */
+$('live-note').innerHTML = '<label style="cursor:pointer"><input type="checkbox" id="deadbox"> ' +
+  'show the sink</label>';
+$('deadbox').addEventListener('change', function(){
+  S.showDead = this.checked; S.zoom = 0; renderMachine(); renderTable();
+});
+
+/* tabs */
+$('tabs').addEventListener('click', function(e){
+  var b = e.target.closest('.tab'); if(!b) return;
+  S.tab = b.dataset.k; S.zoom = 0;
+  Array.prototype.forEach.call($('tabs').children, function(t){
+    t.setAttribute('aria-selected', t === b ? 'true' : 'false');
+  });
+  renderMachine(); renderTable(); renderTape();
+});
+
+/* inputs */
+var patTimer = null;
+$('pat').addEventListener('input', function(){
+  clearTimeout(patTimer); patTimer = setTimeout(recompile, 160);
+});
+$('subj').addEventListener('input', function(){
+  S.step = 0; stop(); renderMachine(); renderTable(); renderTape();
+});
+$('corpus').addEventListener('input', renderMatches);
+$('cmp').addEventListener('click', doCompare);
+$('pat2').addEventListener('keydown', function(e){ if(e.key === 'Enter') doCompare(); });
+
+$('step').addEventListener('click', function(){ stop(); stepFwd(); $('play').textContent = 'Play'; });
+$('back').addEventListener('click', function(){
+  stop(); if(S.step > 0) S.step--; renderMachine(); renderTable(); renderTape();
+});
+$('rew').addEventListener('click', function(){
+  stop(); S.step = 0; renderMachine(); renderTable(); renderTape();
+});
+$('play').addEventListener('click', function(){
+  if(S.timer){ stop(); renderTape(); return; }
+  var n = Array.from($('subj').value).length;
+  if(S.step >= n) S.step = 0;
+  S.timer = setInterval(stepFwd, 620);
+  renderTape();
+});
+
+/* zoom */
+$('zin').addEventListener('click', function(){ bump(1.25); });
+$('zout').addEventListener('click', function(){ bump(0.8); });
+function bump(f){
+  var svg = $('plate').querySelector('svg');
+  var cur = S.zoom || (svg ? svg.getAttribute('width') / svg.viewBox.baseVal.width : 1);
+  S.zoom = Math.max(0.3, Math.min(2.4, cur * f));
+  renderMachine();
+}
+
+/* theme: the host may stamp one; this only overrides on request */
+$('tgl').addEventListener('click', function(){
+  var root = document.documentElement;
+  var dark = root.getAttribute('data-theme') === 'dark' ||
+    (!root.getAttribute('data-theme') && window.matchMedia &&
+     window.matchMedia('(prefers-color-scheme: dark)').matches);
+  root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  try{ localStorage.setItem('rm-theme', dark ? 'light' : 'dark'); }catch(err){}
+  renderMachine();
+});
+try{
+  var saved = localStorage.getItem('rm-theme');
+  if(saved) document.documentElement.setAttribute('data-theme', saved);
+}catch(err){}
+
+document.addEventListener('keydown', function(e){
+  var tag = (e.target.tagName || '').toLowerCase();
+  if(tag === 'input' || tag === 'textarea') return;
+  if(e.key === '/'){ e.preventDefault(); $('pat').focus(); $('pat').select(); }
+  if(e.key === 'ArrowRight'){ e.preventDefault(); stop(); stepFwd(); }
+  if(e.key === 'ArrowLeft'){ e.preventDefault(); stop(); if(S.step > 0) S.step--; render(); }
+});
+window.addEventListener('resize', function(){ if(!S.zoom) renderMachine(); });
+
+/* first frame: a machine already built, a string half read */
+$('corpus').value = PRESETS[0].c;
+compile();
+S.step = 3;
+render();
+doCompare();
+})();
+</script>
