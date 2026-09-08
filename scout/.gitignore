@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+# Local scan databases and cached HTTP responses — machine-specific, and the
+# database grows continuously as the mention baseline accumulates.
+*.db
+*.db-wal
+*.db-shm
+.cache/
+scans.jsonl
+report.html

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scout-screener"
+version = "1.0.0"
+description = "Social-momentum equity screener with a quantitative filter stack"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# No runtime dependencies. Everything is stdlib, so this drops onto any box
+# with a modern Python and runs. Optional extras below are for convenience only.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.5"]
+
+[project.scripts]
+scout = "scout.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scout*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# SIM905: the lexicons and stopword lists are authored as readable word blocks
+# and split at import. A list literal of 300 quoted strings would be far worse
+# to maintain, which is the opposite of what the rule is for.
+ignore = ["E501", "SIM905"]
