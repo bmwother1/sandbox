@@ -6,11 +6,11 @@ METHOD:PUBLISH
 X-WR-CALNAME:FE Lock-In
 BEGIN:VEVENT
 UID:fe-lock-in-20260924@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260924T070000
 DURATION:PT15M
 SUMMARY:FE day 1: Math\, diagnostic
-DESCRIPTION:Day 1 of 21. 21 days to the FE (Thu Oct 15). Start with the 2
+DESCRIPTION:Day 1 of 20. 20 days to the FE (Wed Oct 14). Start with the 2
  0-question diagnostic so the platform learns your weak spots. Today you 
  are learning: Math 1/3: Algebra\, trig\, complex numbers. Mathematics is
   11-17 of your 110 questions. Math shows up everywhere else too\, so thi
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260925@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260925T070000
 DURATION:PT15M
 SUMMARY:FE day 2: Math\, Circuits
-DESCRIPTION:Day 2 of 21. 20 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 2 of 20. 19 days to the FE (Wed Oct 14). Today you are le
  arning: Math 2/3: Calculus and differential equations\; Math 3/3: Linear
   algebra\, vectors\, discrete math\; Circuits 1/5: DC fundamentals\, KCL
  /KVL\, dividers. Mathematics is 11-17 of your 110 questions. Math shows 
@@ -46,18 +46,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260926@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260926T070000
 DURATION:PT15M
 SUMMARY:FE day 3: Circuits
-DESCRIPTION:Day 3 of 21. 19 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 3 of 20. 18 days to the FE (Wed Oct 14). Today you are le
  arning: Circuits 2/5: Node and mesh analysis\, superposition\; Circuits 
  3/5: Thevenin\, Norton\, max power\, C and L\; Circuits 4/5: AC waveform
  s\, phasors\, impedance. Circuit Analysis (DC and AC Steady State) is 15
  -23 of your 110 questions. The biggest block on the exam. Every point he
  re matters. Formula to know cold: Node: Σ (Vn − Vk)/R = source curren
  ts out. Mesh: Σ IR drops = Σ source voltages around the loop. Every pr
- oblem you miss today is one you will not miss on the 15th.
+ oblem you miss today is one you will not miss on exam day.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
@@ -66,11 +66,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260927@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260927T070000
 DURATION:PT15M
 SUMMARY:FE day 4: Circuits\, weekly quiz
-DESCRIPTION:Day 4 of 21. 18 days to the FE (Thu Oct 15). Weekly quiz toda
+DESCRIPTION:Day 4 of 20. 17 days to the FE (Wed Oct 14). Weekly quiz toda
  y: 20 questions on this week's material\, 58 minutes at exam pace. Today
   you are learning: Circuits 5/5: AC circuit analysis and AC Thevenin. Ci
  rcuit Analysis (DC and AC Steady State) is 15-23 of your 110 questions. 
@@ -85,11 +85,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260928@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260928T070000
 DURATION:PT15M
 SUMMARY:FE day 5: Econ\, Linear Systems
-DESCRIPTION:Day 5 of 21. 17 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 5 of 20. 16 days to the FE (Wed Oct 14). Today you are le
  arning: Econ 1/1: Time value of money and comparing alternatives\; Linea
  r Systems 1/2: Transients and resonance. Engineering Economics is 3-5 of
   your 110 questions. Formula-lookup points: learn the factor tables and 
@@ -104,11 +104,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260929@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260929T070000
 DURATION:PT15M
 SUMMARY:FE day 6: Linear Systems\, Materials\, Electronics
-DESCRIPTION:Day 6 of 21. 16 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 6 of 20. 15 days to the FE (Wed Oct 14). Today you are le
  arning: Linear Systems 2/2: Laplace transforms and transfer functions\; 
  Materials 1/1: Conductors\, dielectrics\, magnetics\, semiconductors\; E
  lectronics 1/3: Diodes\, rectifiers\, BJTs and MOSFETs. Linear Systems i
@@ -124,11 +124,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20260930@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20260930T070000
 DURATION:PT15M
 SUMMARY:FE day 7: Electronics
-DESCRIPTION:Day 7 of 21. 15 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 7 of 20. 14 days to the FE (Wed Oct 14). Today you are le
  arning: Electronics 2/3: Bias circuits and small-signal amplifiers\; Ele
  ctronics 3/3: Op-amps\, instrumentation\, power electronics. Electronics
   is 7-11 of your 110 questions. Formula to know cold: gm = IC/VT. rπ = 
@@ -143,11 +143,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261001@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261001T070000
 DURATION:PT15M
 SUMMARY:FE day 8: Prob & Stats\, Digital
-DESCRIPTION:Day 8 of 21. 14 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 8 of 20. 13 days to the FE (Wed Oct 14). Today you are le
  arning: Prob & Stats 1/1: Statistics\, distributions\, confidence interv
  als\; Digital 1/3: Number systems\, Boolean algebra\, K-maps\; Digital 2
  /3: Combinational blocks\, flip-flops\, counters. Probability and Statis
@@ -163,11 +163,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261002@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261002T070000
 DURATION:PT15M
 SUMMARY:FE day 9: Digital\, Ethics
-DESCRIPTION:Day 9 of 21. 13 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 9 of 20. 12 days to the FE (Wed Oct 14). Today you are le
  arning: Digital 3/3: State machines\, PLDs\, timing and hazards\; Ethics
   1/1: Model Rules\, intellectual property\, safety. Digital Systems is 8
  -12 of your 110 questions. Very pattern-based. Drill it and it becomes a
@@ -182,11 +182,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261003@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261003T070000
 DURATION:PT15M
 SUMMARY:FE day 10: Power\, half mock
-DESCRIPTION:Day 10 of 21. 12 days to the FE (Thu Oct 15). Checkpoint half
+DESCRIPTION:Day 10 of 20. 11 days to the FE (Wed Oct 14). Checkpoint half
  -mock today: 55 questions\, 2 h 40 min\, all topics. Real exam pace\, ha
  ndbook only. Today you are learning: Power 1/3: Complex power\, power fa
  ctor\, three-phase. Power Systems is 8-12 of your 110 questions. Three-p
@@ -202,11 +202,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261004@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261004T070000
 DURATION:PT15M
 SUMMARY:FE day 11: Power\, weekly quiz\, mock review
-DESCRIPTION:Day 11 of 21. 11 days to the FE (Thu Oct 15). Review every mi
+DESCRIPTION:Day 11 of 20. 10 days to the FE (Wed Oct 14). Review every mi
  ssed and flagged question from your mock first. Add each one to your err
  or log. Weekly quiz today: 20 questions on this week's material\, 58 min
  utes at exam pace. Today you are learning: Power 2/3: Transformers\, per
@@ -223,18 +223,18 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261005@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261005T070000
 DURATION:PT15M
 SUMMARY:FE day 12: Power\, Controls
-DESCRIPTION:Day 12 of 21. 10 days to the FE (Thu Oct 15). Today you are l
- earning: Power 3/3: Motors and generators\; Controls 1/2: Block diagrams
- \, time response\, steady-state error\; Controls 2/2: Stability\, Bode p
- lots\, state variables. Power Systems is 8-12 of your 110 questions. Thr
- ee-phase and power-factor problems repeat constantly. Formula to know co
- ld: ns = 120f/P rpm. Slip s = (ns − n)/ns. Rotor frequency = s·f. DC 
- motor: V = E + Ia·Ra\, E = Kφω. Momentum is built in the first ten mi
- nutes. Start with the easiest problem.
+DESCRIPTION:Day 12 of 20. 9 days to the FE (Wed Oct 14). Today you are le
+ arning: Power 3/3: Motors and generators\; Controls 1/2: Block diagrams\
+ , time response\, steady-state error\; Controls 2/2: Stability\, Bode pl
+ ots\, state variables. Power Systems is 8-12 of your 110 questions. Thre
+ e-phase and power-factor problems repeat constantly. Formula to know col
+ d: ns = 120f/P rpm. Slip s = (ns − n)/ns. Rotor frequency = s·f. DC m
+ otor: V = E + Ia·Ra\, E = Kφω. Momentum is built in the first ten min
+ utes. Start with the easiest problem.
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:PT0M
@@ -243,11 +243,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261006@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261006T070000
 DURATION:PT15M
 SUMMARY:FE day 13: Computer Sys.
-DESCRIPTION:Day 13 of 21. 9 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 13 of 20. 8 days to the FE (Wed Oct 14). Today you are le
  arning: Computer Sys. 1/2: Architecture\, performance\, pipelining\, cac
  he\; Computer Sys. 2/2: Memory systems\, microprocessors\, interfacing. 
  Computer Systems is 5-8 of your 110 questions. Formula to know cold: CPU
@@ -262,11 +262,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261007@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261007T070000
 DURATION:PT15M
 SUMMARY:FE day 14: Software\, Networks\, Signal Proc.
-DESCRIPTION:Day 14 of 21. 8 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 14 of 20. 7 days to the FE (Wed Oct 14). Today you are le
  arning: Software 1/1: Algorithms\, data structures\, software design\; N
  etworks 1/1: Layers\, addressing\, routing\, LANs\; Signal Proc. 1/2: Sa
  mpling\, aliasing\, analog filters. Software Engineering is 4-6 of your 
@@ -282,11 +282,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261008@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261008T070000
 DURATION:PT15M
 SUMMARY:FE day 15: Signal Proc.\, Comms
-DESCRIPTION:Day 15 of 21. 7 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 15 of 20. 6 days to the FE (Wed Oct 14). Today you are le
  arning: Signal Proc. 2/2: Digital filters and z-transforms\; Comms 1/2: 
  Fourier analysis and analog modulation. Signal Processing is 5-8 of your
   110 questions. Formula to know cold: x[n − k] ↔ z^(−k)X(z). Stabl
@@ -300,11 +300,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261009@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261009T070000
 DURATION:PT15M
 SUMMARY:FE day 16: Comms\, EM
-DESCRIPTION:Day 16 of 21. 6 days to the FE (Thu Oct 15). Today you are le
+DESCRIPTION:Day 16 of 20. 5 days to the FE (Wed Oct 14). Today you are le
  arning: Comms 2/2: Digital communications\, PCM\, multiplexing\, noise\;
   EM 1/2: Electrostatics and magnetostatics\; EM 2/2: Waves\, transmissio
  n lines\, EMC. Communications is 5-8 of your 110 questions. Formula to k
@@ -319,11 +319,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261010@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261010T070000
 DURATION:PT15M
 SUMMARY:FE: full mock exam today
-DESCRIPTION:Day 17 of 21. 5 days to the FE (Thu Oct 15). FULL MOCK EXAM t
+DESCRIPTION:Day 17 of 20. 4 days to the FE (Wed Oct 14). FULL MOCK EXAM t
  oday: 110 questions\, 5 h 20 min\, break after question 55. Treat it lik
  e the real thing: handbook only\, approved calculator\, no phone. Mistak
  es on practice are free. Mistakes on exam day cost you.
@@ -335,11 +335,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261011@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261011T070000
 DURATION:PT15M
 SUMMARY:FE day 18: weekly quiz\, mock review
-DESCRIPTION:Day 18 of 21. 4 days to the FE (Thu Oct 15). Review every mis
+DESCRIPTION:Day 18 of 20. 3 days to the FE (Wed Oct 14). Review every mis
  sed and flagged question from your mock first. Add each one to your erro
  r log. Weekly quiz today: 20 questions on this week's material\, 58 minu
  tes at exam pace. A pass is a pass. Nobody asks your score. Keep your ey
@@ -352,26 +352,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:fe-lock-in-20261012@fe-study
-DTSTAMP:20260924T004440Z
+DTSTAMP:20260924T004947Z
 DTSTART:20261012T070000
 DURATION:PT15M
-SUMMARY:FE day 19: targeted review
-DESCRIPTION:Day 19 of 21. 3 days to the FE (Thu Oct 15). 2 targeted revie
- w blocks on your weakest topics. Keep the calculator you will use on exa
- m day in your hand today.
-BEGIN:VALARM
-ACTION:DISPLAY
-TRIGGER:PT0M
-DESCRIPTION:FE day 19: targeted review
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:fe-lock-in-20261013@fe-study
-DTSTAMP:20260924T004440Z
-DTSTART:20261013T070000
-DURATION:PT15M
 SUMMARY:FE: final review day
-DESCRIPTION:Day 20 of 21. 2 days to the FE (Thu Oct 15). Final review day
+DESCRIPTION:Day 19 of 20. 2 days to the FE (Wed Oct 14). Final review day
  . Run the whole equation sheet once\, redo every question in your error 
  log\, then a short mixed set to stay sharp. Stop by early evening.
 BEGIN:VALARM
@@ -381,12 +366,12 @@ DESCRIPTION:FE: final review day
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fe-lock-in-20261014@fe-study
-DTSTAMP:20260924T004440Z
-DTSTART:20261014T070000
+UID:fe-lock-in-20261013@fe-study
+DTSTAMP:20260924T004947Z
+DTSTART:20261013T070000
 DURATION:PT15M
 SUMMARY:FE tomorrow: light review\, pack your bag
-DESCRIPTION:Day 21 of 21. 1 day to the FE (Thu Oct 15). Tomorrow is the e
+DESCRIPTION:Day 20 of 20. 1 day to the FE (Wed Oct 14). Tomorrow is the e
  xam. Today is light: skim your error log and the equation sheet\, confir
  m your appointment time and ID\, pack your approved calculator. No new m
  aterial after dinner. Sleep early.
@@ -397,9 +382,9 @@ DESCRIPTION:FE tomorrow: light review\, pack your bag
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:fe-lock-in-20261015@fe-study
-DTSTAMP:20260924T004440Z
-DTSTART:20261015T070000
+UID:fe-lock-in-20261014@fe-study
+DTSTAMP:20260924T004947Z
+DTSTART:20261014T070000
 DURATION:PT15M
 SUMMARY:FE Electrical and Computer exam today
 DESCRIPTION:Exam day. You did the work. Eat breakfast\, bring your ID and

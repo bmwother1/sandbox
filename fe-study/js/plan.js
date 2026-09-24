@@ -161,7 +161,7 @@
   var PUSH = [
     'Consistency beats cramming. Show up, do the blocks, check them off.',
     'You do not need to know everything. You need to know where it is in the handbook and how to use it fast.',
-    'Every problem you miss today is one you will not miss on the 15th.',
+    'Every problem you miss today is one you will not miss on exam day.',
     'Two focused blocks beat six distracted hours. Phone in the other room.',
     'The FE rewards breadth. Easy points count the same as hard ones, so bank them.',
     'Work the problem with the handbook open, the way you will on exam day.',

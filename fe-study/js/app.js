@@ -89,6 +89,14 @@
     Object.keys(f).forEach(function (k) { if (s[k] === undefined) s[k] = f[k]; });
     Object.keys(f.settings).forEach(function (k) { if (s.settings[k] === undefined) s.settings[k] = f.settings[k]; });
     if (!s.plan || !s.plan.days) s.plan = FE.buildPlan({ start: s.settings.startDate, exam: s.settings.examDate });
+    // One-time fix: the first published version assumed Oct 15; the exam is Oct 14.
+    if (!s.settings.dateFix1) {
+      if (s.settings.examDate === '2026-10-15') {
+        s.settings.examDate = FE.EXAM.defaultExamDate;
+        s.plan = FE.buildPlan({ start: s.plan.start, exam: s.settings.examDate, skipDiagnostic: !!s.done.diag });
+      }
+      s.settings.dateFix1 = true;
+    }
     return s;
   }
   function persistLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } }
@@ -572,23 +580,25 @@
   function viewToday() {
     var d0 = today(), dl = daysLeft();
     var day = dayFor(d0);
+    var early = !day && D.diffDays(d0, S.plan.start) > 0;
+    if (early) day = S.plan.days[0];
     var behind = behindTasks();
     var prog = planProgress();
-    var msg = FE.morningMessage(S.plan, d0, { behind: behind.length });
+    var msg = FE.morningMessage(S.plan, dayFor(d0) ? d0 : S.plan.days.length && D.diffDays(d0, S.plan.start) > 0 ? S.plan.days[0].date : d0, { behind: behind.length });
     var h = '<div class="page">';
     if (S.session) h += sessionBanner();
     h += '<section class="hero">' +
       '<div class="countdown"><span class="n num">' + Math.max(dl, 0) + '</span><span class="u">' + (dl === 1 ? 'day' : 'days') + ' to the FE</span></div>' +
       '<div class="stack">' +
-      '<div class="eyebrow">' + esc(D.DOW[D.dow(d0)]) + ', ' + esc(D.pretty(d0)) + (day ? ' · Day ' + (day.index + 1) + ' of ' + S.plan.days.length : '') + '</div>' +
-      '<h1>' + (dl > 0 ? 'Today\'s work' : dl === 0 ? 'Exam day' : 'Exam complete') + '</h1>' +
+      '<div class="eyebrow">' + esc(D.DOW[D.dow(d0)]) + ', ' + esc(D.pretty(d0)) + (day && !early ? ' · Day ' + (day.index + 1) + ' of ' + S.plan.days.length : early ? ' · plan starts tomorrow' : '') + '</div>' +
+      '<h1>' + (early ? 'Tomorrow\'s work' : dl > 0 ? 'Today\'s work' : dl === 0 ? 'Exam day' : 'Exam complete') + '</h1>' +
       '<div class="row small muted"><span>Plan ' + pct(prog.done, prog.total) + '% complete</span><span>·</span><span>' + plural(streak(), 'day') + ' streak</span>' +
       (behind.length ? '<span class="chip warn">' + plural(behind.length, 'block') + ' behind</span>' : '<span class="chip good">On track</span>') + '</div>' +
       '<div class="meter" aria-label="Plan progress"><i style="width:' + pct(prog.done, prog.total) + '%"></i></div>' +
       '</div></section>';
-    h += '<section class="message"><div class="eyebrow">This morning\'s message</div><p style="margin:.35em 0 0">' + esc(msg) + '</p></section>';
+    h += '<section class="message"><div class="eyebrow">' + (early ? 'Tomorrow morning\'s message' : 'This morning\'s message') + '</div><p style="margin:.35em 0 0">' + esc(msg) + '</p></section>';
 
-    h += '<section class="card"><div class="row between"><h2>Today</h2>' + (day ? '<span class="chip">' + esc(dayTypeLabel(day.type)) + '</span>' : '') + '</div>';
+    h += '<section class="card"><div class="row between"><h2>' + (early ? 'Day 1 starts ' + esc(D.pretty(day.date, true)) : 'Today') + '</h2>' + (day ? '<span class="chip">' + esc(early ? 'Get a head start tonight' : dayTypeLabel(day.type)) + '</span>' : '') + '</div>';
     if (!day || !day.tasks.length) {
       h += '<p class="muted">' + (dl <= 0 ? 'No study blocks today. Good luck on the exam.' : 'Nothing scheduled today. Knock out a practice set or catch up below.') + '</p>';
     } else {
@@ -1381,7 +1391,7 @@
   function boot() {
     var loaded = loadLocal();
     S = normalize(loaded || fresh());
-    if (!loaded) persistLocal();
+    persistLocal();
     var app = document.getElementById('app');
     app.addEventListener('click', onClick);
     app.addEventListener('input', onInput);

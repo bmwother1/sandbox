@@ -8,7 +8,7 @@ FE.EXAM = {
   questions: 110,
   minutes: 320, // 5 h 20 min of exam time inside a 6 h appointment
   sectionSplit: 55, // scheduled 25-minute break is offered after the first half
-  defaultExamDate: '2026-10-15',
+  defaultExamDate: '2026-10-14',
   defaultStartDate: '2026-09-24',
 };
 

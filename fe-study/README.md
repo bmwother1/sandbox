@@ -1,7 +1,7 @@
 # FE Lock-In
 
 An all-in-one study platform for the **NCEES FE Electrical and Computer** exam,
-built around a 21-day plan ending on exam day, **Thursday, October 15, 2026**.
+built around a 20-day plan ending on exam day, **Wednesday, October 14, 2026**.
 No build step, no server: open `index.html` in a browser.
 
 ## What's inside
@@ -9,7 +9,7 @@ No build step, no server: open `index.html` in a browser.
 | Area | What you get |
 |---|---|
 | **Today** | Countdown, the morning message, today's blocks with one-click start, a catch-up list when you fall behind, and a readiness bar for every knowledge area |
-| **Study plan** | Day-by-day schedule covering all 17 areas of the E&C spec, front-loaded by exam weight. Weekly quiz every Sunday, a half-length checkpoint mock on Oct 3, a full mock on Oct 10, final review Oct 13, a light exam eve Oct 14. One click rebuilds it from today if you slip |
+| **Study plan** | Day-by-day schedule covering all 17 areas of the E&C spec, front-loaded by exam weight. Weekly quiz every Sunday, a half-length checkpoint mock on Oct 3, a full mock on Oct 10, final review Oct 12, a light exam eve Oct 13. One click rebuilds it from today if you slip |
 | **Lessons** | 35 lesson blocks (about 75-90 minutes each with practice) across Math, Prob & Stats, Ethics, Econ, Materials, Circuits, Linear Systems, Signal Processing, Electronics, Power, EM, Controls, Comms, Networks, Digital, Computer Systems, Software. Each has worked examples, exam traps, the handbook chapter to use, and a "know this cold" formula |
 | **Practice** | 400+ hand-written problems with worked solutions, plus 64 generators that produce fresh numeric variants every time. Instant feedback, a handbook search keyword for every question, custom sets by topic, weakest-topic sets, and an error log you redo until each miss is fixed |
 | **Weekly quizzes** | 20 questions on exactly what that week covered, at exam pace (58 minutes), answers revealed at the end |
