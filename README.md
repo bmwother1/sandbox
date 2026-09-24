@@ -1,5 +1,7 @@
 # Draft Room Oracle
 
+> Also in this repo: [**FE Lock-In**](fe-study/README.md), a study platform for the FE Electrical and Computer exam.
+
 A live fantasy football draft assistant. Single HTML file, no build, no server —
 open `index.html` and it works, including offline once loaded.
 

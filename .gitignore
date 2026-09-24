@@ -3,3 +3,6 @@
 # leave a duplicate that silently goes stale whenever index.html changes.
 Draft Room Oracle.html
 *.local.html
+
+# FE Lock-In standalone build output (regenerate with node fe-study/tools/build.js)
+fe-study/dist/
