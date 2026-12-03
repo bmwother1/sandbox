@@ -1,0 +1,641 @@
+{
+ "parts": [
+  {
+   "name": "barrel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    94.8,
+    94.8,
+    4.6
+   ],
+   "fits_bed": true,
+   "note": "Barrel. In this hand-turned version it is fixed to its arbor, so winding drives the train directly.",
+   "volume_cm3": 11.2
+  },
+  {
+   "name": "centre_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    71.3,
+    71.2,
+    8.6
+   ],
+   "fits_bed": true,
+   "note": "Centre wheel (54) with its pinion (15). Print wheel-side down.",
+   "volume_cm3": 5.7
+  },
+  {
+   "name": "third_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    63.7,
+    63.7,
+    14.4
+   ],
+   "fits_bed": true,
+   "note": "Third wheel (48) with its pinion (12). Print wheel-side down.",
+   "volume_cm3": 5.6
+  },
+  {
+   "name": "fourth_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    63.7,
+    63.7,
+    18.4
+   ],
+   "fits_bed": true,
+   "note": "Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.",
+   "volume_cm3": 4.7
+  },
+  {
+   "name": "escape_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    47.7,
+    47.5,
+    8.0
+   ],
+   "fits_bed": true,
+   "note": "Escape wheel (15 hooked teeth) with its pinion (12). Print wheel-side down.",
+   "volume_cm3": 2.3
+  },
+  {
+   "name": "pallet_fork",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    42.4,
+    37.6,
+    5.6
+   ],
+   "fits_bed": true,
+   "note": "Pallet fork with both stones. Print fork-side down, stones pointing up.",
+   "volume_cm3": 1.0
+  },
+  {
+   "name": "balance_roller",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    18.0,
+    18.0,
+    1.8
+   ],
+   "fits_bed": true,
+   "note": "Roller. Press a 6 mm piece of 3 mm rod into the off-centre hole as the impulse pin.",
+   "volume_cm3": 0.4
+  },
+  {
+   "name": "balance_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    80.0,
+    4.0
+   ],
+   "fits_bed": true,
+   "note": "Balance wheel. Eight M3x6 screws in the rim are the timing screws.",
+   "volume_cm3": 7.3
+  },
+  {
+   "name": "hairspring_1.0",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    58.6,
+    51.6,
+    2.4
+   ],
+   "fits_bed": true,
+   "note": "Hairspring, 1.0 mm coils. Print in PETG. Fit only one hairspring.",
+   "volume_cm3": 1.7
+  },
+  {
+   "name": "hairspring_0.85",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    58.5,
+    51.5,
+    2.4
+   ],
+   "fits_bed": true,
+   "note": "Alternative hairspring (0.85 mm coils) to make the balance slower.",
+   "volume_cm3": 1.5
+  },
+  {
+   "name": "hairspring_1.15",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    58.7,
+    51.8,
+    2.4
+   ],
+   "fits_bed": true,
+   "note": "Alternative hairspring (1.15 mm coils) to make the balance faster.",
+   "volume_cm3": 1.9
+  },
+  {
+   "name": "ratchet_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    64.3,
+    64.3,
+    4.0
+   ],
+   "fits_bed": true,
+   "note": "Ratchet wheel (48), pressed onto the top of the barrel arbor.",
+   "volume_cm3": 10.9
+  },
+  {
+   "name": "crown_wheel_knob",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    34.1,
+    34.1,
+    19.5
+   ],
+   "fits_bed": true,
+   "note": "Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.",
+   "volume_cm3": 11.7
+  },
+  {
+   "name": "winding_collar",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.4,
+    6.4,
+    0.8
+   ],
+   "fits_bed": true,
+   "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "click",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    18.6,
+    12.2,
+    3.5
+   ],
+   "fits_bed": true,
+   "note": "Click (pawl). Pivots on an M3 screw; stops the barrel turning backwards.",
+   "volume_cm3": 0.3
+  },
+  {
+   "name": "click_spring",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    17.7,
+    9.8,
+    3.0
+   ],
+   "fits_bed": true,
+   "note": "Click spring. Screw down so its free end presses the back of the click.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "seconds_hand",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.4,
+    44.0,
+    1.2
+   ],
+   "fits_bed": true,
+   "note": "Seconds hand, on the fourth-wheel arbor.",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "centre_hand",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    7.2,
+    22.6,
+    1.2
+   ],
+   "fits_bed": true,
+   "note": "Centre hand, on the centre-wheel arbor.",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "balance_cock",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    44.7,
+    81.2,
+    7.0
+   ],
+   "fits_bed": true,
+   "note": "Balance cock, with the hairspring stud underneath. Print top-face down.",
+   "volume_cm3": 8.1
+  },
+  {
+   "name": "barrel_bridge",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    71.4,
+    105.0,
+    6.0
+   ],
+   "fits_bed": true,
+   "note": "Bridge. Print top-face down.",
+   "volume_cm3": 16.5
+  },
+  {
+   "name": "train_bridge",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    84.9,
+    110.8,
+    6.0
+   ],
+   "fits_bed": true,
+   "note": "Bridge. Print top-face down.",
+   "volume_cm3": 22.2
+  },
+  {
+   "name": "escape_bridge",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    41.0,
+    85.2,
+    6.0
+   ],
+   "fits_bed": true,
+   "note": "Bridge. Print top-face down.",
+   "volume_cm3": 7.2
+  },
+  {
+   "name": "pallet_cock",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    63.2,
+    51.1,
+    3.6
+   ],
+   "fits_bed": true,
+   "note": "Pallet cock: the small bridge holding the top of the pallet-fork arbor.",
+   "volume_cm3": 3.0
+  },
+  {
+   "name": "main_plate",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    240.0,
+    240.0,
+    45.0
+   ],
+   "fits_bed": true,
+   "note": "Main plate with the bridge posts and the two banking pins printed in. Print as is, bottom face down.",
+   "volume_cm3": 295.9
+  },
+  {
+   "name": "spacer_barrel_0",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    6.0
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 6.0 mm long.",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "spacer_barrel_1",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    28.0
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 28.0 mm long.",
+   "volume_cm3": 0.3
+  },
+  {
+   "name": "spacer_centre_2",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    5.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 5.8 mm long.",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "spacer_centre_3",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    24.2
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 24.2 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_third_4",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    0.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 0.8 mm long.",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "spacer_third_5",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    23.4
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 23.4 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_fourth_6",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    0.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 0.6 mm long.",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "spacer_fourth_7",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    19.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 19.6 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_escape_8",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    15.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 15.6 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_escape_9",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    15.0
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 15.0 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_pallet_10",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    24.0
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 24.0 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_balance_11",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    21.4
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 21.4 mm long.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_balance_12",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    7.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 7.6 mm long.",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "spacer_balance_13",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    0.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 0.6 mm long.",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "spacer_balance_14",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    0.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 0.8 mm long.",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "fit_test",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    70.0,
+    16.0,
+    5.0
+   ],
+   "fits_bed": true,
+   "note": "Print first. Top row: bearing pockets 5.95-6.25 mm. Bottom row: rod holes 2.85-3.4 mm.",
+   "volume_cm3": 5.1
+  }
+ ],
+ "rods": {
+  "Bz": 52.1,
+  "C": 49.4,
+  "T": 47.6,
+  "F": 49.4,
+  "E": 47.6,
+  "PV": 32.8,
+  "B": 47.6,
+  "K": 27.0
+ },
+ "spacers": [
+  [
+   "spacer_barrel_0",
+   6.0
+  ],
+  [
+   "spacer_barrel_1",
+   28.0
+  ],
+  [
+   "spacer_centre_2",
+   5.8
+  ],
+  [
+   "spacer_centre_3",
+   24.2
+  ],
+  [
+   "spacer_third_4",
+   0.8
+  ],
+  [
+   "spacer_third_5",
+   23.4
+  ],
+  [
+   "spacer_fourth_6",
+   0.6
+  ],
+  [
+   "spacer_fourth_7",
+   19.6
+  ],
+  [
+   "spacer_escape_8",
+   15.6
+  ],
+  [
+   "spacer_escape_9",
+   15.0
+  ],
+  [
+   "spacer_pallet_10",
+   24.0
+  ],
+  [
+   "spacer_balance_11",
+   21.4
+  ],
+  [
+   "spacer_balance_12",
+   7.6
+  ],
+  [
+   "spacer_balance_13",
+   0.6
+  ],
+  [
+   "spacer_balance_14",
+   0.8
+  ]
+ ],
+ "layout": {
+  "C": [
+   0.0,
+   0.0
+  ],
+  "Bz": [
+   40.65,
+   38.88
+  ],
+  "T": [
+   -28.08,
+   30.22
+  ],
+  "F": [
+   -50.45,
+   0.12
+  ],
+  "E": [
+   -85.7,
+   -12.65
+  ],
+  "PV": [
+   -65.89,
+   -32.03
+  ],
+  "B": [
+   -40.87,
+   -56.5
+  ],
+  "K": [
+   71.91,
+   6.51
+  ],
+  "STUD": [
+   -11.66,
+   -39.08
+  ]
+ },
+ "bearings": 16,
+ "hairspring_turns": 6.09,
+ "freq": {
+  "0.85": 0.78,
+  "1.0": 1.0,
+  "1.15": 1.23
+ }
+}

@@ -1,0 +1,84 @@
+CALIBRE 01 DEMONSTRATOR - PRINT FILES (v1)
+
+Full build book with 3D model: https://claude.ai/artifact/BiLDGup1QJJf1XmrNKoQLg
+
+Printer: Bambu Lab P1S (256 x 256 mm bed). Every STL is already in print orientation. No supports needed.
+PRINT fit_test.stl FIRST and check bearing pockets (5.95/6.05/6.15/6.25) and rod holes (2.85/2.95/3.05/3.4).
+
+PARTS
+-----
+barrel.stl             PLA   95 × 95 × 4.6 mm       0.12 mm layers, 3 walls, 40% infill
+centre_wheel.stl       PLA   71 × 71 × 8.6 mm       0.12 mm layers, 3 walls, 40% infill
+third_wheel.stl        PLA   64 × 64 × 14 mm        0.12 mm layers, 3 walls, 40% infill
+fourth_wheel.stl       PLA   64 × 64 × 18 mm        0.12 mm layers, 3 walls, 40% infill
+escape_wheel.stl       PLA   48 × 48 × 8.0 mm       0.12 mm layers, 3 walls, 40% infill
+pallet_fork.stl        PLA   42 × 38 × 5.6 mm       0.12 mm layers, 3 walls, 40% infill
+balance_roller.stl     PLA   18 × 18 × 1.8 mm       0.12 mm layers, 3 walls, 40% infill
+balance_wheel.stl      PLA   80 × 80 × 4.0 mm       0.12 mm layers, 3 walls, 40% infill
+hairspring_1.0.stl     PETG  59 × 52 × 2.4 mm       PETG, 0.20 mm layers, 0.5 mm line width, 2 walls
+hairspring_0.85.stl    PETG  59 × 51 × 2.4 mm       PETG, 0.20 mm layers, 0.5 mm line width, 2 walls
+hairspring_1.15.stl    PETG  59 × 52 × 2.4 mm       PETG, 0.20 mm layers, 0.5 mm line width, 2 walls
+ratchet_wheel.stl      PLA   64 × 64 × 4.0 mm       0.12 mm layers, 3 walls, 40% infill
+crown_wheel_knob.stl   PLA   34 × 34 × 20 mm        0.12 mm layers, 3 walls, 40% infill
+winding_collar.stl     PLA   6 × 6 × 0.8 mm         0.12 mm layers, 3 walls, 40% infill
+click.stl              PLA   19 × 12 × 3.5 mm       0.12 mm layers, 3 walls, 40% infill
+click_spring.stl       PETG  18 × 10 × 3.0 mm       PETG, 0.20 mm layers, 0.5 mm line width, 2 walls
+seconds_hand.stl       PLA   44 × 6 × 1.2 mm        0.12 mm layers, 3 walls, 40% infill
+centre_hand.stl        PLA   23 × 7 × 1.2 mm        0.12 mm layers, 3 walls, 40% infill
+balance_cock.stl       PLA   81 × 45 × 7.0 mm       0.20 mm layers, 3 walls, 15% gyroid infill
+barrel_bridge.stl      PLA   105 × 71 × 6.0 mm      0.20 mm layers, 3 walls, 15% gyroid infill
+train_bridge.stl       PLA   111 × 85 × 6.0 mm      0.20 mm layers, 3 walls, 15% gyroid infill
+escape_bridge.stl      PLA   85 × 41 × 6.0 mm       0.20 mm layers, 3 walls, 15% gyroid infill
+pallet_cock.stl        PLA   63 × 51 × 3.6 mm       0.20 mm layers, 3 walls, 15% gyroid infill
+main_plate.stl         PLA   240 × 240 × 45 mm      0.20 mm layers, 3 walls, 15% gyroid infill
+spacer_barrel_0.stl    PLA   6 × 5 × 4.8 mm         0.12 mm layers, 100% infill
+spacer_barrel_1.stl    PLA   28 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_centre_2.stl    PLA   6 × 5 × 4.8 mm         0.12 mm layers, 100% infill
+spacer_centre_3.stl    PLA   24 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_third_4.stl     PLA   5 × 5 × 0.8 mm         0.12 mm layers, 100% infill
+spacer_third_5.stl     PLA   23 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_fourth_6.stl    PLA   5 × 5 × 0.6 mm         0.12 mm layers, 100% infill
+spacer_fourth_7.stl    PLA   20 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_escape_8.stl    PLA   16 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_escape_9.stl    PLA   15 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_pallet_10.stl   PLA   24 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_balance_11.stl  PLA   21 × 5 × 4.8 mm        0.12 mm layers, 100% infill
+spacer_balance_12.stl  PLA   8 × 5 × 4.8 mm         0.12 mm layers, 100% infill
+spacer_balance_13.stl  PLA   5 × 5 × 0.6 mm         0.12 mm layers, 100% infill
+spacer_balance_14.stl  PLA   5 × 5 × 0.8 mm         0.12 mm layers, 100% infill
+fit_test.stl           PLA   70 × 16 × 5.0 mm       0.20 mm layers, 3 walls, 15% gyroid infill
+
+HARDWARE
+--------
+16 x MR63ZZ ball bearings (3 x 6 x 2.5 mm)
+3 mm steel rod, about 400 mm
+9 x M3x6 (8 timing screws + hairspring stud)
+7 x M3x12 (bridges and balance cock)
+3 x M3x10 (pallet cock x2, click pivot x1)
+1 x M3x8 (click spring)
+
+ROD CUT LIST
+------------
+Barrel arbor      52.1 mm
+Centre arbor      49.4 mm
+Third arbor       47.6 mm
+Fourth arbor      49.4 mm
+Escape arbor      47.6 mm
+Pallet arbor      32.8 mm
+Balance staff     47.6 mm
+Winding arbor     27.0 mm
+Impulse pin       6.0 mm
+
+ARBOR STACKS (bottom to top; each part presses down onto the spacer below it)
+-----------------------------------------------------------------------
+Barrel arbor: spacer 6.0 mm  ->  Barrel  ->  spacer 28.0 mm  ->  Ratchet wheel
+Centre arbor: spacer 5.8 mm  ->  Centre wheel and pinion  ->  spacer 24.2 mm  ->  Centre hand
+Third arbor: spacer 0.8 mm  ->  Third wheel and pinion  ->  spacer 23.4 mm
+Fourth arbor: spacer 0.6 mm  ->  Fourth wheel and pinion  ->  spacer 19.6 mm  ->  Seconds hand
+Escape arbor: spacer 15.6 mm  ->  Escape wheel and pinion  ->  spacer 15.0 mm
+Pallet arbor: spacer 24.0 mm  ->  Pallet fork
+Balance staff: spacer 21.4 mm  ->  Roller (impulse pin carrier)  ->  spacer 7.6 mm  ->  Balance wheel  ->  spacer 0.6 mm  ->  Hairspring, 1.0 mm  ->  spacer 0.8 mm
+Winding arbor: winding collar  ->  Crown wheel and winding knob
+
+Turn the winding knob ANTICLOCKWISE to drive the movement.
+Hairspring choices: 0.85 mm ~0.78 Hz, 1.0 mm ~1.0 Hz, 1.15 mm ~1.23 Hz.

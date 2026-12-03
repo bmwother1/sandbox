@@ -1,0 +1,522 @@
+<title>Calibre 01 Demonstrator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: a build book for a printed demonstration movement, shown to partners and used at the bench
+   IDEA a watchmaker's technical file: the live movement first, then the parts list, then the assembly sheet
+   PICTURE the real printed assembly in 3D, animated, labelled, with bridges that lift off and an exploded view
+   COLOUR the portfolio's silver ground and blued-steel accent; gilt for gears, blue for the PETG springs
+   TYPE Bodoni Moda for titles (same house style as Three New Calibres), IBM Plex Sans and Mono for text and data
+   LAYOUT laptop: model left two-thirds, power-flow panel right; then full-width tables and steps. phone: model, its controls, then the panel */
+:root{
+  --bg:#E8EBEE; --surface:#F5F6F7; --stage-hi:#F8F9FA; --stage-lo:#C9D0D9;
+  --ink:#171E2C; --muted:#545E70; --line:#C9CFD8;
+  --blue:#2A479B; --gilt:#8A6827; --petg:#2F5FD0;
+  --ok:#2C7549; --ok-bg:#DCEDE2; --warn:#8A570A; --warn-bg:#F4E6CC;
+  --label-bg:rgba(248,249,250,.92);
+  --font-display:"Bodoni Moda","Bodoni 72","Didot",Georgia,serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D121C; --surface:#141B28; --stage-hi:#1E283B; --stage-lo:#070A10;
+    --ink:#E5E8EE; --muted:#98A1B3; --line:#283245;
+    --blue:#8EA7EF; --gilt:#D6B166; --petg:#86A6F5;
+    --ok:#6CC892; --ok-bg:#15301F; --warn:#E8B35C; --warn-bg:#33270E;
+    --label-bg:rgba(20,27,40,.9);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D121C; --surface:#141B28; --stage-hi:#1E283B; --stage-lo:#070A10;
+  --ink:#E5E8EE; --muted:#98A1B3; --line:#283245;
+  --blue:#8EA7EF; --gilt:#D6B166; --petg:#86A6F5;
+  --ok:#6CC892; --ok-bg:#15301F; --warn:#E8B35C; --warn-bg:#33270E;
+  --label-bg:rgba(20,27,40,.9);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font-body);overflow-x:clip;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.kicker{font-size:13px;color:var(--muted);margin:0 0 6px}
+h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.03;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.lede{max-width:64ch;margin:12px 0 0;color:var(--muted);font-size:16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px 22px;margin:0;min-width:min(100%,460px)}
+.facts div{border-top:1px solid var(--line);padding-top:6px}
+.facts dt{font-size:12.5px;color:var(--muted)}
+.facts dd{margin:0;font-family:var(--font-mono);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav.jump{display:flex;flex-wrap:wrap;gap:6px}
+nav.jump a{font-size:13px;color:var(--blue);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--surface)}
+nav.jump a:hover{border-color:var(--blue)}
+nav.jump a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sec-lede{color:var(--muted);max-width:70ch;margin:0 0 16px}
+
+.bench{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:20px;align-items:start}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(120% 90% at 50% 35%,var(--stage-hi),var(--stage-lo));height:min(74vh,740px);min-height:440px}
+.view{position:absolute;inset:0}
+.view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.view canvas:active{cursor:grabbing}
+.labels{position:absolute;inset:0;pointer-events:none}
+.labels[hidden]{display:none}
+.tag{position:absolute;transform:translate(-50%,-100%);font-family:var(--font-mono);font-size:11px;line-height:1.2;white-space:nowrap;
+  background:var(--label-bg);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:3px 8px 3px 7px;display:flex;gap:6px;align-items:center;margin-top:-8px;transition:background .2s,border-color .2s}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:none}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:8px;background:var(--muted);opacity:.6}
+.tag.hot{border-color:var(--blue);background:var(--blue);color:#fff}
+.tag.hot::before{background:#fff}
+.toolbar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;pointer-events:none}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--label-bg);border:1px solid var(--line);border-radius:10px;padding:3px;pointer-events:auto}
+.seg button{font:500 12px/1 var(--font-body);color:var(--muted);background:transparent;border:0;border-radius:7px;padding:8px 10px;cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-family:var(--font-mono);font-size:13px;text-align:center;padding:20px}
+.stage-note{font-size:13px;color:var(--muted);margin:8px 2px 0;max-width:90ch}
+@media (max-width:980px){
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .stage{height:auto;min-height:0;display:flex;flex-direction:column}
+  .view{position:relative;inset:auto;width:100%;aspect-ratio:1/1}
+  .toolbar{position:static;padding:8px;border-top:1px solid var(--line);background:var(--surface)}
+}
+@media (pointer:coarse){.view canvas{touch-action:pan-y}}
+@media (max-width:560px){.tag{font-size:9.5px;padding:2px 6px}.seg button{padding:7px 8px;font-size:11.5px}}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h3{font-family:var(--font-display);font-weight:400;font-size:24px;margin:0;line-height:1.15}
+.panel p{margin:0;color:var(--muted);font-size:13.5px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;counter-reset:f}
+.flow li{counter-increment:f}
+.flow button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;width:100%;padding:9px 10px;border-radius:9px;cursor:pointer}
+.flow button::before{content:counter(f);grid-row:1/3;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:500 12px var(--font-mono);color:var(--blue);border:1px solid var(--line);background:var(--bg)}
+.flow button:hover,.flow button[aria-pressed="true"]{background:var(--bg)}
+.flow button[aria-pressed="true"]::before{background:var(--blue);color:#fff;border-color:var(--blue)}
+.flow button:focus-visible{outline:2px solid var(--blue)}
+.flow b{font-weight:600;font-size:14px}
+.flow span{font-size:13px;color:var(--muted);line-height:1.45}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
+.card h3{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0 0 8px;line-height:1.2}
+.card p{margin:0 0 10px;max-width:72ch}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.phase{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.phase svg{display:block;width:100%;height:auto;margin-bottom:8px}
+.phase h4{margin:0 0 4px;font-size:14px}
+.phase p{margin:0;font-size:13px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{text-align:left;font-size:12px;color:var(--muted);font-weight:500;padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+tr.grp td{font-family:var(--font-display);font-size:18px;padding-top:18px;border-bottom:1px solid var(--line)}
+td.file{font-family:var(--font-mono);font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.pla{background:var(--warn-bg);color:var(--warn)}
+.pill.petg{background:color-mix(in srgb,var(--petg) 16%,transparent);color:var(--petg)}
+@media (max-width:700px){
+  .stack thead{display:none}
+  .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
+  .stack td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none}
+  .stack tr.grp{border:0}
+  .stack tr.grp td{display:block}
+  .stack tr.grp td::before{content:none}
+}
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
+ol.steps>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+ol.steps>li::before{content:counter(s);grid-row:1/4;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:400 20px var(--font-display);color:#fff;background:var(--blue)}
+ol.steps h3{margin:0;font-size:17px;font-weight:600}
+ol.steps p{margin:0;max-width:78ch}
+.uses{font-size:13px;color:var(--muted)}
+.check{font-size:13px;color:var(--ok);background:var(--ok-bg);border-radius:8px;padding:6px 10px;justify-self:start}
+.stackline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px;margin:6px 0 0}
+.stackline .arb{font-weight:600;min-width:9.5em}
+.stackline .it{font-family:var(--font-mono);font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:2px 6px;background:var(--bg)}
+.stackline .it.sp{color:var(--muted)}
+.stackline .arrow{color:var(--muted)}
+.foot{font-size:13px;color:var(--muted);max-width:90ch}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="kicker">Build project · first step towards Calibre 01</p>
+      <h1>Calibre 01 Demonstrator</h1>
+      <p class="lede">A hand-turned, 3D-printed watch movement 240 mm across, laid out like Calibre 01: a barrel, a four-wheel train, a lever escapement and a sprung balance. Turn the knob and the power travels through every wheel to the escapement, which lets it out one tick at a time.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Printer</dt><dd>Bambu Lab P1S</dd></div>
+      <div><dt>Plate</dt><dd>Ø240 × 6 mm</dd></div>
+      <div><dt>Printed parts</dt><dd id="f-parts">—</dd></div>
+      <div><dt>Balance</dt><dd>about 1 beat/s</dd></div>
+    </dl>
+  </header>
+
+  <nav class="jump" aria-label="On this page">
+    <a href="#model">The model</a><a href="#function">How it works</a><a href="#print">Print list</a><a href="#hardware">Hardware</a><a href="#assembly">Assembly</a><a href="#running">Running and tuning</a>
+  </nav>
+
+  <section class="bench" id="model" aria-label="3D model">
+    <div>
+      <div class="stage" id="stage">
+        <div class="view" id="view">
+          <canvas id="gl" aria-label="3D model of the printed demonstrator. Drag to rotate, scroll or pinch to zoom."></canvas>
+          <div class="labels" id="labels"></div>
+          <div class="loading" id="loading">Loading the model…</div>
+        </div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="hero" aria-pressed="true">Three-quarter</button>
+            <button type="button" data-view="top" aria-pressed="false">From above</button>
+            <button type="button" data-view="esc" aria-pressed="false">Escapement</button>
+            <button type="button" id="bridges" aria-pressed="false">Lift bridges</button>
+            <button type="button" id="explode" aria-pressed="false">Explode</button>
+          </div>
+          <div class="seg" role="group" aria-label="Motion">
+            <button type="button" data-mode="run" aria-pressed="true">Running</button>
+            <button type="button" data-mode="knob" aria-pressed="false">Fork out</button>
+            <button type="button" id="slow" aria-pressed="false">Slow</button>
+            <button type="button" id="play" aria-pressed="false">Pause</button>
+            <button type="button" id="tags" aria-pressed="true">Labels</button>
+          </div>
+        </div>
+      </div>
+      <p class="stage-note">These are the real print files, assembled. "Running" shows the movement with the escapement working, as when you hold the knob with gentle pressure. "Fork out" shows the train spinning freely with the pallet fork removed. Seen from the bridge side, as through a watch's caseback, so the seconds hand turns anticlockwise.</p>
+    </div>
+
+    <aside class="panel" aria-label="Power flow">
+      <h3>Follow the power</h3>
+      <p>Tap a step to find its part in the model.</p>
+      <ol class="flow" id="flow">
+        <li><button type="button" data-parts="crown_wheel_knob,ratchet_wheel,click,click_spring"><b>Knob, crown wheel and ratchet</b><span>Turning the knob turns the ratchet on the barrel arbor. The click stops it turning back.</span></button></li>
+        <li><button type="button" data-parts="barrel"><b>Barrel</b><span>60 teeth, turning slowly with the most force. In a watch the mainspring lives here.</span></button></li>
+        <li><button type="button" data-parts="centre_wheel,centre_hand"><b>Centre wheel</b><span>Speeds the motion up 4×. Its pinion has 15 leaves, its wheel 54 teeth.</span></button></li>
+        <li><button type="button" data-parts="third_wheel"><b>Third wheel</b><span>Another 4.5×, carried on its own level below the centre wheel.</span></button></li>
+        <li><button type="button" data-parts="fourth_wheel,seconds_hand"><b>Fourth wheel</b><span>Another 4×. At one beat a second it turns once a minute, so it carries the seconds hand.</span></button></li>
+        <li><button type="button" data-parts="escape_wheel"><b>Escape wheel</b><span>Another 4×. Its 15 hooked teeth push on the pallet stones.</span></button></li>
+        <li><button type="button" data-parts="pallet_fork"><b>Pallet fork</b><span>Locks the escape wheel, then unlocks it one half-tooth per swing, flicking between two banking pins.</span></button></li>
+        <li><button type="button" data-parts="balance_wheel,balance_roller,hairspring_1.0"><b>Balance and hairspring</b><span>The timekeeper. The fork's flick pushes the impulse pin; the hairspring swings the balance back.</span></button></li>
+      </ol>
+    </aside>
+  </section>
+
+  <section id="function" aria-label="How it works">
+    <h2>How the mechanism works</h2>
+    <p class="sec-lede">The train multiplies the barrel's slow, strong turn about 290 times by the escape wheel. Left alone, it would spin out in a blur. The escapement stops that: it holds the escape wheel still, and only the balance's swing can release it, half a tooth at a time. Each release gives the balance a small push to keep it swinging. That is the whole idea of a mechanical watch.</p>
+    <div class="grid4" id="phases"></div>
+  </section>
+
+  <section id="print" aria-label="Print list">
+    <h2>Print list</h2>
+    <p class="sec-lede">Every file is exported already lying in the right orientation for the bed, so none needs supports. Print the fit test first. If a different hole size fits your printer better, tell me and I'll regenerate every part to match.</p>
+    <div class="card scroll"><table class="stack" id="print-table"><thead><tr><th>Part</th><th>File</th><th>Material</th><th>Size</th><th>Settings</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+    <p class="foot" id="filament"></p>
+  </section>
+
+  <section id="hardware" aria-label="Hardware">
+    <h2>Hardware</h2>
+    <p class="sec-lede">Everything that isn't printed. All of it is standard and inexpensive.</p>
+    <div class="grid2">
+      <div class="card scroll"><table class="stack" id="hw-table"><thead><tr><th>Item</th><th>Qty</th><th>Used for</th></tr></thead><tbody></tbody></table></div>
+      <div class="card scroll"><h3>Rod cut list</h3><p>3 mm steel rod (silver steel or drill rod). Lengths include the part that sits inside the bearings. File the cut ends square and smooth.</p><table class="stack" id="rod-table"><thead><tr><th>Arbor</th><th>Length</th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="assembly" aria-label="Assembly">
+    <h2>Step-by-step assembly</h2>
+    <p class="sec-lede">Build from the plate up, the way a watchmaker does: the train first, checked spinning free, then the escapement, then the balance last. Heights look after themselves: each part presses onto its rod until it meets the spacer below it.</p>
+    <ol class="steps" id="steps"></ol>
+  </section>
+
+  <section id="running" aria-label="Running and tuning">
+    <h2>Running and tuning</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Two ways to run it</h3>
+        <p><strong>Fork out.</strong> Lift off the pallet cock and remove the fork. Turn the knob anticlockwise and the whole train spins freely: the barrel barely moves while the escape wheel races. You can see the 288:1 step-up directly.</p>
+        <p><strong>Running.</strong> With fork and balance fitted, hold the knob with light anticlockwise pressure. The escapement takes over: the balance swings, the fork ticks between its banking pins, the escape wheel steps, and the seconds hand creeps round. Press harder and the balance swings wider; let go and it stops, just as a watch stops when its mainspring runs down.</p>
+      </div>
+      <div class="card">
+        <h3>Tuning</h3>
+        <p><strong>Rate.</strong> The 1.0 mm hairspring should give about <span id="fq10">1.0</span> beats a second. If the balance is too slow, swap to the 1.15 mm spring (about <span id="fq115">1.2</span>); too fast, the 0.85 mm (about <span id="fq085">0.8</span>). For fine changes, turn the eight timing screws in or out in opposite pairs, exactly like the gold screws on Calibre 01.</p>
+        <p><strong>Beat.</strong> At rest the impulse pin must sit in the middle of the fork's notch. If the ticks sound uneven, turn the hairspring's collet a little on the staff.</p>
+        <p><strong>If it sticks.</strong> Check every arbor spins freely on its own; ease tight holes with a 3 mm drill turned by hand; make sure the stones are clean. If the fork still won't flick, file a whisker off the banking pins, as watchmakers once bent them.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h3>What carries over to the watch</h3>
+      <p>The ratios, the layout, the escapement angles (2½-tooth pallet span, 12° of draw, 2.5° of lock, about 42° of balance lift) and the order of assembly transfer directly to Calibre 01. Materials, friction and tolerances do not: plastic flexes and wears in ways steel and ruby don't. Learning which is which is the point of this model.</p>
+    </div>
+    <p class="foot" style="margin-top:16px">The print files (STL) come as a zip alongside this page. Every part was generated from parametric code and checked in software: the gears mesh without binding, nothing collides, and the escapement locks, gives impulse and drops correctly through a full cycle. The physical build will still need some tuning, as every first prototype does.</p>
+  </section>
+</div>
+
+<script type="application/json" id="data">{"parts":[{"name":"barrel","title":"Barrel","material":"PLA","arbor":"Bz","z0":6.2,"z1":10.8,"cx":40.65,"cy":38.88,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Barrel. In this hand-turned version it is fixed to its arbor, so winding drives the train directly.","volume_cm3":11.2,"in_assembly":true,"size":"95 \u00d7 95 \u00d7 4.6 mm"},{"name":"centre_wheel","title":"Centre wheel and pinion","material":"PLA","arbor":"C","z0":6.0,"z1":14.6,"cx":0.0,"cy":0.0,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Centre wheel (54) with its pinion (15). Print wheel-side down.","volume_cm3":5.7,"in_assembly":true,"size":"71 \u00d7 71 \u00d7 8.6 mm"},{"name":"third_wheel","title":"Third wheel and pinion","material":"PLA","arbor":"T","z0":1.0,"z1":15.4,"cx":-28.08,"cy":30.22,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Third wheel (48) with its pinion (12). Print wheel-side down.","volume_cm3":5.6,"in_assembly":true,"size":"64 \u00d7 64 \u00d7 14 mm"},{"name":"fourth_wheel","title":"Fourth wheel and pinion","material":"PLA","arbor":"F","z0":0.8,"z1":19.2,"cx":-50.45,"cy":0.12,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.","volume_cm3":4.7,"in_assembly":true,"size":"64 \u00d7 64 \u00d7 18 mm"},{"name":"escape_wheel","title":"Escape wheel and pinion","material":"PLA","arbor":"E","z0":15.8,"z1":23.8,"cx":-85.72,"cy":-12.9,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Escape wheel (15 hooked teeth) with its pinion (12). Print wheel-side down.","volume_cm3":2.3,"in_assembly":true,"size":"48 \u00d7 48 \u00d7 8.0 mm"},{"name":"pallet_fork","title":"Pallet fork","material":"PLA","arbor":"PV","z0":20.8,"z1":26.4,"cx":-62.27,"cy":-37.6,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Pallet fork with both stones. Print fork-side down, stones pointing up.","volume_cm3":1.0,"in_assembly":true,"size":"42 \u00d7 38 \u00d7 5.6 mm"},{"name":"balance_roller","title":"Roller (impulse pin carrier)","material":"PLA","arbor":"B","z0":21.6,"z1":23.4,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Roller. Press a 6 mm piece of 3 mm rod into the off-centre hole as the impulse pin.","volume_cm3":0.4,"in_assembly":true,"size":"18 \u00d7 18 \u00d7 1.8 mm"},{"name":"balance_wheel","title":"Balance wheel","material":"PLA","arbor":"B","z0":31.0,"z1":35.0,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Balance wheel. Eight M3x6 screws in the rim are the timing screws.","volume_cm3":7.3,"in_assembly":true,"size":"80 \u00d7 80 \u00d7 4.0 mm"},{"name":"hairspring_1.0","title":"Hairspring, 1.0 mm","material":"PETG","arbor":"B","z0":35.6,"z1":38.0,"cx":-37.37,"cy":-57.44,"settings":"PETG, 0.20 mm layers, 0.5 mm line width, 2 walls","kind":"spring","note":"Hairspring, 1.0 mm coils. Print in PETG. Fit only one hairspring.","volume_cm3":1.7,"in_assembly":true,"size":"59 \u00d7 52 \u00d7 2.4 mm"},{"name":"hairspring_0.85","title":"Hairspring, 0.85 mm (slower)","material":"PETG","arbor":"B","z0":35.6,"z1":38.0,"cx":-37.33,"cy":-57.44,"settings":"PETG, 0.20 mm layers, 0.5 mm line width, 2 walls","kind":"spring","note":"Alternative hairspring (0.85 mm coils) to make the balance slower.","volume_cm3":1.5,"in_assembly":false,"size":"59 \u00d7 51 \u00d7 2.4 mm"},{"name":"hairspring_1.15","title":"Hairspring, 1.15 mm (faster)","material":"PETG","arbor":"B","z0":35.6,"z1":38.0,"cx":-37.4,"cy":-57.44,"settings":"PETG, 0.20 mm layers, 0.5 mm line width, 2 walls","kind":"spring","note":"Alternative hairspring (1.15 mm coils) to make the balance faster.","volume_cm3":1.9,"in_assembly":false,"size":"59 \u00d7 52 \u00d7 2.4 mm"},{"name":"ratchet_wheel","title":"Ratchet wheel","material":"PLA","arbor":"Bz","z0":45.5,"z1":49.5,"cx":40.65,"cy":38.88,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Ratchet wheel (48), pressed onto the top of the barrel arbor.","volume_cm3":10.9,"in_assembly":true,"size":"64 \u00d7 64 \u00d7 4.0 mm"},{"name":"crown_wheel_knob","title":"Crown wheel and winding knob","material":"PLA","arbor":"K","z0":45.5,"z1":65.0,"cx":71.91,"cy":6.51,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.","volume_cm3":11.7,"in_assembly":true,"size":"34 \u00d7 34 \u00d7 20 mm"},{"name":"winding_collar","title":"winding collar","material":"PLA","arbor":"K","z0":38.0,"z1":38.8,"cx":71.91,"cy":6.51,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.","volume_cm3":0.0,"in_assembly":true,"size":"6 \u00d7 6 \u00d7 0.8 mm"},{"name":"click","title":"Click","material":"PLA","arbor":null,"z0":45.5,"z1":49.0,"cx":29.98,"cy":72.54,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Click (pawl). Pivots on an M3 screw; stops the barrel turning backwards.","volume_cm3":0.3,"in_assembly":true,"size":"19 \u00d7 12 \u00d7 3.5 mm"},{"name":"click_spring","title":"Click spring","material":"PETG","arbor":null,"z0":45.5,"z1":48.5,"cx":25.43,"cy":82.66,"settings":"PETG, 0.20 mm layers, 0.5 mm line width, 2 walls","kind":"spring","note":"Click spring. Screw down so its free end presses the back of the click.","volume_cm3":0.2,"in_assembly":true,"size":"18 \u00d7 10 \u00d7 3.0 mm"},{"name":"seconds_hand","title":"Seconds hand","material":"PLA","arbor":"F","z0":45.6,"z1":46.8,"cx":-50.45,"cy":10.92,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Seconds hand, on the fourth-wheel arbor.","volume_cm3":0.1,"in_assembly":true,"size":"44 \u00d7 6 \u00d7 1.2 mm"},{"name":"centre_hand","title":"Centre hand","material":"PLA","arbor":"C","z0":45.6,"z1":46.8,"cx":0.0,"cy":7.7,"settings":"0.12 mm layers, 3 walls, 40% infill","kind":"gear","note":"Centre hand, on the centre-wheel arbor.","volume_cm3":0.1,"in_assembly":true,"size":"23 \u00d7 7 \u00d7 1.2 mm"},{"name":"balance_cock","title":"Balance cock","material":"PLA","arbor":null,"z0":38.05,"z1":45.0,"cx":-27.51,"cy":-73.16,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Balance cock, with the hairspring stud underneath. Print top-face down.","volume_cm3":8.1,"in_assembly":true,"size":"81 \u00d7 45 \u00d7 7.0 mm"},{"name":"barrel_bridge","title":"Barrel bridge","material":"PLA","arbor":null,"z0":39.0,"z1":45.0,"cx":67.33,"cy":48.99,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Bridge. Print top-face down.","volume_cm3":16.5,"in_assembly":true,"size":"105 \u00d7 71 \u00d7 6.0 mm"},{"name":"train_bridge","title":"Train bridge","material":"PLA","arbor":null,"z0":39.0,"z1":45.0,"cx":-26.82,"cy":4.05,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Bridge. Print top-face down.","volume_cm3":22.2,"in_assembly":true,"size":"111 \u00d7 85 \u00d7 6.0 mm"},{"name":"escape_bridge","title":"Escape bridge","material":"PLA","arbor":null,"z0":39.0,"z1":45.0,"cx":-97.22,"cy":-26.92,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Bridge. Print top-face down.","volume_cm3":7.2,"in_assembly":true,"size":"85 \u00d7 41 \u00d7 6.0 mm"},{"name":"pallet_cock","title":"Pallet cock","material":"PLA","arbor":null,"z0":26.6,"z1":30.2,"cx":-52.19,"cy":-50.56,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Pallet cock: the small bridge holding the top of the pallet-fork arbor.","volume_cm3":3.0,"in_assembly":true,"size":"63 \u00d7 51 \u00d7 3.6 mm"},{"name":"main_plate","title":"Main plate","material":"PLA","arbor":null,"z0":-6.0,"z1":39.0,"cx":0.0,"cy":0.0,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Main plate with the bridge posts and the two banking pins printed in. Print as is, bottom face down.","volume_cm3":295.9,"in_assembly":true,"size":"240 \u00d7 240 \u00d7 45 mm"},{"name":"spacer_barrel_0","title":"spacer barrel 0","material":"PLA","arbor":"Bz","z0":0.2,"z1":6.2,"cx":40.65,"cy":38.88,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 6.0 mm long.","volume_cm3":0.1,"in_assembly":true,"size":"6 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_barrel_1","title":"spacer barrel 1","material":"PLA","arbor":"Bz","z0":10.8,"z1":38.8,"cx":40.65,"cy":38.88,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 28.0 mm long.","volume_cm3":0.3,"in_assembly":true,"size":"28 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_centre_2","title":"spacer centre 2","material":"PLA","arbor":"C","z0":0.2,"z1":6.0,"cx":0.0,"cy":0.0,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 5.8 mm long.","volume_cm3":0.1,"in_assembly":true,"size":"6 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_centre_3","title":"spacer centre 3","material":"PLA","arbor":"C","z0":14.6,"z1":38.8,"cx":0.0,"cy":0.0,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 24.2 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"24 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_third_4","title":"spacer third 4","material":"PLA","arbor":"T","z0":0.2,"z1":1.0,"cx":-28.08,"cy":30.22,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 0.8 mm long.","volume_cm3":0.0,"in_assembly":true,"size":"5 \u00d7 5 \u00d7 0.8 mm"},{"name":"spacer_third_5","title":"spacer third 5","material":"PLA","arbor":"T","z0":15.4,"z1":38.8,"cx":-28.08,"cy":30.22,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 23.4 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"23 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_fourth_6","title":"spacer fourth 6","material":"PLA","arbor":"F","z0":0.2,"z1":0.8,"cx":-50.45,"cy":0.12,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 0.6 mm long.","volume_cm3":0.0,"in_assembly":true,"size":"5 \u00d7 5 \u00d7 0.6 mm"},{"name":"spacer_fourth_7","title":"spacer fourth 7","material":"PLA","arbor":"F","z0":19.2,"z1":38.8,"cx":-50.45,"cy":0.12,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 19.6 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"20 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_escape_8","title":"spacer escape 8","material":"PLA","arbor":"E","z0":0.2,"z1":15.8,"cx":-85.7,"cy":-12.65,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 15.6 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"16 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_escape_9","title":"spacer escape 9","material":"PLA","arbor":"E","z0":23.8,"z1":38.8,"cx":-85.7,"cy":-12.65,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 15.0 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"15 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_pallet_10","title":"spacer pallet 10","material":"PLA","arbor":"PV","z0":0.2,"z1":24.2,"cx":-65.89,"cy":-32.03,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 24.0 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"24 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_balance_11","title":"spacer balance 11","material":"PLA","arbor":"B","z0":0.2,"z1":21.6,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 21.4 mm long.","volume_cm3":0.2,"in_assembly":true,"size":"21 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_balance_12","title":"spacer balance 12","material":"PLA","arbor":"B","z0":23.4,"z1":31.0,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 7.6 mm long.","volume_cm3":0.1,"in_assembly":true,"size":"8 \u00d7 5 \u00d7 4.8 mm"},{"name":"spacer_balance_13","title":"spacer balance 13","material":"PLA","arbor":"B","z0":35.0,"z1":35.6,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 0.6 mm long.","volume_cm3":0.0,"in_assembly":true,"size":"5 \u00d7 5 \u00d7 0.6 mm"},{"name":"spacer_balance_14","title":"spacer balance 14","material":"PLA","arbor":"B","z0":38.0,"z1":38.8,"cx":-40.87,"cy":-56.5,"settings":"0.12 mm layers, 100% infill","kind":"small","note":"Spacer collar 0.8 mm long.","volume_cm3":0.0,"in_assembly":true,"size":"5 \u00d7 5 \u00d7 0.8 mm"},{"name":"fit_test","title":"Fit test","material":"PLA","arbor":null,"z0":0.0,"z1":5.0,"cx":35.0,"cy":8.0,"settings":"0.20 mm layers, 3 walls, 15% gyroid infill","kind":"struct","note":"Print first. Top row: bearing pockets 5.95-6.25 mm. Bottom row: rod holes 2.85-3.4 mm.","volume_cm3":5.1,"in_assembly":false,"size":"70 \u00d7 16 \u00d7 5.0 mm"}],"layout":{"C":[0.0,0.0],"Bz":[40.65,38.88],"T":[-28.08,30.22],"F":[-50.45,0.12],"E":[-85.7,-12.65],"PV":[-65.89,-32.03],"B":[-40.87,-56.5],"K":[71.91,6.51],"STUD":[-11.66,-39.08]},"stacks":{"Barrel arbor":[{"z0":0.2,"z1":6.2,"title":"Spacer barrel 0","name":"spacer_barrel_0"},{"z0":6.2,"z1":10.8,"title":"Barrel","name":"barrel"},{"z0":10.8,"z1":38.8,"title":"Spacer barrel 1","name":"spacer_barrel_1"},{"z0":45.5,"z1":49.5,"title":"Ratchet wheel","name":"ratchet_wheel"}],"Centre arbor":[{"z0":0.2,"z1":6.0,"title":"Spacer centre 2","name":"spacer_centre_2"},{"z0":6.0,"z1":14.6,"title":"Centre wheel and pinion","name":"centre_wheel"},{"z0":14.6,"z1":38.8,"title":"Spacer centre 3","name":"spacer_centre_3"},{"z0":45.6,"z1":46.8,"title":"Centre hand","name":"centre_hand"}],"Third arbor":[{"z0":0.2,"z1":1.0,"title":"Spacer third 4","name":"spacer_third_4"},{"z0":1.0,"z1":15.4,"title":"Third wheel and pinion","name":"third_wheel"},{"z0":15.4,"z1":38.8,"title":"Spacer third 5","name":"spacer_third_5"}],"Fourth arbor":[{"z0":0.2,"z1":0.8,"title":"Spacer fourth 6","name":"spacer_fourth_6"},{"z0":0.8,"z1":19.2,"title":"Fourth wheel and pinion","name":"fourth_wheel"},{"z0":19.2,"z1":38.8,"title":"Spacer fourth 7","name":"spacer_fourth_7"},{"z0":45.6,"z1":46.8,"title":"Seconds hand","name":"seconds_hand"}],"Escape arbor":[{"z0":0.2,"z1":15.8,"title":"Spacer escape 8","name":"spacer_escape_8"},{"z0":15.8,"z1":23.8,"title":"Escape wheel and pinion","name":"escape_wheel"},{"z0":23.8,"z1":38.8,"title":"Spacer escape 9","name":"spacer_escape_9"}],"Pallet arbor":[{"z0":0.2,"z1":24.2,"title":"Spacer pallet 10","name":"spacer_pallet_10"},{"z0":20.8,"z1":26.4,"title":"Pallet fork","name":"pallet_fork"}],"Balance staff":[{"z0":0.2,"z1":21.6,"title":"Spacer balance 11","name":"spacer_balance_11"},{"z0":21.6,"z1":23.4,"title":"Roller (impulse pin carrier)","name":"balance_roller"},{"z0":23.4,"z1":31.0,"title":"Spacer balance 12","name":"spacer_balance_12"},{"z0":31.0,"z1":35.0,"title":"Balance wheel","name":"balance_wheel"},{"z0":35.0,"z1":35.6,"title":"Spacer balance 13","name":"spacer_balance_13"},{"z0":35.6,"z1":38.0,"title":"Hairspring, 1.0 mm","name":"hairspring_1.0"},{"z0":38.0,"z1":38.8,"title":"Spacer balance 14","name":"spacer_balance_14"}],"Winding arbor":[{"z0":38.0,"z1":38.8,"title":"winding collar","name":"winding_collar"},{"z0":45.5,"z1":65.0,"title":"Crown wheel and winding knob","name":"crown_wheel_knob"}]},"rods":{"Barrel arbor":52.1,"Centre arbor":49.4,"Third arbor":47.6,"Fourth arbor":49.4,"Escape arbor":47.6,"Pallet arbor":32.8,"Balance staff":47.6,"Winding arbor":27.0},"esc":{"half_lift":5.25,"run":0.5,"sign":1,"w_pose":-3.265625,"lever":35.0,"pin_r":7.0},"bank":[[-53.67,-35.95],[-61.69,-44.16]],"freq":{"0.85":0.78,"1.0":1.0,"1.15":1.23},"hs_turns":6.1,"posts":7,"pc_feet":2,"top":45.0,"bridge_z":39.0}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DATA = JSON.parse($('#data').textContent);
+const PART = {}; DATA.parts.forEach(p => { PART[p.name] = p; });
+
+/* ---------- print list ---------- */
+const GROUPS = [
+  ['Structure', ['main_plate','barrel_bridge','train_bridge','escape_bridge','pallet_cock','balance_cock']],
+  ['Going train', ['barrel','centre_wheel','third_wheel','fourth_wheel']],
+  ['Escapement and balance', ['escape_wheel','pallet_fork','balance_roller','balance_wheel','hairspring_1.0','hairspring_0.85','hairspring_1.15']],
+  ['Winding', ['ratchet_wheel','crown_wheel_knob','winding_collar','click','click_spring']],
+  ['Hands', ['seconds_hand','centre_hand']],
+  ['Test', ['fit_test']]
+];
+const spacers = DATA.parts.filter(p => p.name.startsWith('spacer_'));
+let rows = '';
+GROUPS.forEach(([g, names]) => {
+  rows += '<tr class="grp"><td colspan="6">' + esc(g) + '</td></tr>';
+  names.forEach(n => { const p = PART[n]; if (!p) return;
+    rows += '<tr><td data-l="Part"><strong>' + esc(p.title) + '</strong></td><td class="file" data-l="File">' + esc(n) + '.stl</td>' +
+      '<td data-l="Material"><span class="pill ' + (p.material === 'PETG' ? 'petg' : 'pla') + '">' + esc(p.material) + '</span></td>' +
+      '<td class="num" data-l="Size">' + esc(p.size) + '</td><td data-l="Settings">' + esc(p.settings) + '</td><td data-l="Notes">' + esc(p.note) + '</td></tr>';
+  });
+});
+rows += '<tr class="grp"><td colspan="6">Spacers and washers</td></tr>';
+rows += '<tr><td data-l="Part"><strong>' + spacers.length + ' spacer collars</strong></td><td class="file" data-l="Files">spacer_*.stl</td><td data-l="Material"><span class="pill pla">PLA</span></td>' +
+  '<td class="num" data-l="Size">4.8 mm tubes</td><td data-l="Settings">0.12 mm layers, 100% infill, upright</td><td data-l="Lengths">' +
+  spacers.map(p => esc(p.name.replace('spacer_','')) + ' ' + (p.z1 - p.z0).toFixed(1) + ' mm').join(' · ') + '</td></tr>';
+$('#print-table tbody').innerHTML = rows;
+const printed = DATA.parts.filter(p => p.name !== 'fit_test');
+$('#f-parts').textContent = printed.length;
+const pla = DATA.parts.filter(p => p.material === 'PLA').reduce((a, p) => a + p.volume_cm3, 0);
+const petg = DATA.parts.filter(p => p.material === 'PETG').reduce((a, p) => a + p.volume_cm3, 0);
+$('#filament').textContent = 'Filament: the parts add up to about ' + Math.round(pla) + ' cm³ of PLA and ' + petg.toFixed(1) +
+  ' cm³ of PETG as solid volume. At the infill settings above that is roughly ' + Math.round(pla*1.24*0.65/10)*10 + ' g of PLA and under 10 g of PETG. The main plate is by far the longest print.';
+$('#fq10').textContent = DATA.freq['1.0']; $('#fq115').textContent = DATA.freq['1.15']; $('#fq085').textContent = DATA.freq['0.85'];
+
+/* ---------- hardware ---------- */
+const HW = [
+  ['MR63ZZ ball bearings, 3 × 6 × 2.5 mm', '16', '7 in the plate, 6 in the bridges and cock, 1 in the pallet cock, 2 stacked in the barrel bridge for the winding arbor'],
+  ['3 mm steel rod', '≈ 400 mm', 'All eight arbors (cut list beside) and a 6 mm impulse pin'],
+  ['M3 × 6 screws, pan or button head', '9', '8 timing screws in the balance rim, 1 to fix the hairspring to its stud'],
+  ['M3 × 12 screws', String(DATA.posts), 'Bridges and balance cock onto the posts in the plate'],
+  ['M3 × 10 screws', String(DATA.pc_feet + 1), 'Pallet cock (2) and the click pivot (1)'],
+  ['M3 × 8 screw', '1', 'Click spring'],
+  ['Thin cyanoacrylate glue', '1', 'Only if a press fit turns out loose'],
+  ['3 mm drill bit, fine file, small hacksaw', '—', 'Clearing holes by hand, squaring rod ends, cutting rod']
+];
+$('#hw-table tbody').innerHTML = HW.map(r => '<tr><td data-l="Item">' + esc(r[0]) + '</td><td class="num" data-l="Qty">' + esc(r[1]) + '</td><td data-l="For">' + esc(r[2]) + '</td></tr>').join('');
+$('#rod-table tbody').innerHTML = Object.entries(DATA.rods).map(([k, v]) => '<tr><td data-l="Arbor">' + esc(k) + '</td><td class="num" data-l="Length">' + Number(v).toFixed(1) + ' mm</td></tr>').join('') +
+  '<tr><td data-l="Arbor">Impulse pin</td><td class="num" data-l="Length">6.0 mm</td></tr>';
+
+/* ---------- assembly steps ---------- */
+function stackHTML(arbor){
+  const st = DATA.stacks[arbor]; if (!st) return '';
+  return '<div class="stackline"><span class="arb">' + esc(arbor) + ', bottom to top:</span>' + st.map((s, i) =>
+    (i ? '<span class="arrow">→</span>' : '') + '<span class="it' + (s.name.startsWith('spacer_') ? ' sp' : '') + '">' +
+    esc(s.name.startsWith('spacer_') ? 'spacer ' + (s.z1 - s.z0).toFixed(1) + ' mm' : s.title) + '</span>').join('') + '</div>';
+}
+const STEPS = [
+  ['Print and check the fit test', 'Press a bearing into each of the four pockets in the top row and pick the snug one; push the rod through the bottom row and pick the hole that grips firmly but can be pushed by hand. Tell me the two sizes and I will regenerate the parts to match, or carry on if 6.15 mm and 2.95 mm fit.', 'fit_test.stl', 'The bearing presses in with thumb pressure and stays put.'],
+  ['Prepare the prints and rods', 'Remove any brim and clean the holes. Cut the eight rods to the lengths in the cut list plus a 6 mm piece for the impulse pin, and file every end square and smooth so it slides through the bearings without catching.', 'All printed parts, rod', 'Every rod slides through a bearing without force.'],
+  ['Press in the bearings', 'Seven bearings go into the pockets on the top face of the main plate. One goes into the underside of each bridge over an arbor and one into the pallet cock. Two go stacked into the barrel bridge\'s top pocket for the winding arbor. Press square, with a flat block, never on the inner ring.', 'main_plate, bridges, pallet_cock, 16 × MR63ZZ', 'Each bearing spins freely with a finger after pressing.'],
+  ['Build the train arbors', 'Slide on spacers and press on parts in the order below, starting at the bottom of each rod and leaving 2.6 mm of rod below the first spacer to sit in the plate bearing. Each part presses down until it meets the spacer under it.', '', 'Every wheel sits square: spin the arbor between your fingers and it shouldn\'t wobble.', ['Barrel arbor', 'Centre arbor', 'Third arbor', 'Fourth arbor', 'Escape arbor']],
+  ['Fit the train and its bridges', 'Stand the barrel, centre, third, fourth and escape arbors in their plate bearings. Lower the train bridge, barrel bridge and escape bridge over the rod tops, guiding each rod into its bearing, then screw them to the posts. Tighten gently and evenly.', 'train_bridge, barrel_bridge, escape_bridge, M3 × 12 screws', 'Turn the barrel by hand: the whole train spins, the escape wheel fastest. Nothing rubs.'],
+  ['Add the winding parts', 'Press the ratchet wheel onto the top of the barrel arbor. Put the winding rod up through its two bearings, press the collar onto its bottom end under the bridge and the crown wheel and knob onto its top. Fit the click on its M3 screw, left free to pivot, and screw the PETG click spring down so its end pushes the click into the ratchet teeth.', 'ratchet_wheel, crown_wheel_knob, winding_collar, click, click_spring', 'Turning the knob anticlockwise drives the train and the click clicks; clockwise is blocked.', ['Barrel arbor', 'Winding arbor']],
+  ['Fit the pallet fork', 'Slide the long spacer onto the pallet rod and press the fork on, stones pointing down, until its hub meets the spacer. Drop the rod into its plate bearing so the stones sit inside the escape wheel, then screw on the pallet cock.', 'pallet_fork, pallet_cock, M3 × 10 screws', 'Flick the fork with a toothpick: it snaps between the two banking pins, and a gentle turn of the knob makes the escape wheel step.', ['Pallet arbor']],
+  ['Build the balance', 'Press the 6 mm impulse pin into the roller\'s off-centre hole so it stands up 4 mm. Then stack the balance staff as below, with the hairspring\'s tab pointing towards the stud position. Screw the eight timing screws into the rim, all to the same depth.', 'balance_roller, balance_wheel, hairspring_1.0, 8 × M3 × 6', 'The balance spins true when twirled between your fingers.', ['Balance staff']],
+  ['Fit the balance and its cock', 'Stand the staff in its plate bearing with the impulse pin inside the fork\'s notch. Lower the balance cock so the staff enters its bearing and the stud lands on the hairspring\'s tab, screw the cock down, then fix the tab to the stud with an M3 × 6 screw.', 'balance_cock, M3 × 12, M3 × 6', 'Give the balance a small push: it swings back and forth on its own for several seconds.'],
+  ['Set the beat', 'With the movement at rest, the impulse pin should sit in the middle of the fork\'s notch, with the fork halfway between its banking pins. If it doesn\'t, loosen the hairspring collet\'s grip slightly and turn it on the staff until it does.', '', 'Under light pressure on the knob the ticks sound even: tick, tock, tick, tock.'],
+  ['Fit the hands and run it', 'Press the seconds hand onto the fourth-wheel arbor and the centre hand onto the centre arbor, above the train bridge. Hold the knob with light anticlockwise pressure and watch it run.', 'seconds_hand, centre_hand', 'The balance keeps swinging while you hold pressure, and stops when you let go.']
+];
+$('#steps').innerHTML = STEPS.map(s => '<li><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p>' +
+  (s[4] ? s[4].map(stackHTML).join('') : '') + (s[2] ? '<p class="uses">Uses: ' + esc(s[2]) + '</p>' : '') +
+  '<p class="check">Check: ' + esc(s[3]) + '</p></li>').join('');
+
+/* ---------- escapement phases (small drawings) ---------- */
+const PH = [
+  ['Locked', 'A tooth rests on the entry stone. The wheel is held still while the balance swings freely.', 0],
+  ['Unlocking', 'The impulse pin swings into the fork and turns it 2.5°, sliding the stone off the tooth.', 1],
+  ['Impulse', 'The tooth pushes along the stone\'s slanted face, flicking the fork, which pushes the balance.', 2],
+  ['Drop and lock', 'The wheel jumps a little and the next tooth lands on the exit stone. Half a tooth per tick.', 3]
+];
+function phaseSVG(k){
+  const fork = [[0,0],[-12,-8],[12,-8]], ang = [6, 3, -3, -6][k], wa = [0, 0, -6, -12][k];
+  const teeth = Array.from({length:15}, (_, i) => { const a = (120 + i*24 + wa)*Math.PI/180, b = a + 0.17;
+    return 'M' + (60 + 40*Math.cos(a)).toFixed(1) + ',' + (110 - 40*Math.sin(a)).toFixed(1) + ' L' + (60 + 30*Math.cos(b)).toFixed(1) + ',' + (110 - 30*Math.sin(b)).toFixed(1); }).join(' ');
+  return '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="110" r="30" fill="none" stroke="var(--muted)" stroke-width="1.5"/>' +
+    '<path d="' + teeth + '" stroke="var(--muted)" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<g transform="rotate(' + ang + ' 60 36)"><path d="M60,36 L33,58 M60,36 L87,58 M60,36 L60,6" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect x="28" y="54" width="9" height="13" rx="1.5" fill="var(--gilt)"/><rect x="83" y="54" width="9" height="13" rx="1.5" fill="var(--gilt)"/>' +
+    '<circle cx="60" cy="36" r="4" fill="var(--surface)" stroke="var(--blue)" stroke-width="2"/></g></svg>';
+}
+$('#phases').innerHTML = PH.map(p => '<div class="phase">' + phaseSVG(p[2]) + '<h4>' + esc(p[0]) + '</h4><p>' + esc(p[1]) + '</p></div>').join('');
+
+/* ---------- 3D model ---------- */
+const stage = $('#stage'), view = $('#view'), canvas = $('#gl'), loading = $('#loading');
+if (!window.THREE || !THREE.OrbitControls || !THREE.GLTFLoader){ loading.textContent = 'The 3D library didn\'t load, so the model can\'t be shown. Everything else on the page still works.'; return; }
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch(e){ loading.textContent = 'This browser couldn\'t start 3D graphics.'; return; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.setClearColor(0x000000, 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 4000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 60; controls.maxDistance = 1400;
+(function env(){
+  const s = new THREE.Scene();
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(800,800,800), new THREE.MeshBasicMaterial({color:0x40454f, side:THREE.BackSide})));
+  const panel = (w,h,x,y,z,c,k)=>{ const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k), side:THREE.DoubleSide})); m.position.set(x,y,z); m.lookAt(0,0,0); s.add(m); };
+  panel(400,140, 0,360,0, 0xffffff, 3.2); panel(220,300, 360,80,90, 0xfff1df, 2.0); panel(220,300,-360,100,-80, 0xe4ecff, 1.5);
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(s, 0.02).texture; pm.dispose();
+})();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x5a6272, 0.45));
+const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(150, 320, 220); scene.add(key);
+
+const VIEWS = { hero:{p:[230,300,330], t:[0,14,0]}, top:{p:[0.01,600,0.1], t:[0,0,0]}, esc:{p:[-5,175,165], t:[-60,22,30]} };
+function setView(n){ const v = VIEWS[n]; camAnim = {t0:performance.now(), p0:camera.position.clone(), q0:controls.target.clone(), p1:new THREE.Vector3(...v.p), q1:new THREE.Vector3(...v.t)};
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === n))); }
+let camAnim = null;
+camera.position.set(...VIEWS.hero.p); controls.target.set(...VIEWS.hero.t);
+
+const COL = {plate:0xc4c8cf, bridge:0xe6e8ec, gold:0xd8b05a, steel:0x9aa2ad, petg:0x3a66d6, hand:0x2346b0};
+function colourOf(n){ if (n === 'main_plate') return COL.plate; if (/bridge|cock/.test(n)) return COL.bridge;
+  if (/hairspring|click_spring/.test(n)) return COL.petg; if (/hand/.test(n)) return COL.hand;
+  if (/escape|pallet_fork|roller|ratchet|crown|click|collar|spacer/.test(n)) return COL.steel; return COL.gold; }
+const sanitize = n => n.replace(/\s/g, '_').replace(/[\[\].:\/]/g, '');
+const BYSAN = {}; DATA.parts.forEach(p => { BYSAN[sanitize(p.name)] = p; });
+const L = DATA.layout;
+let root = null, meshes = {}, pivots = {}, hsPivot = null;
+const LIFT = /bridge|cock|ratchet|crown|click|collar|hand/;
+
+new THREE.GLTFLoader().load('assembly.json', g => {
+  root = new THREE.Group(); root.rotation.x = -Math.PI/2; scene.add(root);
+  const list = []; g.scene.traverse(o => { if (o.isMesh) list.push(o); });
+  list.forEach(o => {
+    const p = BYSAN[o.name] || BYSAN[sanitize(o.name)] || BYSAN[sanitize(o.name).replace(/_\d+$/, '')];
+    if (!p) return;
+    o.material = new THREE.MeshStandardMaterial({color:colourOf(p.name), metalness: p.name === 'main_plate' || /bridge|cock/.test(p.name) ? 0.35 : 0.25, roughness:0.42, envMapIntensity:0.9, flatShading:true});
+    if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals();
+    o.updateMatrixWorld(); o.geometry.applyMatrix4(o.matrixWorld); o.position.set(0,0,0); o.rotation.set(0,0,0); o.scale.set(1,1,1);
+    o.userData.part = p; meshes[p.name] = o;
+    let parent = root;
+    if (p.arbor){
+      const key = p.name.startsWith('hairspring') ? 'HS' : p.arbor;
+      if (!pivots[key]){ const gp = new THREE.Group(); const c = L[p.arbor]; gp.position.set(c[0], c[1], 0); gp.userData.c = c; root.add(gp); pivots[key] = gp; }
+      parent = pivots[key]; o.position.set(-L[p.arbor][0], -L[p.arbor][1], 0);
+    }
+    o.userData.base = o.position.clone();
+    parent.add(o);
+  });
+  loading.hidden = true; buildTags(); ready = true;
+}, xhr => { if (xhr.total) loading.textContent = 'Loading the model… ' + (xhr.loaded/1e6).toFixed(1) + ' of ' + (xhr.total/1e6).toFixed(1) + ' MB';
+            else loading.textContent = 'Loading the model… ' + (xhr.loaded/1e6).toFixed(1) + ' MB'; },
+  () => { loading.textContent = 'The model file didn\'t load. Everything else on the page still works.'; });
+
+/* labels */
+const TAGS = [['main_plate','Main plate'],['barrel','Barrel'],['ratchet_wheel','Ratchet wheel'],['crown_wheel_knob','Winding knob'],['centre_wheel','Centre wheel'],
+  ['third_wheel','Third wheel'],['fourth_wheel','Fourth wheel'],['escape_wheel','Escape wheel'],['pallet_fork','Pallet fork'],['balance_wheel','Balance'],
+  ['hairspring_1.0','Hairspring'],['balance_cock','Balance cock'],['train_bridge','Train bridge'],['barrel_bridge','Barrel bridge'],['escape_bridge','Escape bridge'],['pallet_cock','Pallet cock']];
+const labelsEl = $('#labels'); let tagEls = [], ready = false;
+function buildTags(){
+  labelsEl.innerHTML = '';
+  tagEls = TAGS.filter(t => meshes[t[0]]).map(([n, txt]) => { const d = document.createElement('div'); d.className = 'tag'; d.textContent = txt; labelsEl.appendChild(d); return {d, n}; });
+}
+const _v = new THREE.Vector3();
+function anchor(n){
+  const p = PART[n]; let x = p.cx, y = p.cy;
+  if (n === 'main_plate'){ x = 85; y = -78; }
+  if (n === 'balance_wheel'){ x = L.B[0] + 36; y = L.B[1] - 18; }
+  if (n === 'barrel'){ x = L.Bz[0] + 30; y = L.Bz[1] + 25; }
+  if (/wheel$/.test(n) && n !== 'balance_wheel' && n !== 'ratchet_wheel'){ const c = L[p.arbor]; x = c[0] + 18; y = c[1] + 14; }
+  const m = meshes[n]; const z = p.z1 + (m ? m.position.z - (m.userData.base ? m.userData.base.z : 0) : 0);
+  return _v.set(x, y, z).applyMatrix4(root.matrixWorld);
+}
+function placeTags(W, H){
+  if (labelsEl.hidden || !ready) return;
+  tagEls.forEach(t => { const m = meshes[t.n]; if (!m || !m.visible){ t.d.style.display = 'none'; return; }
+    const v = anchor(t.n).project(camera); if (v.z > 1){ t.d.style.display = 'none'; return; }
+    t.d.style.display = ''; t.d.style.left = ((v.x + 1)/2*W).toFixed(1) + 'px'; t.d.style.top = ((1 - v.y)/2*H).toFixed(1) + 'px'; });
+}
+
+/* controls */
+let mode = 'run', speed = 1, playing = true, lifted = false, explode = 0, explodeTarget = 0, hot = [], hotUntil = 0;
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const playBtn = $('#play');
+function setPlaying(p){ playing = p; playBtn.textContent = p ? 'Pause' : 'Play'; playBtn.setAttribute('aria-pressed', String(!p)); }
+if (reduce) setPlaying(false);
+playBtn.addEventListener('click', () => setPlaying(!playing));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (!playing) setPlaying(true); }));
+$('#slow').addEventListener('click', e => { speed = speed === 1 ? 0.25 : 1; e.currentTarget.setAttribute('aria-pressed', String(speed !== 1)); });
+$('#bridges').addEventListener('click', e => { lifted = !lifted; e.currentTarget.setAttribute('aria-pressed', String(lifted));
+  Object.values(meshes).forEach(m => { if (LIFT.test(m.userData.part.name)) m.visible = !lifted; }); });
+$('#explode').addEventListener('click', e => { explodeTarget = explodeTarget ? 0 : 1; e.currentTarget.setAttribute('aria-pressed', String(!!explodeTarget)); });
+const tagBtn = $('#tags');
+if (window.innerWidth < 600){ labelsEl.hidden = true; tagBtn.setAttribute('aria-pressed', 'false'); }
+tagBtn.addEventListener('click', () => { labelsEl.hidden = !labelsEl.hidden; tagBtn.setAttribute('aria-pressed', String(!labelsEl.hidden)); });
+document.querySelectorAll('#flow button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#flow button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  hot = b.dataset.parts.split(','); hotUntil = performance.now() + 2600;
+  if (lifted && hot.some(n => LIFT.test(n))) $('#bridges').click();
+  tagEls.forEach(t => t.d.classList.toggle('hot', hot.includes(t.n)));
+  if (labelsEl.hidden) tagBtn.click();
+}));
+
+let W = 1, H = 1;
+function resize(){ const r = view.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+  renderer.setSize(W, H, false); camera.aspect = W/H; camera.fov = W < 560 ? 34 : 28; camera.updateProjectionMatrix(); }
+const ro = new ResizeObserver(resize); ro.observe(view); resize();
+
+/* motion: balance about 1 beat per second, fork follows the impulse pin, wheels step at their true ratios */
+const E = DATA.esc, BANK = E.half_lift + E.run, F_IMP = -E.w_pose/9.5, AMP = 200, LIFTWIN = Math.asin(Math.min(1, BANK*4/AMP))/Math.PI;
+const ease = x => x*x*(3 - 2*x), D2R = Math.PI/180;
+let t = 0, knobT = 0, last = performance.now();
+function setRot(k, deg){ if (pivots[k]) pivots[k].rotation.z = deg*D2R; }
+function frame(now){
+  const dt = Math.min(0.1, (now - last)/1000); last = now;
+  if (camAnim){ const k = Math.min(1, (now - camAnim.t0)/900), e = ease(k); camera.position.lerpVectors(camAnim.p0, camAnim.p1, e); controls.target.lerpVectors(camAnim.q0, camAnim.q1, e); if (k >= 1) camAnim = null; }
+  controls.update();
+  if (ready){
+    if (playing){ if (mode === 'run') t += dt*speed; else knobT += dt*speed; }
+    let wEsc, theta = 0, alpha = 0;
+    if (mode === 'run'){
+      theta = AMP*Math.sin(2*Math.PI*t);
+      alpha = Math.max(-BANK, Math.min(BANK, -theta/4));
+      const u = 2*t, c = Math.round(u), d = u - c, pr = ease(Math.min(1, Math.max(0, (d + LIFTWIN)/(2*LIFTWIN))));
+      wEsc = -12*((c - 1 + pr) + 0.5) - (0.5 - F_IMP)*9.5;
+    } else {
+      wEsc = -knobT*360*1.6 - (0.5 - F_IMP)*9.5;       // escape wheel about 1.6 turns a second
+    }
+    const fourth = -wEsc*12/48, third = -fourth*12/48, centre = -third*12/54, barrel = -centre*15/60;
+    setRot('E', wEsc); setRot('F', fourth); setRot('T', third); setRot('C', centre); setRot('Bz', barrel); setRot('K', -barrel*48/24);
+    setRot('PV', alpha); setRot('B', theta); setRot('HS', theta*0.12);
+    if (pivots.PV) pivots.PV.visible = mode === 'run';
+    if (pivots.B) pivots.B.visible = true;
+    explode += (explodeTarget - explode)*Math.min(1, dt*4);
+    Object.values(meshes).forEach(m => { const p = m.userData.part; m.position.z = m.userData.base.z + explode*1.6*Math.max(0, p.z0 + 6); });
+    const glow = now < hotUntil ? 0.35 + 0.25*Math.sin(now/120) : 0;
+    Object.values(meshes).forEach(m => { const on = glow && hot.includes(m.userData.part.name); m.material.emissive.setHex(on ? 0x2a55ff : 0x000000); m.material.emissiveIntensity = on ? glow : 0; });
+    if (now >= hotUntil && hot.length){ hot = []; tagEls.forEach(x => x.d.classList.remove('hot')); }
+  }
+  renderer.render(scene, camera);
+  placeTags(W, H);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+})();
+</script>
