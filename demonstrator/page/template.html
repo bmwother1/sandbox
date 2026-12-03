@@ -103,6 +103,9 @@ h2{font-family:var(--font-display);font-weight:400;font-size:clamp(26px,3vw,34px
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;min-width:0}
 .card h3{font-family:var(--font-display);font-weight:400;font-size:22px;margin:0 0 8px;line-height:1.2}
 .card p{margin:0 0 10px;max-width:72ch}
+.card a{color:var(--blue)}
+h3.sub{font-family:var(--font-display);font-weight:400;font-size:22px;margin:4px 0 10px}
+tr.opt td{color:var(--muted)}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media (max-width:980px){.grid2{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -124,10 +127,10 @@ td.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-spac
 @media (max-width:700px){
   .stack thead{display:none}
   .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-  .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}
-  .stack td::before{content:attr(data-l);color:var(--muted);font-size:12px;flex:none}
+  .stack td{display:block;position:relative;border:0;padding:3px 0 3px 5.5em;min-height:1.5em;overflow-wrap:anywhere}
+  .stack td::before{content:attr(data-l);position:absolute;left:0;top:5px;color:var(--muted);font-size:12px;font-family:var(--font-body)}
   .stack tr.grp{border:0}
-  .stack tr.grp td{display:block}
+  .stack tr.grp td{display:block;padding-left:0}
   .stack tr.grp td::before{content:none}
 }
 ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:s}
@@ -157,12 +160,13 @@ ol.steps p{margin:0;max-width:78ch}
       <div><dt>Printer</dt><dd>Bambu Lab P1S</dd></div>
       <div><dt>Plate</dt><dd>Ø240 × 6 mm</dd></div>
       <div><dt>Printed parts</dt><dd id="f-parts">—</dd></div>
+      <div><dt>Print time</dt><dd id="f-time">—</dd></div>
       <div><dt>Balance</dt><dd>about 1 beat/s</dd></div>
     </dl>
   </header>
 
   <nav class="jump" aria-label="On this page">
-    <a href="#model">The model</a><a href="#function">How it works</a><a href="#print">Print list</a><a href="#hardware">Hardware</a><a href="#assembly">Assembly</a><a href="#running">Running and tuning</a>
+    <a href="#model">The model</a><a href="#function">How it works</a><a href="#print">Print plan</a><a href="#hardware">Hardware and tools</a><a href="#assembly">Assembly</a><a href="#running">Running and tuning</a>
   </nav>
 
   <section class="bench" id="model" aria-label="3D model">
@@ -216,19 +220,22 @@ ol.steps p{margin:0;max-width:78ch}
   </section>
 
   <section id="print" aria-label="Print list">
-    <h2>Print list</h2>
+    <h2>Print plan</h2>
     <p class="sec-lede">Every file is exported already lying in the right orientation for the bed, so none needs supports. Print the fit test first. If a different hole size fits your printer better, tell me and I'll regenerate every part to match.</p>
+    <div class="card scroll" style="margin-bottom:20px"><h3>Build plates and print times</h3><p id="pp-lede"></p><table class="stack" id="plate-table"><thead><tr><th>Plate</th><th>What's on it</th><th>Material</th><th>Settings</th><th>Time</th><th>Filament</th></tr></thead><tbody></tbody></table><p class="foot" id="pp-foot" style="margin-top:12px"></p></div>
+    <h3 class="sub">Every part</h3>
     <div class="card scroll"><table class="stack" id="print-table"><thead><tr><th>Part</th><th>File</th><th>Material</th><th>Size</th><th>Settings</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
     <p class="foot" id="filament"></p>
   </section>
 
   <section id="hardware" aria-label="Hardware">
-    <h2>Hardware</h2>
-    <p class="sec-lede">Everything that isn't printed. All of it is standard and inexpensive.</p>
+    <h2>Hardware and tools</h2>
+    <p class="sec-lede">Everything that isn't printed, and where to get it. All of it is standard. Links go to catalogue pages or searches rather than single listings, so they don't go stale; McMaster-Carr prices were checked in December 2026.</p>
     <div class="grid2">
-      <div class="card scroll"><table class="stack" id="hw-table"><thead><tr><th>Item</th><th>Qty</th><th>Used for</th></tr></thead><tbody></tbody></table></div>
-      <div class="card scroll"><h3>Rod cut list</h3><p>3 mm steel rod (silver steel or drill rod). Lengths include the part that sits inside the bearings. File the cut ends square and smooth.</p><table class="stack" id="rod-table"><thead><tr><th>Arbor</th><th>Length</th></tr></thead><tbody></tbody></table></div>
+      <div class="card scroll"><h3>Parts to buy</h3><table class="stack" id="hw-table"><thead><tr><th>Item</th><th>Qty</th><th>Used for</th><th>Where to get it</th></tr></thead><tbody></tbody></table></div>
+      <div class="card scroll"><h3>Rod cut list</h3><p>3 mm steel rod (silver steel, drill rod or precision-ground shaft). Lengths include the part that sits inside the bearings. They add up to <span id="rod-total"></span>, so one 400 mm length is enough if your cuts are careful; a spare 200 mm length lets you recut one. File the cut ends square and take the sharp edge off so they slide into the bearings.</p><table class="stack" id="rod-table"><thead><tr><th>Arbor</th><th>Length</th></tr></thead><tbody></tbody></table></div>
     </div>
+    <div class="card scroll" style="margin-top:20px"><h3>Tools</h3><p>Nothing specialised. If you own a printer you probably have the cutters and a hex key already.</p><table class="stack" id="tool-table"><thead><tr><th>Tool</th><th>What it's for</th><th>Where to get it</th></tr></thead><tbody></tbody></table></div>
   </section>
 
   <section id="assembly" aria-label="Assembly">
@@ -300,23 +307,57 @@ const printed = DATA.parts.filter(p => p.name !== 'fit_test');
 $('#f-parts').textContent = printed.length;
 const pla = DATA.parts.filter(p => p.material === 'PLA').reduce((a, p) => a + p.volume_cm3, 0);
 const petg = DATA.parts.filter(p => p.material === 'PETG').reduce((a, p) => a + p.volume_cm3, 0);
-$('#filament').textContent = 'Filament: the parts add up to about ' + Math.round(pla) + ' cm³ of PLA and ' + petg.toFixed(1) +
-  ' cm³ of PETG as solid volume. At the infill settings above that is roughly ' + Math.round(pla*1.24*0.65/10)*10 + ' g of PLA and under 10 g of PETG. The main plate is by far the longest print.';
+$('#filament').textContent = 'Solid volume of all parts: about ' + Math.round(pla) + ' cm³ of PLA and ' + petg.toFixed(1) + ' cm³ of PETG. The plate table above gives the real filament use at these settings.';
+
+/* ---------- print plan ---------- */
+const hm = s => { const h = Math.floor(s / 3600), m = Math.round((s % 3600) / 60); return h ? h + ' h ' + String(m).padStart(2, '0') + ' min' : m + ' min'; };
+const PLATES = DATA.plates || [];
+const need = PLATES.filter(p => p.id !== '6b');
+const tSec = need.reduce((a, p) => a + p.seconds, 0);
+const gPla = need.filter(p => p.material === 'PLA').reduce((a, p) => a + p.grams, 0);
+const gPetg = need.filter(p => p.material === 'PETG').reduce((a, p) => a + p.grams, 0);
+const what = p => p.parts.length > 6 && p.parts.every(n => /^spacer_|winding_collar/.test(n))
+  ? p.parts.length + ' pieces: ' + (p.parts.length - 2) + ' spacers, winding collar and washer'
+  : p.parts.map(n => PART[n] ? PART[n].title : n).join(', ');
+$('#plate-table tbody').innerHTML = PLATES.map(p => '<tr' + (p.id === '6b' ? ' class="opt"' : '') + '><td class="num" data-l="Plate">' + esc(p.id) + '</td><td data-l="On it"><strong>' + esc(p.title) + '</strong>' + (p.parts.length === 1 && p.title.toLowerCase().startsWith(what(p).toLowerCase()) ? '' : '<br>' + esc(what(p))) + '</td>' +
+  '<td data-l="Material"><span class="pill ' + (p.material === 'PETG' ? 'petg' : 'pla') + '">' + esc(p.material) + '</span></td>' +
+  '<td data-l="Settings">' + esc(PART[p.parts[0]] ? PART[p.parts[0]].settings : '') + '</td><td class="num" data-l="Time">' + hm(p.seconds) + '</td><td class="num" data-l="Filament">' + p.grams.toFixed(1) + ' g</td></tr>').join('');
+const main = PLATES.find(p => p.id === '1');
+$('#f-time').textContent = '≈ ' + Math.round(tSec / 3600) + ' h';
+$('#pp-lede').textContent = need.length + ' plates, about ' + hm(tSec) + ' of printing in total, using about ' + Math.round(gPla) + ' g of PLA and ' + Math.ceil(gPetg) + ' g of PETG. ' +
+  (main ? 'The main plate alone is ' + hm(main.seconds) + ', so it makes a good overnight print. ' : '') + 'Everything else fits in a long day.';
+$('#pp-foot').textContent = 'Times come from slicing each plate in PrusaSlicer set up like a P1S with its default speeds and accelerations. Bambu Studio will show its own figure when you load the files, which may differ somewhat. Add a few minutes per plate for heating and bed levelling. Load the PETG once and print plates 6 and 7 back to back. The longest spacers stand 28 mm tall on a 4.8 mm footprint, so give plate 5 a 3–5 mm brim. Plate 6b is optional: the two spare hairsprings for tuning the beat.';
 $('#fq10').textContent = DATA.freq['1.0']; $('#fq115').textContent = DATA.freq['1.15']; $('#fq085').textContent = DATA.freq['0.85'];
 
 /* ---------- hardware ---------- */
+const A = (t, u) => '<a href="' + u + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
+const AMZ = q => 'https://www.amazon.com/s?k=' + encodeURIComponent(q);
+const EBAY = q => 'https://www.ebay.com/sch/i.html?_nkw=' + encodeURIComponent(q);
 const HW = [
-  ['MR63ZZ ball bearings, 3 × 6 × 2.5 mm', '16', '7 in the plate, 6 in the bridges and balance cock, 1 in the pallet cock, 2 in the barrel bridge for the winding arbor (one in each face)'],
-  ['3 mm steel rod', '≈ 400 mm', 'All eight arbors (cut list beside) and a 6 mm impulse pin'],
-  ['M3 × 6 screws, pan or button head', '9', '8 timing screws in the balance rim, 1 to fix the hairspring to its stud'],
-  ['M3 × 12 screws', String(DATA.posts), 'Bridges and balance cock onto the posts in the plate'],
-  ['M3 × 10 screws', String(DATA.pc_feet + 1), 'Pallet cock (2) and the click pivot (1)'],
-  ['Thin cyanoacrylate glue', '1', 'Only if a press fit turns out loose'],
-  ['3 mm drill bit, fine file, small hacksaw', '—', 'Clearing holes by hand, squaring rod ends, cutting rod']
+  ['MR63ZZ ball bearings, 3 × 6 × 2.5 mm', '16 (buy 20)', '7 in the plate, 6 in the bridges and balance cock, 1 in the pallet cock, 2 in the barrel bridge for the winding arbor (one in each face)',
+   'Two 10-packs: ' + A('Amazon', AMZ('MR63ZZ bearing 3x6x2.5')) + ' or ' + A('eBay', EBAY('MR63ZZ 3x6x2.5')) + '. Any shielded (ZZ) chrome-steel bearing in this size works; they come pre-greased.'],
+  ['3 mm steel rod', '≈ 370 mm', 'All eight arbors (cut list beside) and the 6 mm impulse pin',
+   A('McMaster-Carr 1327K504', 'https://www.mcmaster.com/1327K504/') + ': 400 mm precision-ground carbon steel, $13.93. Add ' + A('1327K503', 'https://www.mcmaster.com/1327K503/') + ' (200 mm, $5.77) as a spare. For rod that will never rust: ' + A('1265K33', 'https://www.mcmaster.com/1265K33/') + ', 316 stainless, 400 mm, $25.67.'],
+  ['M3 × 6 screws, socket or button head', '9', '8 timing screws in the balance rim, 1 to fix the hairspring to its stud',
+   'One ' + A('M3 socket-head assortment', AMZ('M3 socket head cap screw assortment 6mm 10mm 12mm')) + ' with 6, 10 and 12 mm lengths covers all three rows. A hardware store\'s metric drawer works too.'],
+  ['M3 × 12 screws', String(DATA.posts), 'Bridges and balance cock onto the posts in the plate', 'Same kit. They thread straight into the printed posts, so no nuts are needed.'],
+  ['M3 × 10 screws', String(DATA.pc_feet + 1), 'Pallet cock (2) and the click pivot (1)', 'Same kit'],
+  ['Thin cyanoacrylate (super) glue', '1', 'Only if a press fit turns out loose', 'Any hardware store']
 ];
-$('#hw-table tbody').innerHTML = HW.map(r => '<tr><td data-l="Item">' + esc(r[0]) + '</td><td class="num" data-l="Qty">' + esc(r[1]) + '</td><td data-l="For">' + esc(r[2]) + '</td></tr>').join('');
+$('#hw-table tbody').innerHTML = HW.map(r => '<tr><td data-l="Item">' + esc(r[0]) + '</td><td class="num" data-l="Qty">' + esc(r[1]) + '</td><td data-l="For">' + esc(r[2]) + '</td><td data-l="Where">' + r[3] + '</td></tr>').join('');
+const TOOLS = [
+  ['Digital calipers, 0.01 mm', 'Reading the fit test, checking rod lengths and bearing pockets', A('Amazon', AMZ('digital caliper 150mm stainless')) + ', Harbor Freight or any hardware store'],
+  ['2.5 mm hex driver or key', 'Every M3 socket-head screw', 'Hardware store; a screwdriver-style driver is easier than an L-key in tight spots'],
+  ['Junior hacksaw, or a rotary tool with cut-off discs', 'Cutting the 3 mm rod to length (wear safety glasses with a cut-off disc)', 'Hardware store, Harbor Freight'],
+  ['Small bench vise', 'Holding rod while you cut it, and pressing parts squarely onto rods', 'Hardware store, Harbor Freight'],
+  ['Needle files and 400–600 grit paper', 'Squaring and chamfering rod ends; easing a tight bearing pocket; cleaning gear teeth', A('Amazon', AMZ('needle file set')) + ', hardware store'],
+  ['Pin vise with 2.9 and 3.0 mm bits', 'Easing a rod hole that prints tight, turned by hand', A('Amazon', AMZ('pin vise hand drill with metric bits')) + ', hobby shop'],
+  ['Flush cutters, deburring tool, tweezers', 'Print clean-up; placing the impulse pin and the hairspring screw', 'You likely have these from printing']
+];
+$('#tool-table tbody').innerHTML = TOOLS.map(r => '<tr><td data-l="Tool"><strong>' + esc(r[0]) + '</strong></td><td data-l="For">' + esc(r[1]) + '</td><td data-l="Where">' + r[2] + '</td></tr>').join('');
 $('#rod-table tbody').innerHTML = Object.entries(DATA.rods).map(([k, v]) => '<tr><td data-l="Arbor">' + esc(k) + '</td><td class="num" data-l="Length">' + Number(v).toFixed(1) + ' mm</td></tr>').join('') +
   '<tr><td data-l="Arbor">Impulse pin</td><td class="num" data-l="Length">6.0 mm</td></tr>';
+$('#rod-total').textContent = (Object.values(DATA.rods).reduce((a, v) => a + Number(v), 0) + 6).toFixed(0) + ' mm';
 
 /* ---------- assembly steps ---------- */
 function stackHTML(arbor){

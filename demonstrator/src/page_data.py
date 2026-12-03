@@ -50,6 +50,9 @@ data = dict(parts=out_parts, layout={k: [round(float(v[0]), 2), round(float(v[1]
             freq={'0.85': round(g['hairspring_freq'](0.85, g['HS_TURNS'], g['I_BAL']), 2), '1.0': round(g['hairspring_freq'](1.0, g['HS_TURNS'], g['I_BAL']), 2),
                   '1.15': round(g['hairspring_freq'](1.15, g['HS_TURNS'], g['I_BAL']), 2)},
             hs_turns=round(g['HS_TURNS'], 1), posts=len(g['posts']), pc_feet=len(g['pc_feet']), top=g['TOP'], bridge_z=g['BRIDGE_Z'])
+PP = os.path.join(HERE, '..', 'plates.json')  # from print_plan.py
+if os.path.exists(PP):
+    data['plates'] = json.load(open(PP))
 json.dump(data, open(os.path.join(HERE, '..', 'page_data.json'), 'w'), indent=1)
 for a, v in data['stacks'].items():
     print(a, '|', ' → '.join('%s (%.1f–%.1f)' % (s['title'], s['z0'], s['z1']) for s in v))

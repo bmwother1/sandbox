@@ -10,6 +10,30 @@ click boss and spring post printed on the barrel bridge; winding arbor now runs 
 in each face of the barrel bridge, with a washer (spacer_winding) under the crown wheel.
 Every design passes a 93-point connection audit (src/audit.py).
 
+PRINT PLAN
+----------
+Plate 0   Fit test (print first)           PLA         10 min     4.3 g
+          fit_test
+Plate 1   Main plate                       PLA     5 h 13 min   166.9 g
+          main_plate
+Plate 2   Bridges and cocks                PLA     1 h 26 min    41.2 g
+          barrel_bridge, train_bridge, escape_bridge, balance_cock, pallet_cock
+Plate 3   Large wheels                     PLA     2 h 07 min    37.3 g
+          barrel, centre_wheel, balance_wheel, ratchet_wheel
+Plate 4   Train, escapement and winding    PLA     1 h 54 min    26.5 g
+          third_wheel, fourth_wheel, escape_wheel, pallet_fork, balance_roller, crown_wheel_knob, seconds_hand, centre_hand
+Plate 5   Spacers, collar and washer       PLA         19 min     2.4 g
+          spacer_balance_11, spacer_balance_12, spacer_balance_13, spacer_balance_14, spacer_barrel_0, spacer_barrel_1, spacer_centre_2, spacer_centre_3, spacer_escape_8, spacer_escape_9, spacer_fourth_6, spacer_fourth_7, spacer_pallet_10, spacer_third_4, spacer_third_5, spacer_winding, winding_collar
+Plate 6   Hairspring (1.0 mm)              PETG         3 min     2.1 g
+          hairspring_1.0
+Plate 6b  Spare hairsprings (optional)     PETG         7 min     4.2 g  (optional)
+          hairspring_0.85, hairspring_1.15
+Plate 7   Click                            PETG         4 min     0.5 g
+          click
+Total (without 6b): 11 h 16 min of printing, 279 g PLA, 3 g PETG.
+Times: PrusaSlicer set up like a P1S at default speeds. Bambu Studio will show its own figure.
+Add a few minutes per plate for heating and bed levelling. Give plate 5 (spacers) a 3-5 mm brim.
+
 PARTS
 -----
 barrel.stl             PLA   95 × 95 × 4.6 mm       0.12 mm layers, 3 walls, 40% infill
@@ -53,10 +77,10 @@ spacer_balance_13.stl  PLA   5 × 5 × 0.6 mm         0.12 mm layers, 100% infil
 spacer_balance_14.stl  PLA   5 × 5 × 0.8 mm         0.12 mm layers, 100% infill
 fit_test.stl           PLA   70 × 16 × 5.0 mm       0.20 mm layers, 3 walls, 15% gyroid infill
 
-HARDWARE
+HARDWARE (where to buy: see the build book)
 --------
 16 x MR63ZZ ball bearings (3 x 6 x 2.5 mm): 7 plate, 6 bridges/balance cock, 1 pallet cock, 2 barrel bridge (winding arbor, one per face)
-3 mm steel rod, about 400 mm
+3 mm steel rod, about 370 mm (e.g. McMaster-Carr 1327K504, 400 mm)
 9 x M3x6 (8 timing screws + hairspring stud)
 7 x M3x12 (bridges and balance cock)
 3 x M3x10 (pallet cock x2, click pivot x1)

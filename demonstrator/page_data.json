@@ -914,5 +914,146 @@
  "posts": 7,
  "pc_feet": 2,
  "top": 45.0,
- "bridge_z": 39.0
+ "bridge_z": 39.0,
+ "plates": [
+  {
+   "id": "0",
+   "title": "Fit test (print first)",
+   "material": "PLA",
+   "profile": "struct",
+   "parts": [
+    "fit_test"
+   ],
+   "seconds": 600,
+   "grams": 4.3,
+   "metres": 1.44
+  },
+  {
+   "id": "1",
+   "title": "Main plate",
+   "material": "PLA",
+   "profile": "struct",
+   "parts": [
+    "main_plate"
+   ],
+   "seconds": 18775,
+   "grams": 166.9,
+   "metres": 55.96
+  },
+  {
+   "id": "2",
+   "title": "Bridges and cocks",
+   "material": "PLA",
+   "profile": "struct",
+   "parts": [
+    "barrel_bridge",
+    "train_bridge",
+    "escape_bridge",
+    "balance_cock",
+    "pallet_cock"
+   ],
+   "seconds": 5168,
+   "grams": 41.2,
+   "metres": 13.82
+  },
+  {
+   "id": "3",
+   "title": "Large wheels",
+   "material": "PLA",
+   "profile": "gear",
+   "parts": [
+    "barrel",
+    "centre_wheel",
+    "balance_wheel",
+    "ratchet_wheel"
+   ],
+   "seconds": 7634,
+   "grams": 37.3,
+   "metres": 12.51
+  },
+  {
+   "id": "4",
+   "title": "Train, escapement and winding",
+   "material": "PLA",
+   "profile": "gear",
+   "parts": [
+    "third_wheel",
+    "fourth_wheel",
+    "escape_wheel",
+    "pallet_fork",
+    "balance_roller",
+    "crown_wheel_knob",
+    "seconds_hand",
+    "centre_hand"
+   ],
+   "seconds": 6812,
+   "grams": 26.5,
+   "metres": 8.9
+  },
+  {
+   "id": "5",
+   "title": "Spacers, collar and washer",
+   "material": "PLA",
+   "profile": "small",
+   "parts": [
+    "spacer_balance_11",
+    "spacer_balance_12",
+    "spacer_balance_13",
+    "spacer_balance_14",
+    "spacer_barrel_0",
+    "spacer_barrel_1",
+    "spacer_centre_2",
+    "spacer_centre_3",
+    "spacer_escape_8",
+    "spacer_escape_9",
+    "spacer_fourth_6",
+    "spacer_fourth_7",
+    "spacer_pallet_10",
+    "spacer_third_4",
+    "spacer_third_5",
+    "spacer_winding",
+    "winding_collar"
+   ],
+   "seconds": 1139,
+   "grams": 2.4,
+   "metres": 0.8
+  },
+  {
+   "id": "6",
+   "title": "Hairspring (1.0 mm)",
+   "material": "PETG",
+   "profile": "spring",
+   "parts": [
+    "hairspring_1.0"
+   ],
+   "seconds": 202,
+   "grams": 2.1,
+   "metres": 0.69
+  },
+  {
+   "id": "6b",
+   "title": "Spare hairsprings (optional)",
+   "material": "PETG",
+   "profile": "spring",
+   "parts": [
+    "hairspring_0.85",
+    "hairspring_1.15"
+   ],
+   "seconds": 415,
+   "grams": 4.2,
+   "metres": 1.38
+  },
+  {
+   "id": "7",
+   "title": "Click",
+   "material": "PETG",
+   "profile": "pawl",
+   "parts": [
+    "click"
+   ],
+   "seconds": 242,
+   "grams": 0.5,
+   "metres": 0.15
+  }
+ ]
 }
