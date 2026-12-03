@@ -197,7 +197,7 @@ ol.steps p{margin:0;max-width:78ch}
       <h3>Follow the power</h3>
       <p>Tap a step to find its part in the model.</p>
       <ol class="flow" id="flow">
-        <li><button type="button" data-parts="crown_wheel_knob,ratchet_wheel,click,click_spring"><b>Knob, crown wheel and ratchet</b><span>Turning the knob turns the ratchet on the barrel arbor. The click stops it turning back.</span></button></li>
+        <li><button type="button" data-parts="crown_wheel_knob,ratchet_wheel,click"><b>Knob, crown wheel and ratchet</b><span>Turning the knob turns the ratchet on the barrel arbor. The click, held in the teeth by its own spring arm, stops it turning back.</span></button></li>
         <li><button type="button" data-parts="barrel"><b>Barrel</b><span>60 teeth, turning slowly with the most force. In a watch the mainspring lives here.</span></button></li>
         <li><button type="button" data-parts="centre_wheel,centre_hand"><b>Centre wheel</b><span>Speeds the motion up 4×. Its pinion has 15 leaves, its wheel 54 teeth.</span></button></li>
         <li><button type="button" data-parts="third_wheel"><b>Third wheel</b><span>Another 4.5×, carried on its own level below the centre wheel.</span></button></li>
@@ -256,7 +256,7 @@ ol.steps p{margin:0;max-width:78ch}
       <h3>What carries over to the watch</h3>
       <p>The ratios, the layout, the escapement angles (2½-tooth pallet span, 12° of draw, 2.5° of lock, about 42° of balance lift) and the order of assembly transfer directly to Calibre 01. Materials, friction and tolerances do not: plastic flexes and wears in ways steel and ruby don't. Learning which is which is the point of this model.</p>
     </div>
-    <p class="foot" style="margin-top:16px">The print files (STL) come as a zip alongside this page. Every part was generated from parametric code and checked in software: the gears mesh without binding, nothing collides, and the escapement locks, gives impulse and drops correctly through a full cycle. The physical build will still need some tuning, as every first prototype does.</p>
+    <p class="foot" style="margin-top:16px">The print files (STL) come as a zip alongside this page. Every part was generated from parametric code and passes a 93-point connection audit: each print is one solid piece, every screw lands on a post, every bearing has a wall around it, every arbor stack runs bearing to bearing, all six meshes sit at their exact centre distance, the click drives forward and blocks backward, and every moving part clears its full sweep. The escapement also locks, gives impulse and drops correctly through a simulated cycle. The physical build will still need some tuning, as every first prototype does.</p>
   </section>
 </div>
 
@@ -277,7 +277,7 @@ const GROUPS = [
   ['Structure', ['main_plate','barrel_bridge','train_bridge','escape_bridge','pallet_cock','balance_cock']],
   ['Going train', ['barrel','centre_wheel','third_wheel','fourth_wheel']],
   ['Escapement and balance', ['escape_wheel','pallet_fork','balance_roller','balance_wheel','hairspring_1.0','hairspring_0.85','hairspring_1.15']],
-  ['Winding', ['ratchet_wheel','crown_wheel_knob','winding_collar','click','click_spring']],
+  ['Winding', ['ratchet_wheel','crown_wheel_knob','winding_collar','click']],
   ['Hands', ['seconds_hand','centre_hand']],
   ['Test', ['fit_test']]
 ];
@@ -306,12 +306,11 @@ $('#fq10').textContent = DATA.freq['1.0']; $('#fq115').textContent = DATA.freq['
 
 /* ---------- hardware ---------- */
 const HW = [
-  ['MR63ZZ ball bearings, 3 × 6 × 2.5 mm', '16', '7 in the plate, 6 in the bridges and cock, 1 in the pallet cock, 2 stacked in the barrel bridge for the winding arbor'],
+  ['MR63ZZ ball bearings, 3 × 6 × 2.5 mm', '16', '7 in the plate, 6 in the bridges and balance cock, 1 in the pallet cock, 2 in the barrel bridge for the winding arbor (one in each face)'],
   ['3 mm steel rod', '≈ 400 mm', 'All eight arbors (cut list beside) and a 6 mm impulse pin'],
   ['M3 × 6 screws, pan or button head', '9', '8 timing screws in the balance rim, 1 to fix the hairspring to its stud'],
   ['M3 × 12 screws', String(DATA.posts), 'Bridges and balance cock onto the posts in the plate'],
   ['M3 × 10 screws', String(DATA.pc_feet + 1), 'Pallet cock (2) and the click pivot (1)'],
-  ['M3 × 8 screw', '1', 'Click spring'],
   ['Thin cyanoacrylate glue', '1', 'Only if a press fit turns out loose'],
   ['3 mm drill bit, fine file, small hacksaw', '—', 'Clearing holes by hand, squaring rod ends, cutting rod']
 ];
@@ -329,12 +328,12 @@ function stackHTML(arbor){
 const STEPS = [
   ['Print and check the fit test', 'Press a bearing into each of the four pockets in the top row and pick the snug one; push the rod through the bottom row and pick the hole that grips firmly but can be pushed by hand. Tell me the two sizes and I will regenerate the parts to match, or carry on if 6.15 mm and 2.95 mm fit.', 'fit_test.stl', 'The bearing presses in with thumb pressure and stays put.'],
   ['Prepare the prints and rods', 'Remove any brim and clean the holes. Cut the eight rods to the lengths in the cut list plus a 6 mm piece for the impulse pin, and file every end square and smooth so it slides through the bearings without catching.', 'All printed parts, rod', 'Every rod slides through a bearing without force.'],
-  ['Press in the bearings', 'Seven bearings go into the pockets on the top face of the main plate. One goes into the underside of each bridge over an arbor and one into the pallet cock. Two go stacked into the barrel bridge\'s top pocket for the winding arbor. Press square, with a flat block, never on the inner ring.', 'main_plate, bridges, pallet_cock, 16 × MR63ZZ', 'Each bearing spins freely with a finger after pressing.'],
+  ['Press in the bearings', 'Seven bearings go into the pockets on the top face of the main plate. One goes into the underside of each bridge over an arbor and one into the pallet cock. The winding arbor gets two in the barrel bridge, one pressed into each face. Press square, with a flat block, never on the inner ring.', 'main_plate, bridges, pallet_cock, 16 × MR63ZZ', 'Each bearing spins freely with a finger after pressing.'],
   ['Build the train arbors', 'Slide on spacers and press on parts in the order below, starting at the bottom of each rod and leaving 2.6 mm of rod below the first spacer to sit in the plate bearing. Each part presses down until it meets the spacer under it.', '', 'Every wheel sits square: spin the arbor between your fingers and it shouldn\'t wobble.', ['Barrel arbor', 'Centre arbor', 'Third arbor', 'Fourth arbor', 'Escape arbor']],
   ['Fit the train and its bridges', 'Stand the barrel, centre, third, fourth and escape arbors in their plate bearings. Lower the train bridge, barrel bridge and escape bridge over the rod tops, guiding each rod into its bearing, then screw them to the posts. Tighten gently and evenly.', 'train_bridge, barrel_bridge, escape_bridge, M3 × 12 screws', 'Turn the barrel by hand: the whole train spins, the escape wheel fastest. Nothing rubs.'],
-  ['Add the winding parts', 'Press the ratchet wheel onto the top of the barrel arbor. Put the winding rod up through its two bearings, press the collar onto its bottom end under the bridge and the crown wheel and knob onto its top. Fit the click on its M3 screw, left free to pivot, and screw the PETG click spring down so its end pushes the click into the ratchet teeth.', 'ratchet_wheel, crown_wheel_knob, winding_collar, click, click_spring', 'Turning the knob anticlockwise drives the train and the click clicks; clockwise is blocked.', ['Barrel arbor', 'Winding arbor']],
+  ['Add the winding parts', 'Press the ratchet wheel onto the top of the barrel arbor. Push the winding rod up through its two bearings in the barrel bridge, press the collar onto its bottom end under the bridge, slide the 0.8 mm washer onto the top, then press the crown wheel and knob on. Seat the PETG click on its round boss with an M3 × 10 screw, snug but free to swing: its spring arm rests against the small post beside it, which keeps the tip in the ratchet teeth.', 'ratchet_wheel, crown_wheel_knob, winding_collar, spacer_winding, click (PETG), M3 × 10', 'Turning the knob anticlockwise drives the train and the click clicks; clockwise is blocked.', ['Barrel arbor', 'Winding arbor']],
   ['Fit the pallet fork', 'Slide the long spacer onto the pallet rod and press the fork on, stones pointing down, until its hub meets the spacer. Drop the rod into its plate bearing so the stones sit inside the escape wheel, then screw on the pallet cock.', 'pallet_fork, pallet_cock, M3 × 10 screws', 'Flick the fork with a toothpick: it snaps between the two banking pins, and a gentle turn of the knob makes the escape wheel step.', ['Pallet arbor']],
-  ['Build the balance', 'Press the 6 mm impulse pin into the roller\'s off-centre hole so it stands up 4 mm. Then stack the balance staff as below, with the hairspring\'s tab pointing towards the stud position. Screw the eight timing screws into the rim, all to the same depth.', 'balance_roller, balance_wheel, hairspring_1.0, 8 × M3 × 6', 'The balance spins true when twirled between your fingers.', ['Balance staff']],
+  ['Build the balance', 'Press the 6 mm impulse pin into the roller\'s off-centre hole, flush with its underside, so 4.2 mm stands up. Then stack the balance staff as below, with the hairspring\'s tab pointing towards the stud position. Screw the eight timing screws into the rim, all to the same depth.', 'balance_roller, balance_wheel, hairspring_1.0, 8 × M3 × 6', 'The balance spins true when twirled between your fingers.', ['Balance staff']],
   ['Fit the balance and its cock', 'Stand the staff in its plate bearing with the impulse pin inside the fork\'s notch. Lower the balance cock so the staff enters its bearing and the stud lands on the hairspring\'s tab, screw the cock down, then fix the tab to the stud with an M3 × 6 screw.', 'balance_cock, M3 × 12, M3 × 6', 'Give the balance a small push: it swings back and forth on its own for several seconds.'],
   ['Set the beat', 'With the movement at rest, the impulse pin should sit in the middle of the fork\'s notch, with the fork halfway between its banking pins. If it doesn\'t, loosen the hairspring collet\'s grip slightly and turn it on the staff until it does.', '', 'Under light pressure on the knob the ticks sound even: tick, tock, tick, tock.'],
   ['Fit the hands and run it', 'Press the seconds hand onto the fourth-wheel arbor and the centre hand onto the centre arbor, above the train bridge. Hold the knob with light anticlockwise pressure and watch it run.', 'seconds_hand, centre_hand', 'The balance keeps swinging while you hold pressure, and stops when you let go.']
@@ -394,8 +393,8 @@ camera.position.set(...VIEWS.hero.p); controls.target.set(...VIEWS.hero.t);
 
 const COL = {plate:0xc4c8cf, bridge:0xe6e8ec, gold:0xd8b05a, steel:0x9aa2ad, petg:0x3a66d6, hand:0x2346b0};
 function colourOf(n){ if (n === 'main_plate') return COL.plate; if (/bridge|cock/.test(n)) return COL.bridge;
-  if (/hairspring|click_spring/.test(n)) return COL.petg; if (/hand/.test(n)) return COL.hand;
-  if (/escape|pallet_fork|roller|ratchet|crown|click|collar|spacer/.test(n)) return COL.steel; return COL.gold; }
+  if (/hairspring|click/.test(n)) return COL.petg; if (/hand/.test(n)) return COL.hand;
+  if (/escape|pallet_fork|roller|ratchet|crown|collar|spacer/.test(n)) return COL.steel; return COL.gold; }
 const sanitize = n => n.replace(/\s/g, '_').replace(/[\[\].:\/]/g, '');
 const BYSAN = {}; DATA.parts.forEach(p => { BYSAN[sanitize(p.name)] = p; });
 const L = DATA.layout;

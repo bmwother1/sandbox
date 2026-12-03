@@ -13,15 +13,16 @@ PRINT = {
     'struct': ('0.20 mm layers, 3 walls, 15% gyroid infill', 'Flat, as exported'),
     'spring': ('PETG, 0.20 mm layers, 0.5 mm line width, 2 walls', 'Flat, as exported'),
     'small': ('0.12 mm layers, 100% infill', 'Upright, as exported'),
+    'pawl': ('PETG, 0.12 mm layers, 100% infill (solid spring arm)', 'Flat, as exported'),
 }
-KIND = lambda n: ('spring' if 'hairspring' in n or n == 'click_spring' else 'small' if n.startswith('spacer') else
+KIND = lambda n: ('spring' if 'hairspring' in n else 'pawl' if n == 'click' else 'small' if n.startswith('spacer') or n == 'winding_collar' else
                   'struct' if n in ('main_plate', 'barrel_bridge', 'train_bridge', 'escape_bridge', 'balance_cock', 'pallet_cock', 'fit_test') else 'gear')
 TITLE = {
     'main_plate': 'Main plate', 'barrel': 'Barrel', 'centre_wheel': 'Centre wheel and pinion', 'third_wheel': 'Third wheel and pinion',
     'fourth_wheel': 'Fourth wheel and pinion', 'escape_wheel': 'Escape wheel and pinion', 'pallet_fork': 'Pallet fork',
     'balance_roller': 'Roller (impulse pin carrier)', 'balance_wheel': 'Balance wheel', 'hairspring_1.0': 'Hairspring, 1.0 mm',
     'hairspring_0.85': 'Hairspring, 0.85 mm (slower)', 'hairspring_1.15': 'Hairspring, 1.15 mm (faster)', 'ratchet_wheel': 'Ratchet wheel',
-    'crown_wheel_knob': 'Crown wheel and winding knob', 'click': 'Click', 'click_spring': 'Click spring', 'seconds_hand': 'Seconds hand',
+    'crown_wheel_knob': 'Crown wheel and winding knob', 'click': 'Click with spring arm', 'winding_collar': 'Winding collar', 'spacer_winding': 'Winding washer', 'seconds_hand': 'Seconds hand',
     'centre_hand': 'Centre hand', 'balance_cock': 'Balance cock', 'barrel_bridge': 'Barrel bridge', 'train_bridge': 'Train bridge',
     'escape_bridge': 'Escape bridge', 'pallet_cock': 'Pallet cock', 'fit_test': 'Fit test'}
 out_parts, stacks = [], {}

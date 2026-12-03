@@ -286,29 +286,53 @@ for t in (0.85, 1.15):
 k_dir = np.array([math.cos(math.radians(-46)), math.sin(math.radians(-46))])
 K = bz + 45.0*k_dir
 LAY['K'] = K
-add('ratchet_wheel', ext(place(bore(RAT_W.difference(MultiPolygon())), bz), TOP + 0.5, TOP + 4.5), arbor='Bz',
+W0, W1 = TOP + 1.0, TOP + 5.0          # winding level above the barrel bridge
+add('ratchet_wheel', ext(place(bore(RAT_W.difference(MultiPolygon())), bz), W0, W1), arbor='Bz',
     note='Ratchet wheel (48), pressed onto the top of the barrel arbor.')
 knob = Polygon([(14*math.cos(a)*(1 - 0.04*(i % 2)), 14*math.sin(a)*(1 - 0.04*(i % 2))) for i, a in enumerate(np.linspace(0, 2*math.pi, 73)[:-1])])
 ph_cw = phase(place(RAT_W, bz), CRN_W, K, 24)
-add('crown_wheel_knob', union([ext(place(bore(CRN_W), K, ph_cw), TOP + 0.5, TOP + 4.5), ext(place(bore(knob), K), TOP + 4.5, TOP + 20)]),
+add('crown_wheel_knob', union([ext(place(bore(CRN_W), K, ph_cw), W0, W1), ext(place(bore(knob), K), W1, W1 + 15.5)]),
     arbor='K', note='Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.')
-
-add('winding_collar', cyl(3.2, BRIDGE_Z - 1.0, BRIDGE_Z - 0.2, *K) - cyl(ROD_HOLE_PRESS/2, BRIDGE_Z - 2, BRIDGE_Z + 1, *K), arbor='K',
+# the winding arbor sits in two bearings, one in each face of the barrel bridge; a collar below and a washer
+# above press only on the bearings' inner rings, so nothing rubs on the bridge
+add('winding_collar', cyl(2.4, BRIDGE_Z - 0.8, BRIDGE_Z - 0.2, *K) - cyl(ROD_HOLE_PRESS/2, BRIDGE_Z - 2, BRIDGE_Z + 1, *K), arbor='K',
     note='Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.')
-# click: pawl pivots on a screw; a PETG spring presses its tip into the ratchet
+add('spacer_winding', cyl(2.4, TOP + 0.2, W0, *K) - cyl(ROD_HOLE_PRESS/2 + 0.1, TOP, W0 + 1, *K), arbor='K',
+    note='Washer between the top bearing and the crown wheel.')
+
+# click: a one-piece PETG pawl. It pivots on an M3 screw over a boss on the barrel bridge; its own spring arm
+# is pre-bent against a post on the bridge, which holds the tip in the ratchet teeth.
 rad = bz/np.linalg.norm(bz)
 q_ang = math.atan2(rad[1], rad[0]) + math.radians(70)
 Q = bz + 38.5*np.array([math.cos(q_ang), math.sin(q_ang)])
 tip_ang = q_ang - math.radians(17)
 Gt = bz + (RAT_I['root'] + 0.9)*np.array([math.cos(tip_ang), math.sin(tip_ang)])
-pawl = unary_union([disk(4.5, *Q), capsule(Q, Gt, 4.0)]).difference(disk(M3_CLEAR/2, *Q, res=32)).difference(place(RAT_W.buffer(0.3), bz))
-add('click', ext(pawl, TOP + 0.5, TOP + 4.0), material='PLA', moving=False,
-    note='Click (pawl). Pivots on an M3 screw; stops the barrel turning backwards.')
-back = Q + (Q - Gt)/np.linalg.norm(Q - Gt)*9.0
-spring_anchor = Q + np.array([-(Gt - Q)[1], (Gt - Q)[0]])/np.linalg.norm(Gt - Q)*11.0
-cspring = unary_union([capsule(spring_anchor, back, 1.4), disk(3.8, *spring_anchor)]).difference(disk(M3_CLEAR/2, *spring_anchor, res=32))
-add('click_spring', ext(cspring.difference(disk(4.7, *Q)), TOP + 0.5, TOP + 3.5), material='PETG', moving=False,
-    note='Click spring. Screw down so its free end presses the back of the click.')
+perp = lambda v: np.array([-v[1], v[0]])
+CLICK_S = np.sign(np.dot(perp(Gt - Q), bz - Gt))        # rotation sense that pushes the tip into the teeth
+ARM_L, ARM_W, PRELOAD, STOP_R = 15.0, 1.4, 0.7, 2.5
+best = None
+a_back = math.atan2(*(Q - Gt)[::-1])
+for da in np.radians(np.arange(-80, 81, 2)):
+    d = np.array([math.cos(a_back + da), math.sin(a_back + da)])
+    end = Q + ARM_L*d
+    seg = [Q + t*ARM_L*d for t in np.linspace(0.3, 1, 15)]
+    ok_rat = min(np.linalg.norm(p - bz) for p in seg) - RAT_I['tip']
+    ok_crn = np.linalg.norm(end - K) - CRN_I['tip'] - 3
+    ok_plate = 116 - np.linalg.norm(end)
+    score = min(ok_rat - 2.0, ok_crn, ok_plate)
+    if best is None or score > best[0]:
+        best = (score, d)
+ARM_D = best[1]
+ARM_END = Q + ARM_L*ARM_D
+ARM_M = CLICK_S*perp(ARM_D)                              # post pushes the arm end this way
+PAD_R = 1.2
+STOP = ARM_END - ARM_M*(STOP_R + PAD_R - PRELOAD)
+pawl = unary_union([disk(4.6, *Q), capsule(Q, Gt, 4.0), capsule(Q, ARM_END, ARM_W), disk(PAD_R, *ARM_END)])
+pawl = pawl.difference(disk(M3_CLEAR/2, *Q, res=32)).difference(place(RAT_W.buffer(0.3), bz))
+if hasattr(pawl, 'geoms'):                               # drop any sliver cut off by the ratchet teeth
+    pawl = max(pawl.geoms, key=lambda gg: gg.area)
+add('click', ext(pawl, W0, W0 + 3.5), material='PETG', moving=False,
+    note='Click with built-in spring arm (one PETG part). Pivots on an M3 screw; the arm presses on the post beside it.')
 
 # ---------------------------------------------------------------- hands
 sec = unary_union([capsule((0, -9), (0, 32), 1.6), disk(3.2), disk(2.2, 0, -9)]).difference(disk(ROD_HOLE_PRESS/2, res=32))
@@ -366,7 +390,7 @@ posts = []
 # bridges: (name, arbors covered, foot targets as directions)
 STUD_W = np.array(place(Point(*hairspring_2d(1.0, I=I_BAL, f=1.0)[2]), B).coords[0])
 bridge_defs = [('balance_cock', ['B'], [B + 34*(B/np.linalg.norm(B))]),
-               ('barrel_bridge', ['Bz', 'K'], [bz + 30*rad + 25*np.array([-rad[1], rad[0]]), bz + 34*rad - 30*np.array([-rad[1], rad[0]])]),
+               ('barrel_bridge', ['Bz', 'K'], [bz + 30*rad + 25*np.array([-rad[1], rad[0]]), bz + 34*rad - 30*np.array([-rad[1], rad[0]])]),  # extended under the click below
                ('train_bridge', ['C', 'T', 'F'], [np.array([-60, 50.0]), np.array([-30, -40.0])]),
                ('escape_bridge', ['E'], [E + 22*(E/np.linalg.norm(E)) + 12*np.array([0, 1.0]), E + 20*(E/np.linalg.norm(E)) - 14*np.array([0, 1.0])])]
 bridges = {}
@@ -378,7 +402,8 @@ for name, arbs, feet in bridge_defs:
                         [capsule(LAY[a], f, 12.0 if name != 'balance_cock' else 16.0) for a in arbs for f in fp] +
                         [disk(8.0, *f) for f in fp] +
                         ([capsule(LAY[arbs[i]], LAY[arbs[i+1]], 12.0) for i in range(len(arbs) - 1)] if name == 'train_bridge' else []) +
-                        ([capsule(B, STUD_W, 10.0), disk(6.5, *STUD_W)] if name == 'balance_cock' else []))
+                        ([capsule(B, STUD_W, 10.0), disk(6.5, *STUD_W)] if name == 'balance_cock' else []) +
+                        ([capsule(bz, Q, 12.0), disk(7.0, *Q), capsule(Q, STOP, 8.0), disk(5.0, *STOP)] if name == 'barrel_bridge' else []))
     if taken is not None:                       # keep a 1.5 mm gap to bridges already drawn
         shape = shape.difference(taken.buffer(1.5))
         shape = max(shape.geoms, key=lambda g: g.area) if hasattr(shape, 'geoms') else shape
@@ -400,8 +425,9 @@ def bridge_mesh(shape, z0, z1, arbs, feet, bearing_side='under'):
     m = ext(shape, z0, z1)
     for a in arbs:
         c = LAY[a]
-        if a == 'K':     # two stacked bearings for the cantilevered crown-wheel arbor
-            m = m - cyl(BEARING_D/2, z1 - 5.3, z1 + 1, *c) - cyl(2.0, z0 - 1, z1 + 1, *c)
+        if a == 'K':     # cantilevered winding arbor: one bearing in each face, a web between them
+            m = (m - cyl(BEARING_D/2, z0 - 1, z0 + BEARING_H, *c) - cyl(BEARING_D/2, z1 - BEARING_H, z1 + 1, *c)
+                 - cyl(2.0, z0 - 1, z1 + 1, *c))
         else:
             m = m - cyl(BEARING_D/2, z0 - 1, z0 + BEARING_H, *c) - cyl(ROD_CLEAR/2, z0 - 1, z1 + 1, *c)
     for f in feet:
@@ -412,7 +438,9 @@ def bridge_mesh(shape, z0, z1, arbs, feet, bearing_side='under'):
 for name, (shape, fp, arbs) in bridges.items():
     m = bridge_mesh(shape, BRIDGE_Z, TOP, arbs, fp)
     if name == 'barrel_bridge':
-        m = m - cyl(M3_PILOT/2, TOP - 6, TOP + 1, *Q) - cyl(M3_PILOT/2, TOP - 6, TOP + 1, *spring_anchor)
+        boss = cyl(4.0, TOP - 0.01, W0, *Q)                         # the click rests on this boss
+        post = cyl(STOP_R, TOP - 0.01, W0 + 3.5, *STOP)               # the click's spring arm presses on this post
+        m = (m + boss + post) - cyl(M3_PILOT/2, TOP - 6, W0 + 1, *Q)
     if name == 'balance_cock':     # hairspring stud hanging under the cock
         stud = cyl(4.0, Z['hspring'][0] - 0.2, BRIDGE_Z + 0.01, *(B + (HS_TAB - 0) if False else place(Point(*HS_TAB), B).coords[0]))
         sp = np.array(place(Point(*HS_TAB), B).coords[0])
@@ -471,8 +499,8 @@ for i, (a, z0, z1) in enumerate(spacers):
     spacer_list.append((nm, round(z1 - z0, 1)))
 
 # steel rods (hardware, checked for collisions but not exported)
-ROD_SPAN = dict(Bz=(-2.6, TOP + 4.5), C=(-2.6, TOP + 1.8), T=(-2.6, TOP), F=(-2.6, TOP + 1.8), E=(-2.6, TOP),
-                PV=(-2.6, Z['pcock'][1]), B=(-2.6, TOP), K=(BRIDGE_Z - 1.0, TOP + 20))
+ROD_SPAN = dict(Bz=(-2.6, W1), C=(-2.6, TOP + 1.8), T=(-2.6, TOP), F=(-2.6, TOP + 1.8), E=(-2.6, TOP),
+                PV=(-2.6, Z['pcock'][1]), B=(-2.6, TOP), K=(BRIDGE_Z - 0.8, W1 + 15.5))
 for a, (z0, z1) in ROD_SPAN.items():
     parts['rod_' + a] = dict(mesh=cyl(1.5, z0, z1, *LAY[a]), arbor=a, material='steel', qty=1, moving=True, flip=False,
                              note='3 mm steel rod', hardware=True)
@@ -557,9 +585,9 @@ for n, p in parts.items():
 scene.export(os.path.join(OUT, '..', 'assembly.glb'))
 rods = {}
 for a in ['Bz', 'C', 'T', 'F', 'E', 'PV', 'B']:
-    top = dict(Bz=TOP + 4.5, C=TOP + 1.8, F=TOP + 1.8, PV=Z['pcock'][1]).get(a, TOP)
+    top = dict(Bz=W1, C=TOP + 1.8, F=TOP + 1.8, PV=Z['pcock'][1]).get(a, TOP)
     rods[a] = round(top + BEARING_H, 1)
-rods['K'] = round(20 + BRIDGE_T + 1.0, 1)
+rods['K'] = round(W1 + 15.5 - (BRIDGE_Z - 0.8), 1)
 json.dump(dict(parts=manifest, rods=rods, spacers=spacer_list, layout={k: [round(float(x), 2) for x in v] for k, v in LAY.items()},
                bearings=7 + 6 + 1 + 2, hairspring_turns=round(HS_TURNS, 2),
                freq={str(t): round(hairspring_freq(t, HS_TURNS, I_BAL), 2) for t in (0.85, 1.0, 1.15)}),

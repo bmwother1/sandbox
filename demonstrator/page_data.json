@@ -181,8 +181,8 @@
    "title": "Ratchet wheel",
    "material": "PLA",
    "arbor": "Bz",
-   "z0": 45.5,
-   "z1": 49.5,
+   "z0": 46.0,
+   "z1": 50.0,
    "cx": 40.65,
    "cy": 38.88,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
@@ -197,8 +197,8 @@
    "title": "Crown wheel and winding knob",
    "material": "PLA",
    "arbor": "K",
-   "z0": 45.5,
-   "z1": 65.0,
+   "z0": 46.0,
+   "z1": 65.5,
    "cx": 71.91,
    "cy": 6.51,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
@@ -210,51 +210,51 @@
   },
   {
    "name": "winding_collar",
-   "title": "winding collar",
+   "title": "Winding collar",
    "material": "PLA",
    "arbor": "K",
-   "z0": 38.0,
+   "z0": 38.2,
    "z1": 38.8,
    "cx": 71.91,
    "cy": 6.51,
-   "settings": "0.12 mm layers, 3 walls, 40% infill",
-   "kind": "gear",
+   "settings": "0.12 mm layers, 100% infill",
+   "kind": "small",
    "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.",
    "volume_cm3": 0.0,
    "in_assembly": true,
-   "size": "6 \u00d7 6 \u00d7 0.8 mm"
+   "size": "5 \u00d7 5 \u00d7 0.6 mm"
+  },
+  {
+   "name": "spacer_winding",
+   "title": "Winding washer",
+   "material": "PLA",
+   "arbor": "K",
+   "z0": 45.2,
+   "z1": 46.0,
+   "cx": 71.91,
+   "cy": 6.51,
+   "settings": "0.12 mm layers, 100% infill",
+   "kind": "small",
+   "note": "Washer between the top bearing and the crown wheel.",
+   "volume_cm3": 0.0,
+   "in_assembly": true,
+   "size": "5 \u00d7 5 \u00d7 0.8 mm"
   },
   {
    "name": "click",
-   "title": "Click",
-   "material": "PLA",
-   "arbor": null,
-   "z0": 45.5,
-   "z1": 49.0,
-   "cx": 29.98,
-   "cy": 72.54,
-   "settings": "0.12 mm layers, 3 walls, 40% infill",
-   "kind": "gear",
-   "note": "Click (pawl). Pivots on an M3 screw; stops the barrel turning backwards.",
-   "volume_cm3": 0.3,
-   "in_assembly": true,
-   "size": "19 \u00d7 12 \u00d7 3.5 mm"
-  },
-  {
-   "name": "click_spring",
-   "title": "Click spring",
+   "title": "Click with spring arm",
    "material": "PETG",
    "arbor": null,
-   "z0": 45.5,
-   "z1": 48.5,
-   "cx": 25.43,
-   "cy": 82.66,
-   "settings": "PETG, 0.20 mm layers, 0.5 mm line width, 2 walls",
-   "kind": "spring",
-   "note": "Click spring. Screw down so its free end presses the back of the click.",
-   "volume_cm3": 0.2,
+   "z0": 46.0,
+   "z1": 49.5,
+   "cx": 26.99,
+   "cy": 77.79,
+   "settings": "PETG, 0.12 mm layers, 100% infill (solid spring arm)",
+   "kind": "pawl",
+   "note": "Click with built-in spring arm (one PETG part). Pivots on an M3 screw; the arm presses on the post beside it.",
+   "volume_cm3": 0.4,
    "in_assembly": true,
-   "size": "18 \u00d7 10 \u00d7 3.0 mm"
+   "size": "23 \u00d7 18 \u00d7 3.5 mm"
   },
   {
    "name": "seconds_hand",
@@ -310,15 +310,15 @@
    "material": "PLA",
    "arbor": null,
    "z0": 39.0,
-   "z1": 45.0,
-   "cx": 67.33,
+   "z1": 49.5,
+   "cx": 57.26,
    "cy": 48.99,
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
    "note": "Bridge. Print top-face down.",
-   "volume_cm3": 16.5,
+   "volume_cm3": 19.6,
    "in_assembly": true,
-   "size": "105 \u00d7 71 \u00d7 6.0 mm"
+   "size": "105 \u00d7 92 \u00d7 10 mm"
   },
   {
    "name": "train_bridge",
@@ -700,8 +700,8 @@
     "name": "spacer_barrel_1"
    },
    {
-    "z0": 45.5,
-    "z1": 49.5,
+    "z0": 46.0,
+    "z1": 50.0,
     "title": "Ratchet wheel",
     "name": "ratchet_wheel"
    }
@@ -858,28 +858,34 @@
   ],
   "Winding arbor": [
    {
-    "z0": 38.0,
+    "z0": 38.2,
     "z1": 38.8,
-    "title": "winding collar",
+    "title": "Winding collar",
     "name": "winding_collar"
    },
    {
-    "z0": 45.5,
-    "z1": 65.0,
+    "z0": 45.2,
+    "z1": 46.0,
+    "title": "Winding washer",
+    "name": "spacer_winding"
+   },
+   {
+    "z0": 46.0,
+    "z1": 65.5,
     "title": "Crown wheel and winding knob",
     "name": "crown_wheel_knob"
    }
   ]
  },
  "rods": {
-  "Barrel arbor": 52.1,
+  "Barrel arbor": 52.6,
   "Centre arbor": 49.4,
   "Third arbor": 47.6,
   "Fourth arbor": 49.4,
   "Escape arbor": 47.6,
   "Pallet arbor": 32.8,
   "Balance staff": 47.6,
-  "Winding arbor": 27.0
+  "Winding arbor": 27.3
  },
  "esc": {
   "half_lift": 5.25,
