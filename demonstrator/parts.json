@@ -7,11 +7,11 @@
    "size_mm": [
     94.8,
     94.8,
-    4.6
+    43.8
    ],
    "fits_bed": true,
-   "note": "Barrel. In this hand-turned version it is fixed to its arbor, so winding drives the train directly.",
-   "volume_cm3": 11.2
+   "note": "Barrel, its tube and the hex that drives it, in one piece. The tube turns in a plain hole in the barrel bridge.",
+   "volume_cm3": 12.8
   },
   {
    "name": "centre_wheel",
@@ -24,7 +24,7 @@
    ],
    "fits_bed": true,
    "note": "Centre wheel (54) with its pinion (15). Print wheel-side down.",
-   "volume_cm3": 5.7
+   "volume_cm3": 6.7
   },
   {
    "name": "third_wheel",
@@ -37,7 +37,7 @@
    ],
    "fits_bed": true,
    "note": "Third wheel (48) with its pinion (12). Print wheel-side down.",
-   "volume_cm3": 5.6
+   "volume_cm3": 6.0
   },
   {
    "name": "fourth_wheel",
@@ -50,29 +50,29 @@
    ],
    "fits_bed": true,
    "note": "Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.",
-   "volume_cm3": 4.7
+   "volume_cm3": 5.1
   },
   {
    "name": "escape_wheel",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    47.7,
     47.5,
+    47.7,
     8.0
    ],
    "fits_bed": true,
    "note": "Escape wheel (15 hooked teeth) with its pinion (12). Print wheel-side down.",
-   "volume_cm3": 2.3
+   "volume_cm3": 2.7
   },
   {
    "name": "pallet_fork",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    42.4,
-    37.6,
-    5.6
+    39.1,
+    42.3,
+    5.2
    ],
    "fits_bed": true,
    "note": "Pallet fork with both stones. Print fork-side down, stones pointing up.",
@@ -88,7 +88,7 @@
     1.8
    ],
    "fits_bed": true,
-   "note": "Roller. Press a 6 mm piece of 3 mm rod into the off-centre hole as the impulse pin.",
+   "note": "Roller. Press a 6 mm piece of 3 mm rod down through the off-centre hole as the impulse pin, flush with the top.",
    "volume_cm3": 0.4
   },
   {
@@ -101,7 +101,7 @@
     4.0
    ],
    "fits_bed": true,
-   "note": "Balance wheel. Eight M3x6 screws in the rim are the timing screws.",
+   "note": "Balance wheel. Eight M3x6 grub screws in the rim are the timing screws.",
    "volume_cm3": 7.3
   },
   {
@@ -109,39 +109,39 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    58.6,
-    51.6,
+    64.0,
+    52.9,
     2.4
    ],
    "fits_bed": true,
    "note": "Hairspring, 1.0 mm coils. Print in PETG. Fit only one hairspring.",
-   "volume_cm3": 1.7
+   "volume_cm3": 2.1
   },
   {
    "name": "hairspring_0.85",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    58.5,
-    51.5,
+    63.9,
+    52.7,
     2.4
    ],
    "fits_bed": true,
    "note": "Alternative hairspring (0.85 mm coils) to make the balance slower.",
-   "volume_cm3": 1.5
+   "volume_cm3": 1.8
   },
   {
    "name": "hairspring_1.15",
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    58.7,
-    51.8,
+    64.0,
+    53.0,
     2.4
    ],
    "fits_bed": true,
    "note": "Alternative hairspring (1.15 mm coils) to make the balance faster.",
-   "volume_cm3": 1.9
+   "volume_cm3": 2.3
   },
   {
    "name": "ratchet_wheel",
@@ -150,24 +150,37 @@
    "size_mm": [
     64.3,
     64.3,
-    4.0
+    4.8
    ],
    "fits_bed": true,
-   "note": "Ratchet wheel (48), pressed onto the top of the barrel arbor.",
-   "volume_cm3": 10.9
+   "note": "Ratchet wheel (48). Its hex hole slides onto the hex on the barrel tube; the boss underneath stops the barrel arbor lifting. Print teeth-side down, boss up.",
+   "volume_cm3": 10.7
+  },
+  {
+   "name": "barrel_cap",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    8.0,
+    8.0,
+    2.0
+   ],
+   "fits_bed": true,
+   "note": "Cap pressed onto the top of the barrel rod; it holds the ratchet down on its hex.",
+   "volume_cm3": 0.1
   },
   {
    "name": "crown_wheel_knob",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    34.1,
-    34.1,
+    40.0,
+    40.0,
     19.5
    ],
    "fits_bed": true,
-   "note": "Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.",
-   "volume_cm3": 11.7
+   "note": "Crown wheel (24) with winding knob. Turn the knob clockwise to drive the movement.",
+   "volume_cm3": 15.6
   },
   {
    "name": "winding_collar",
@@ -179,7 +192,7 @@
     0.6
    ],
    "fits_bed": true,
-   "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.",
+   "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out. Narrow end up.",
    "volume_cm3": 0.0
   },
   {
@@ -192,7 +205,7 @@
     0.8
    ],
    "fits_bed": true,
-   "note": "Washer between the top bearing and the crown wheel.",
+   "note": "Washer between the top bearing and the crown wheel. Print narrow end up; fit narrow end down.",
    "volume_cm3": 0.0
   },
   {
@@ -200,13 +213,13 @@
    "material": "PETG",
    "qty": 1,
    "size_mm": [
-    17.8,
-    22.6,
+    11.8,
+    27.3,
     3.5
    ],
    "fits_bed": true,
    "note": "Click with built-in spring arm (one PETG part). Pivots on an M3 screw; the arm presses on the post beside it.",
-   "volume_cm3": 0.4
+   "volume_cm3": 0.3
   },
   {
    "name": "seconds_hand",
@@ -239,26 +252,26 @@
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    44.7,
-    81.2,
+    59.0,
+    66.2,
     7.0
    ],
    "fits_bed": true,
    "note": "Balance cock, with the hairspring stud underneath. Print top-face down.",
-   "volume_cm3": 8.1
+   "volume_cm3": 7.9
   },
   {
    "name": "barrel_bridge",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    91.5,
+    86.1,
     105.0,
     10.5
    ],
    "fits_bed": true,
-   "note": "Bridge. Print top-face down.",
-   "volume_cm3": 19.6
+   "note": "Bridge. Print bottom-face down: the click boss and spring post stand on its top face.",
+   "volume_cm3": 19.4
   },
   {
    "name": "train_bridge",
@@ -271,7 +284,7 @@
    ],
    "fits_bed": true,
    "note": "Bridge. Print top-face down.",
-   "volume_cm3": 22.2
+   "volume_cm3": 22.5
   },
   {
    "name": "escape_bridge",
@@ -310,7 +323,7 @@
    ],
    "fits_bed": true,
    "note": "Main plate with the bridge posts and the two banking pins printed in. Print as is, bottom face down.",
-   "volume_cm3": 295.9
+   "volume_cm3": 295.7
   },
   {
    "name": "spacer_barrel_0",
@@ -322,24 +335,11 @@
     6.0
    ],
    "fits_bed": true,
-   "note": "Spacer collar 6.0 mm long.",
+   "note": "Spacer collar 6.0 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.1
   },
   {
-   "name": "spacer_barrel_1",
-   "material": "PLA",
-   "qty": 1,
-   "size_mm": [
-    4.8,
-    4.8,
-    28.0
-   ],
-   "fits_bed": true,
-   "note": "Spacer collar 28.0 mm long.",
-   "volume_cm3": 0.3
-  },
-  {
-   "name": "spacer_centre_2",
+   "name": "spacer_centre_1",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -348,11 +348,11 @@
     5.8
    ],
    "fits_bed": true,
-   "note": "Spacer collar 5.8 mm long.",
+   "note": "Spacer collar 5.8 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.1
   },
   {
-   "name": "spacer_centre_3",
+   "name": "spacer_centre_2",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -361,11 +361,11 @@
     24.2
    ],
    "fits_bed": true,
-   "note": "Spacer collar 24.2 mm long.",
+   "note": "Spacer collar 24.2 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2
   },
   {
-   "name": "spacer_third_4",
+   "name": "spacer_third_3",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -374,11 +374,11 @@
     0.8
    ],
    "fits_bed": true,
-   "note": "Spacer collar 0.8 mm long.",
+   "note": "Spacer collar 0.8 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.0
   },
   {
-   "name": "spacer_third_5",
+   "name": "spacer_third_4",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -387,11 +387,11 @@
     23.4
    ],
    "fits_bed": true,
-   "note": "Spacer collar 23.4 mm long.",
+   "note": "Spacer collar 23.4 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2
   },
   {
-   "name": "spacer_fourth_6",
+   "name": "spacer_fourth_5",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -400,11 +400,11 @@
     0.6
    ],
    "fits_bed": true,
-   "note": "Spacer collar 0.6 mm long.",
+   "note": "Spacer collar 0.6 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.0
   },
   {
-   "name": "spacer_fourth_7",
+   "name": "spacer_fourth_6",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
@@ -413,7 +413,20 @@
     19.6
    ],
    "fits_bed": true,
-   "note": "Spacer collar 19.6 mm long.",
+   "note": "Spacer collar 19.6 mm long. Narrow end goes up, against the bearing.",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_escape_7",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    4.8,
+    4.8,
+    15.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer collar 15.6 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.2
   },
   {
@@ -423,23 +436,23 @@
    "size_mm": [
     4.8,
     4.8,
-    15.6
+    15.0
    ],
    "fits_bed": true,
-   "note": "Spacer collar 15.6 mm long.",
+   "note": "Spacer collar 15.0 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2
   },
   {
-   "name": "spacer_escape_9",
+   "name": "spacer_pallet_9",
    "material": "PLA",
    "qty": 1,
    "size_mm": [
     4.8,
     4.8,
-    15.0
+    24.0
    ],
    "fits_bed": true,
-   "note": "Spacer collar 15.0 mm long.",
+   "note": "Spacer collar 24.0 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.2
   },
   {
@@ -449,11 +462,11 @@
    "size_mm": [
     4.8,
     4.8,
-    24.0
+    0.4
    ],
    "fits_bed": true,
-   "note": "Spacer collar 24.0 mm long.",
-   "volume_cm3": 0.2
+   "note": "Spacer collar 0.4 mm long. Narrow end goes up, against the bearing.",
+   "volume_cm3": 0.0
   },
   {
    "name": "spacer_balance_11",
@@ -462,11 +475,11 @@
    "size_mm": [
     4.8,
     4.8,
-    21.4
+    26.8
    ],
    "fits_bed": true,
-   "note": "Spacer collar 21.4 mm long.",
-   "volume_cm3": 0.2
+   "note": "Spacer collar 26.8 mm long. Narrow end goes down, against the bearing.",
+   "volume_cm3": 0.3
   },
   {
    "name": "spacer_balance_12",
@@ -475,11 +488,11 @@
    "size_mm": [
     4.8,
     4.8,
-    7.6
+    2.2
    ],
    "fits_bed": true,
-   "note": "Spacer collar 7.6 mm long.",
-   "volume_cm3": 0.1
+   "note": "Spacer collar 2.2 mm long.",
+   "volume_cm3": 0.0
   },
   {
    "name": "spacer_balance_13",
@@ -504,7 +517,7 @@
     0.8
    ],
    "fits_bed": true,
-   "note": "Spacer collar 0.8 mm long.",
+   "note": "Spacer collar 0.8 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.0
   },
   {
@@ -512,20 +525,20 @@
    "material": "PLA",
    "qty": 1,
    "size_mm": [
-    70.0,
-    16.0,
+    66.0,
+    17.0,
     5.0
    ],
    "fits_bed": true,
-   "note": "Print first. Top row: bearing pockets 5.95-6.25 mm. Bottom row: rod holes 2.85-3.4 mm.",
+   "note": "Print first. Top row: bearing pockets 6.00, 6.10, 6.20, 6.30 mm. Bottom row: rod holes 2.85, 2.95, 3.05, 3.15, 3.40 mm. The notches point at the sizes the parts use.",
    "volume_cm3": 5.1
   }
  ],
  "rods": {
-  "Bz": 52.6,
+  "Bz": 54.6,
   "C": 49.4,
   "T": 47.6,
-  "F": 49.4,
+  "F": 51.4,
   "E": 47.6,
   "PV": 32.8,
   "B": 47.6,
@@ -537,52 +550,52 @@
    6.0
   ],
   [
-   "spacer_barrel_1",
-   28.0
-  ],
-  [
-   "spacer_centre_2",
+   "spacer_centre_1",
    5.8
   ],
   [
-   "spacer_centre_3",
+   "spacer_centre_2",
    24.2
   ],
   [
-   "spacer_third_4",
+   "spacer_third_3",
    0.8
   ],
   [
-   "spacer_third_5",
+   "spacer_third_4",
    23.4
   ],
   [
-   "spacer_fourth_6",
+   "spacer_fourth_5",
    0.6
   ],
   [
-   "spacer_fourth_7",
+   "spacer_fourth_6",
    19.6
   ],
   [
-   "spacer_escape_8",
+   "spacer_escape_7",
    15.6
   ],
   [
-   "spacer_escape_9",
+   "spacer_escape_8",
    15.0
   ],
   [
-   "spacer_pallet_10",
+   "spacer_pallet_9",
    24.0
   ],
   [
+   "spacer_pallet_10",
+   0.4
+  ],
+  [
    "spacer_balance_11",
-   21.4
+   26.8
   ],
   [
    "spacer_balance_12",
-   7.6
+   2.2
   ],
   [
    "spacer_balance_13",
@@ -593,6 +606,25 @@
    0.8
   ]
  ],
+ "fit": {
+  "pockets": [
+   6.0,
+   6.1,
+   6.199999999999999,
+   6.3
+  ],
+  "holes": [
+   2.85,
+   2.95,
+   3.0500000000000003,
+   3.1500000000000004,
+   3.4
+  ],
+  "pocket": 6.1,
+  "press": 2.95,
+  "slide": 3.1500000000000004,
+  "screw": 3.4
+ },
  "layout": {
   "C": [
    0.0,
@@ -627,12 +659,12 @@
    6.51
   ],
   "STUD": [
-   -11.66,
-   -39.08
+   -74.78,
+   -58.89
   ]
  },
- "bearings": 16,
- "hairspring_turns": 6.09,
+ "bearings": 15,
+ "hairspring_turns": 7.51,
  "freq": {
   "0.85": 0.78,
   "1.0": 1.0,

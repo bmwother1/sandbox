@@ -7,7 +7,7 @@
   "parts": [
    "fit_test"
   ],
-  "seconds": 600,
+  "seconds": 629,
   "grams": 4.3,
   "metres": 1.44
  },
@@ -19,9 +19,9 @@
   "parts": [
    "main_plate"
   ],
-  "seconds": 18775,
-  "grams": 166.9,
-  "metres": 55.96
+  "seconds": 18735,
+  "grams": 166.7,
+  "metres": 55.89
  },
  {
   "id": "2",
@@ -35,9 +35,9 @@
    "balance_cock",
    "pallet_cock"
   ],
-  "seconds": 5168,
-  "grams": 41.2,
-  "metres": 13.82
+  "seconds": 5210,
+  "grams": 40.9,
+  "metres": 13.72
  },
  {
   "id": "3",
@@ -50,9 +50,9 @@
    "balance_wheel",
    "ratchet_wheel"
   ],
-  "seconds": 7634,
-  "grams": 37.3,
-  "metres": 12.51
+  "seconds": 9075,
+  "grams": 39.9,
+  "metres": 13.39
  },
  {
   "id": "4",
@@ -69,13 +69,13 @@
    "seconds_hand",
    "centre_hand"
   ],
-  "seconds": 6812,
-  "grams": 26.5,
-  "metres": 8.9
+  "seconds": 7122,
+  "grams": 30.6,
+  "metres": 10.27
  },
  {
   "id": "5",
-  "title": "Spacers, collar and washer",
+  "title": "Spacers, collar, washer and barrel cap",
   "material": "PLA",
   "profile": "small",
   "parts": [
@@ -84,22 +84,23 @@
    "spacer_balance_13",
    "spacer_balance_14",
    "spacer_barrel_0",
-   "spacer_barrel_1",
+   "spacer_centre_1",
    "spacer_centre_2",
-   "spacer_centre_3",
+   "spacer_escape_7",
    "spacer_escape_8",
-   "spacer_escape_9",
+   "spacer_fourth_5",
    "spacer_fourth_6",
-   "spacer_fourth_7",
    "spacer_pallet_10",
+   "spacer_pallet_9",
+   "spacer_third_3",
    "spacer_third_4",
-   "spacer_third_5",
    "spacer_winding",
-   "winding_collar"
+   "winding_collar",
+   "barrel_cap"
   ],
-  "seconds": 1139,
-  "grams": 2.4,
-  "metres": 0.8
+  "seconds": 1129,
+  "grams": 2.1,
+  "metres": 0.7
  },
  {
   "id": "6",
@@ -109,9 +110,9 @@
   "parts": [
    "hairspring_1.0"
   ],
-  "seconds": 202,
-  "grams": 2.1,
-  "metres": 0.69
+  "seconds": 238,
+  "grams": 2.5,
+  "metres": 0.83
  },
  {
   "id": "6b",
@@ -122,9 +123,9 @@
    "hairspring_0.85",
    "hairspring_1.15"
   ],
-  "seconds": 415,
-  "grams": 4.2,
-  "metres": 1.38
+  "seconds": 488,
+  "grams": 5.1,
+  "metres": 1.66
  },
  {
   "id": "7",
@@ -134,8 +135,8 @@
   "parts": [
    "click"
   ],
-  "seconds": 242,
-  "grams": 0.5,
-  "metres": 0.15
+  "seconds": 243,
+  "grams": 0.4,
+  "metres": 0.14
  }
 ]

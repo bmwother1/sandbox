@@ -6,15 +6,15 @@
    "material": "PLA",
    "arbor": "Bz",
    "z0": 6.2,
-   "z1": 10.8,
+   "z1": 50.0,
    "cx": 40.65,
    "cy": 38.88,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
-   "note": "Barrel. In this hand-turned version it is fixed to its arbor, so winding drives the train directly.",
-   "volume_cm3": 11.2,
+   "note": "Barrel, its tube and the hex that drives it, in one piece. The tube turns in a plain hole in the barrel bridge.",
+   "volume_cm3": 12.8,
    "in_assembly": true,
-   "size": "95 \u00d7 95 \u00d7 4.6 mm"
+   "size": "95 \u00d7 95 \u00d7 44 mm"
   },
   {
    "name": "centre_wheel",
@@ -28,7 +28,7 @@
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
    "note": "Centre wheel (54) with its pinion (15). Print wheel-side down.",
-   "volume_cm3": 5.7,
+   "volume_cm3": 6.7,
    "in_assembly": true,
    "size": "71 \u00d7 71 \u00d7 8.6 mm"
   },
@@ -44,7 +44,7 @@
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
    "note": "Third wheel (48) with its pinion (12). Print wheel-side down.",
-   "volume_cm3": 5.6,
+   "volume_cm3": 6.0,
    "in_assembly": true,
    "size": "64 \u00d7 64 \u00d7 14 mm"
   },
@@ -60,7 +60,7 @@
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
    "note": "Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.",
-   "volume_cm3": 4.7,
+   "volume_cm3": 5.1,
    "in_assembly": true,
    "size": "64 \u00d7 64 \u00d7 18 mm"
   },
@@ -71,12 +71,12 @@
    "arbor": "E",
    "z0": 15.8,
    "z1": 23.8,
-   "cx": -85.72,
-   "cy": -12.9,
+   "cx": -85.46,
+   "cy": -12.63,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
    "note": "Escape wheel (15 hooked teeth) with its pinion (12). Print wheel-side down.",
-   "volume_cm3": 2.3,
+   "volume_cm3": 2.7,
    "in_assembly": true,
    "size": "48 \u00d7 48 \u00d7 8.0 mm"
   },
@@ -86,28 +86,28 @@
    "material": "PLA",
    "arbor": "PV",
    "z0": 20.8,
-   "z1": 26.4,
-   "cx": -62.27,
-   "cy": -37.6,
+   "z1": 26.0,
+   "cx": -59.57,
+   "cy": -36.36,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
    "note": "Pallet fork with both stones. Print fork-side down, stones pointing up.",
    "volume_cm3": 1.0,
    "in_assembly": true,
-   "size": "42 \u00d7 38 \u00d7 5.6 mm"
+   "size": "42 \u00d7 39 \u00d7 5.2 mm"
   },
   {
    "name": "balance_roller",
    "title": "Roller (impulse pin carrier)",
    "material": "PLA",
    "arbor": "B",
-   "z0": 21.6,
-   "z1": 23.4,
+   "z0": 27.0,
+   "z1": 28.8,
    "cx": -40.87,
    "cy": -56.5,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
-   "note": "Roller. Press a 6 mm piece of 3 mm rod into the off-centre hole as the impulse pin.",
+   "note": "Roller. Press a 6 mm piece of 3 mm rod down through the off-centre hole as the impulse pin, flush with the top.",
    "volume_cm3": 0.4,
    "in_assembly": true,
    "size": "18 \u00d7 18 \u00d7 1.8 mm"
@@ -123,7 +123,7 @@
    "cy": -56.5,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
-   "note": "Balance wheel. Eight M3x6 screws in the rim are the timing screws.",
+   "note": "Balance wheel. Eight M3x6 grub screws in the rim are the timing screws.",
    "volume_cm3": 7.3,
    "in_assembly": true,
    "size": "80 \u00d7 80 \u00d7 4.0 mm"
@@ -135,14 +135,14 @@
    "arbor": "B",
    "z0": 35.6,
    "z1": 38.0,
-   "cx": -37.37,
-   "cy": -57.44,
+   "cx": -46.4,
+   "cy": -55.74,
    "settings": "PETG, 0.20 mm layers, 0.5 mm line width, 2 walls",
    "kind": "spring",
    "note": "Hairspring, 1.0 mm coils. Print in PETG. Fit only one hairspring.",
-   "volume_cm3": 1.7,
+   "volume_cm3": 2.1,
    "in_assembly": true,
-   "size": "59 \u00d7 52 \u00d7 2.4 mm"
+   "size": "64 \u00d7 53 \u00d7 2.4 mm"
   },
   {
    "name": "hairspring_0.85",
@@ -151,14 +151,14 @@
    "arbor": "B",
    "z0": 35.6,
    "z1": 38.0,
-   "cx": -37.33,
-   "cy": -57.44,
+   "cx": -46.44,
+   "cy": -55.74,
    "settings": "PETG, 0.20 mm layers, 0.5 mm line width, 2 walls",
    "kind": "spring",
    "note": "Alternative hairspring (0.85 mm coils) to make the balance slower.",
-   "volume_cm3": 1.5,
+   "volume_cm3": 1.8,
    "in_assembly": false,
-   "size": "59 \u00d7 51 \u00d7 2.4 mm"
+   "size": "64 \u00d7 53 \u00d7 2.4 mm"
   },
   {
    "name": "hairspring_1.15",
@@ -167,30 +167,46 @@
    "arbor": "B",
    "z0": 35.6,
    "z1": 38.0,
-   "cx": -37.4,
-   "cy": -57.44,
+   "cx": -46.36,
+   "cy": -55.74,
    "settings": "PETG, 0.20 mm layers, 0.5 mm line width, 2 walls",
    "kind": "spring",
    "note": "Alternative hairspring (1.15 mm coils) to make the balance faster.",
-   "volume_cm3": 1.9,
+   "volume_cm3": 2.3,
    "in_assembly": false,
-   "size": "59 \u00d7 52 \u00d7 2.4 mm"
+   "size": "64 \u00d7 53 \u00d7 2.4 mm"
   },
   {
    "name": "ratchet_wheel",
    "title": "Ratchet wheel",
    "material": "PLA",
    "arbor": "Bz",
-   "z0": 46.0,
+   "z0": 45.2,
    "z1": 50.0,
    "cx": 40.65,
    "cy": 38.88,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
-   "note": "Ratchet wheel (48), pressed onto the top of the barrel arbor.",
-   "volume_cm3": 10.9,
+   "note": "Ratchet wheel (48). Its hex hole slides onto the hex on the barrel tube; the boss underneath stops the barrel arbor lifting. Print teeth-side down, boss up.",
+   "volume_cm3": 10.7,
    "in_assembly": true,
-   "size": "64 \u00d7 64 \u00d7 4.0 mm"
+   "size": "64 \u00d7 64 \u00d7 4.8 mm"
+  },
+  {
+   "name": "barrel_cap",
+   "title": "Barrel cap",
+   "material": "PLA",
+   "arbor": "Bz",
+   "z0": 50.0,
+   "z1": 52.0,
+   "cx": 40.65,
+   "cy": 38.88,
+   "settings": "0.12 mm layers, 100% infill",
+   "kind": "small",
+   "note": "Cap pressed onto the top of the barrel rod; it holds the ratchet down on its hex.",
+   "volume_cm3": 0.1,
+   "in_assembly": true,
+   "size": "8 \u00d7 8 \u00d7 2.0 mm"
   },
   {
    "name": "crown_wheel_knob",
@@ -203,10 +219,10 @@
    "cy": 6.51,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
    "kind": "gear",
-   "note": "Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.",
-   "volume_cm3": 11.7,
+   "note": "Crown wheel (24) with winding knob. Turn the knob clockwise to drive the movement.",
+   "volume_cm3": 15.6,
    "in_assembly": true,
-   "size": "34 \u00d7 34 \u00d7 20 mm"
+   "size": "40 \u00d7 40 \u00d7 20 mm"
   },
   {
    "name": "winding_collar",
@@ -219,7 +235,7 @@
    "cy": 6.51,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.",
+   "note": "Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out. Narrow end up.",
    "volume_cm3": 0.0,
    "in_assembly": true,
    "size": "5 \u00d7 5 \u00d7 0.6 mm"
@@ -235,7 +251,7 @@
    "cy": 6.51,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Washer between the top bearing and the crown wheel.",
+   "note": "Washer between the top bearing and the crown wheel. Print narrow end up; fit narrow end down.",
    "volume_cm3": 0.0,
    "in_assembly": true,
    "size": "5 \u00d7 5 \u00d7 0.8 mm"
@@ -247,22 +263,22 @@
    "arbor": null,
    "z0": 46.0,
    "z1": 49.5,
-   "cx": 26.99,
-   "cy": 77.79,
+   "cx": 23.88,
+   "cy": 75.43,
    "settings": "PETG, 0.12 mm layers, 100% infill (solid spring arm)",
    "kind": "pawl",
    "note": "Click with built-in spring arm (one PETG part). Pivots on an M3 screw; the arm presses on the post beside it.",
-   "volume_cm3": 0.4,
+   "volume_cm3": 0.3,
    "in_assembly": true,
-   "size": "23 \u00d7 18 \u00d7 3.5 mm"
+   "size": "27 \u00d7 12 \u00d7 3.5 mm"
   },
   {
    "name": "seconds_hand",
    "title": "Seconds hand",
    "material": "PLA",
    "arbor": "F",
-   "z0": 45.6,
-   "z1": 46.8,
+   "z0": 47.6,
+   "z1": 48.8,
    "cx": -50.45,
    "cy": 10.92,
    "settings": "0.12 mm layers, 3 walls, 40% infill",
@@ -295,14 +311,14 @@
    "arbor": null,
    "z0": 38.05,
    "z1": 45.0,
-   "cx": -27.51,
-   "cy": -73.16,
+   "cx": -51.8,
+   "cy": -80.62,
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
    "note": "Balance cock, with the hairspring stud underneath. Print top-face down.",
-   "volume_cm3": 8.1,
+   "volume_cm3": 7.9,
    "in_assembly": true,
-   "size": "81 \u00d7 45 \u00d7 7.0 mm"
+   "size": "66 \u00d7 59 \u00d7 7.0 mm"
   },
   {
    "name": "barrel_bridge",
@@ -311,14 +327,14 @@
    "arbor": null,
    "z0": 39.0,
    "z1": 49.5,
-   "cx": 57.26,
+   "cx": 59.97,
    "cy": 48.99,
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
-   "note": "Bridge. Print top-face down.",
-   "volume_cm3": 19.6,
+   "note": "Bridge. Print bottom-face down: the click boss and spring post stand on its top face.",
+   "volume_cm3": 19.4,
    "in_assembly": true,
-   "size": "105 \u00d7 92 \u00d7 10 mm"
+   "size": "105 \u00d7 86 \u00d7 10 mm"
   },
   {
    "name": "train_bridge",
@@ -332,7 +348,7 @@
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
    "note": "Bridge. Print top-face down.",
-   "volume_cm3": 22.2,
+   "volume_cm3": 22.5,
    "in_assembly": true,
    "size": "111 \u00d7 85 \u00d7 6.0 mm"
   },
@@ -380,7 +396,7 @@
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
    "note": "Main plate with the bridge posts and the two banking pins printed in. Print as is, bottom face down.",
-   "volume_cm3": 295.9,
+   "volume_cm3": 295.7,
    "in_assembly": true,
    "size": "240 \u00d7 240 \u00d7 45 mm"
   },
@@ -395,30 +411,14 @@
    "cy": 38.88,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 6.0 mm long.",
+   "note": "Spacer collar 6.0 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.1,
    "in_assembly": true,
    "size": "6 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_barrel_1",
-   "title": "spacer barrel 1",
-   "material": "PLA",
-   "arbor": "Bz",
-   "z0": 10.8,
-   "z1": 38.8,
-   "cx": 40.65,
-   "cy": 38.88,
-   "settings": "0.12 mm layers, 100% infill",
-   "kind": "small",
-   "note": "Spacer collar 28.0 mm long.",
-   "volume_cm3": 0.3,
-   "in_assembly": true,
-   "size": "28 \u00d7 5 \u00d7 4.8 mm"
-  },
-  {
-   "name": "spacer_centre_2",
-   "title": "spacer centre 2",
+   "name": "spacer_centre_1",
+   "title": "spacer centre 1",
    "material": "PLA",
    "arbor": "C",
    "z0": 0.2,
@@ -427,14 +427,14 @@
    "cy": 0.0,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 5.8 mm long.",
+   "note": "Spacer collar 5.8 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.1,
    "in_assembly": true,
    "size": "6 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_centre_3",
-   "title": "spacer centre 3",
+   "name": "spacer_centre_2",
+   "title": "spacer centre 2",
    "material": "PLA",
    "arbor": "C",
    "z0": 14.6,
@@ -443,14 +443,14 @@
    "cy": 0.0,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 24.2 mm long.",
+   "note": "Spacer collar 24.2 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "24 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_third_4",
-   "title": "spacer third 4",
+   "name": "spacer_third_3",
+   "title": "spacer third 3",
    "material": "PLA",
    "arbor": "T",
    "z0": 0.2,
@@ -459,14 +459,14 @@
    "cy": 30.22,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 0.8 mm long.",
+   "note": "Spacer collar 0.8 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.0,
    "in_assembly": true,
    "size": "5 \u00d7 5 \u00d7 0.8 mm"
   },
   {
-   "name": "spacer_third_5",
-   "title": "spacer third 5",
+   "name": "spacer_third_4",
+   "title": "spacer third 4",
    "material": "PLA",
    "arbor": "T",
    "z0": 15.4,
@@ -475,14 +475,14 @@
    "cy": 30.22,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 23.4 mm long.",
+   "note": "Spacer collar 23.4 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "23 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_fourth_6",
-   "title": "spacer fourth 6",
+   "name": "spacer_fourth_5",
+   "title": "spacer fourth 5",
    "material": "PLA",
    "arbor": "F",
    "z0": 0.2,
@@ -491,14 +491,14 @@
    "cy": 0.12,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 0.6 mm long.",
+   "note": "Spacer collar 0.6 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.0,
    "in_assembly": true,
    "size": "5 \u00d7 5 \u00d7 0.6 mm"
   },
   {
-   "name": "spacer_fourth_7",
-   "title": "spacer fourth 7",
+   "name": "spacer_fourth_6",
+   "title": "spacer fourth 6",
    "material": "PLA",
    "arbor": "F",
    "z0": 19.2,
@@ -507,14 +507,14 @@
    "cy": 0.12,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 19.6 mm long.",
+   "note": "Spacer collar 19.6 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "20 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_escape_8",
-   "title": "spacer escape 8",
+   "name": "spacer_escape_7",
+   "title": "spacer escape 7",
    "material": "PLA",
    "arbor": "E",
    "z0": 0.2,
@@ -523,14 +523,14 @@
    "cy": -12.65,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 15.6 mm long.",
+   "note": "Spacer collar 15.6 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "16 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_escape_9",
-   "title": "spacer escape 9",
+   "name": "spacer_escape_8",
+   "title": "spacer escape 8",
    "material": "PLA",
    "arbor": "E",
    "z0": 23.8,
@@ -539,14 +539,14 @@
    "cy": -12.65,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 15.0 mm long.",
+   "note": "Spacer collar 15.0 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "15 \u00d7 5 \u00d7 4.8 mm"
   },
   {
-   "name": "spacer_pallet_10",
-   "title": "spacer pallet 10",
+   "name": "spacer_pallet_9",
+   "title": "spacer pallet 9",
    "material": "PLA",
    "arbor": "PV",
    "z0": 0.2,
@@ -555,10 +555,26 @@
    "cy": -32.03,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 24.0 mm long.",
+   "note": "Spacer collar 24.0 mm long. Narrow end goes down, against the bearing.",
    "volume_cm3": 0.2,
    "in_assembly": true,
    "size": "24 \u00d7 5 \u00d7 4.8 mm"
+  },
+  {
+   "name": "spacer_pallet_10",
+   "title": "spacer pallet 10",
+   "material": "PLA",
+   "arbor": "PV",
+   "z0": 26.0,
+   "z1": 26.4,
+   "cx": -65.89,
+   "cy": -32.03,
+   "settings": "0.12 mm layers, 100% infill",
+   "kind": "small",
+   "note": "Spacer collar 0.4 mm long. Narrow end goes up, against the bearing.",
+   "volume_cm3": 0.0,
+   "in_assembly": true,
+   "size": "5 \u00d7 5 \u00d7 0.4 mm"
   },
   {
    "name": "spacer_balance_11",
@@ -566,31 +582,31 @@
    "material": "PLA",
    "arbor": "B",
    "z0": 0.2,
-   "z1": 21.6,
+   "z1": 27.0,
    "cx": -40.87,
    "cy": -56.5,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 21.4 mm long.",
-   "volume_cm3": 0.2,
+   "note": "Spacer collar 26.8 mm long. Narrow end goes down, against the bearing.",
+   "volume_cm3": 0.3,
    "in_assembly": true,
-   "size": "21 \u00d7 5 \u00d7 4.8 mm"
+   "size": "27 \u00d7 5 \u00d7 4.8 mm"
   },
   {
    "name": "spacer_balance_12",
    "title": "spacer balance 12",
    "material": "PLA",
    "arbor": "B",
-   "z0": 23.4,
+   "z0": 28.8,
    "z1": 31.0,
    "cx": -40.87,
    "cy": -56.5,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 7.6 mm long.",
-   "volume_cm3": 0.1,
+   "note": "Spacer collar 2.2 mm long.",
+   "volume_cm3": 0.0,
    "in_assembly": true,
-   "size": "8 \u00d7 5 \u00d7 4.8 mm"
+   "size": "5 \u00d7 5 \u00d7 2.2 mm"
   },
   {
    "name": "spacer_balance_13",
@@ -619,7 +635,7 @@
    "cy": -56.5,
    "settings": "0.12 mm layers, 100% infill",
    "kind": "small",
-   "note": "Spacer collar 0.8 mm long.",
+   "note": "Spacer collar 0.8 mm long. Narrow end goes up, against the bearing.",
    "volume_cm3": 0.0,
    "in_assembly": true,
    "size": "5 \u00d7 5 \u00d7 0.8 mm"
@@ -631,14 +647,14 @@
    "arbor": null,
    "z0": 0.0,
    "z1": 5.0,
-   "cx": 35.0,
-   "cy": 8.0,
+   "cx": 33.0,
+   "cy": 8.5,
    "settings": "0.20 mm layers, 3 walls, 15% gyroid infill",
    "kind": "struct",
-   "note": "Print first. Top row: bearing pockets 5.95-6.25 mm. Bottom row: rod holes 2.85-3.4 mm.",
+   "note": "Print first. Top row: bearing pockets 6.00, 6.10, 6.20, 6.30 mm. Bottom row: rod holes 2.85, 2.95, 3.05, 3.15, 3.40 mm. The notches point at the sizes the parts use.",
    "volume_cm3": 5.1,
    "in_assembly": false,
-   "size": "70 \u00d7 16 \u00d7 5.0 mm"
+   "size": "66 \u00d7 17 \u00d7 5.0 mm"
   }
  ],
  "layout": {
@@ -675,8 +691,8 @@
    6.51
   ],
   "STUD": [
-   -11.66,
-   -39.08
+   -74.78,
+   -58.89
   ]
  },
  "stacks": {
@@ -689,29 +705,29 @@
    },
    {
     "z0": 6.2,
-    "z1": 10.8,
+    "z1": 50.0,
     "title": "Barrel",
     "name": "barrel"
    },
    {
-    "z0": 10.8,
-    "z1": 38.8,
-    "title": "Spacer barrel 1",
-    "name": "spacer_barrel_1"
-   },
-   {
-    "z0": 46.0,
+    "z0": 45.2,
     "z1": 50.0,
     "title": "Ratchet wheel",
     "name": "ratchet_wheel"
+   },
+   {
+    "z0": 50.0,
+    "z1": 52.0,
+    "title": "Barrel cap",
+    "name": "barrel_cap"
    }
   ],
   "Centre arbor": [
    {
     "z0": 0.2,
     "z1": 6.0,
-    "title": "Spacer centre 2",
-    "name": "spacer_centre_2"
+    "title": "Spacer centre 1",
+    "name": "spacer_centre_1"
    },
    {
     "z0": 6.0,
@@ -722,8 +738,8 @@
    {
     "z0": 14.6,
     "z1": 38.8,
-    "title": "Spacer centre 3",
-    "name": "spacer_centre_3"
+    "title": "Spacer centre 2",
+    "name": "spacer_centre_2"
    },
    {
     "z0": 45.6,
@@ -736,8 +752,8 @@
    {
     "z0": 0.2,
     "z1": 1.0,
-    "title": "Spacer third 4",
-    "name": "spacer_third_4"
+    "title": "Spacer third 3",
+    "name": "spacer_third_3"
    },
    {
     "z0": 1.0,
@@ -748,16 +764,16 @@
    {
     "z0": 15.4,
     "z1": 38.8,
-    "title": "Spacer third 5",
-    "name": "spacer_third_5"
+    "title": "Spacer third 4",
+    "name": "spacer_third_4"
    }
   ],
   "Fourth arbor": [
    {
     "z0": 0.2,
     "z1": 0.8,
-    "title": "Spacer fourth 6",
-    "name": "spacer_fourth_6"
+    "title": "Spacer fourth 5",
+    "name": "spacer_fourth_5"
    },
    {
     "z0": 0.8,
@@ -768,12 +784,12 @@
    {
     "z0": 19.2,
     "z1": 38.8,
-    "title": "Spacer fourth 7",
-    "name": "spacer_fourth_7"
+    "title": "Spacer fourth 6",
+    "name": "spacer_fourth_6"
    },
    {
-    "z0": 45.6,
-    "z1": 46.8,
+    "z0": 47.6,
+    "z1": 48.8,
     "title": "Seconds hand",
     "name": "seconds_hand"
    }
@@ -782,8 +798,8 @@
    {
     "z0": 0.2,
     "z1": 15.8,
-    "title": "Spacer escape 8",
-    "name": "spacer_escape_8"
+    "title": "Spacer escape 7",
+    "name": "spacer_escape_7"
    },
    {
     "z0": 15.8,
@@ -794,39 +810,45 @@
    {
     "z0": 23.8,
     "z1": 38.8,
-    "title": "Spacer escape 9",
-    "name": "spacer_escape_9"
+    "title": "Spacer escape 8",
+    "name": "spacer_escape_8"
    }
   ],
   "Pallet arbor": [
    {
     "z0": 0.2,
     "z1": 24.2,
-    "title": "Spacer pallet 10",
-    "name": "spacer_pallet_10"
+    "title": "Spacer pallet 9",
+    "name": "spacer_pallet_9"
    },
    {
     "z0": 20.8,
-    "z1": 26.4,
+    "z1": 26.0,
     "title": "Pallet fork",
     "name": "pallet_fork"
+   },
+   {
+    "z0": 26.0,
+    "z1": 26.4,
+    "title": "Spacer pallet 10",
+    "name": "spacer_pallet_10"
    }
   ],
   "Balance staff": [
    {
     "z0": 0.2,
-    "z1": 21.6,
+    "z1": 27.0,
     "title": "Spacer balance 11",
     "name": "spacer_balance_11"
    },
    {
-    "z0": 21.6,
-    "z1": 23.4,
+    "z0": 27.0,
+    "z1": 28.8,
     "title": "Roller (impulse pin carrier)",
     "name": "balance_roller"
    },
    {
-    "z0": 23.4,
+    "z0": 28.8,
     "z1": 31.0,
     "title": "Spacer balance 12",
     "name": "spacer_balance_12"
@@ -878,31 +900,53 @@
   ]
  },
  "rods": {
-  "Barrel arbor": 52.6,
+  "Barrel arbor": 54.6,
   "Centre arbor": 49.4,
   "Third arbor": 47.6,
-  "Fourth arbor": 49.4,
+  "Fourth arbor": 51.4,
   "Escape arbor": 47.6,
   "Pallet arbor": 32.8,
   "Balance staff": 47.6,
   "Winding arbor": 27.3
  },
+ "fit": {
+  "pockets": [
+   6.0,
+   6.1,
+   6.2,
+   6.3
+  ],
+  "holes": [
+   2.85,
+   2.95,
+   3.05,
+   3.15,
+   3.4
+  ],
+  "pocket": 6.1,
+  "press": 2.95,
+  "slide": 3.15,
+  "screw": 3.4
+ },
  "esc": {
   "half_lift": 5.25,
-  "run": 0.5,
+  "run": 1.5,
   "sign": 1,
-  "w_pose": -3.265625,
+  "w_pose": -3.328812056779857,
   "lever": 35.0,
-  "pin_r": 7.0
+  "pin_r": 7.0,
+  "impulse": 7.5,
+  "lock": 3.5,
+  "mir": -1
  },
  "bank": [
   [
-   -53.67,
-   -35.95
+   -62.36,
+   -44.6
   ],
   [
-   -61.69,
-   -44.16
+   -53.24,
+   -35.27
   ]
  ],
  "freq": {
@@ -910,11 +954,65 @@
   "1.0": 1.0,
   "1.15": 1.23
  },
- "hs_turns": 6.1,
+ "hs_turns": 7.5,
  "posts": 7,
  "pc_feet": 2,
  "top": 45.0,
  "bridge_z": 39.0,
+ "audit": {
+  "checks": 121,
+  "failed": 0
+ },
+ "deep": {
+  "fails": [],
+  "warns": [],
+  "impulse_deg": 7.265488433837991,
+  "lift": 58.5,
+  "swing": [
+   [
+    5,
+    1.34
+   ],
+   [
+    10,
+    0.67
+   ],
+   [
+    20,
+    0.34
+   ],
+   [
+    40,
+    0.17
+   ],
+   [
+    80,
+    0.08
+   ]
+  ],
+  "torque": [
+   [
+    "bearings cleaned and lightly oiled, good print",
+    0.24,
+    0.46
+   ],
+   [
+    "typical",
+    0.92,
+    1.64
+   ],
+   [
+    "bearings as supplied (grease + shields)",
+    2.64,
+    4.23
+   ],
+   [
+    "everything on the poor side",
+    5.22,
+    8.56
+   ]
+  ]
+ },
  "plates": [
   {
    "id": "0",
@@ -924,7 +1022,7 @@
    "parts": [
     "fit_test"
    ],
-   "seconds": 600,
+   "seconds": 629,
    "grams": 4.3,
    "metres": 1.44
   },
@@ -936,9 +1034,9 @@
    "parts": [
     "main_plate"
    ],
-   "seconds": 18775,
-   "grams": 166.9,
-   "metres": 55.96
+   "seconds": 18735,
+   "grams": 166.7,
+   "metres": 55.89
   },
   {
    "id": "2",
@@ -952,9 +1050,9 @@
     "balance_cock",
     "pallet_cock"
    ],
-   "seconds": 5168,
-   "grams": 41.2,
-   "metres": 13.82
+   "seconds": 5210,
+   "grams": 40.9,
+   "metres": 13.72
   },
   {
    "id": "3",
@@ -967,9 +1065,9 @@
     "balance_wheel",
     "ratchet_wheel"
    ],
-   "seconds": 7634,
-   "grams": 37.3,
-   "metres": 12.51
+   "seconds": 9075,
+   "grams": 39.9,
+   "metres": 13.39
   },
   {
    "id": "4",
@@ -986,13 +1084,13 @@
     "seconds_hand",
     "centre_hand"
    ],
-   "seconds": 6812,
-   "grams": 26.5,
-   "metres": 8.9
+   "seconds": 7122,
+   "grams": 30.6,
+   "metres": 10.27
   },
   {
    "id": "5",
-   "title": "Spacers, collar and washer",
+   "title": "Spacers, collar, washer and barrel cap",
    "material": "PLA",
    "profile": "small",
    "parts": [
@@ -1001,22 +1099,23 @@
     "spacer_balance_13",
     "spacer_balance_14",
     "spacer_barrel_0",
-    "spacer_barrel_1",
+    "spacer_centre_1",
     "spacer_centre_2",
-    "spacer_centre_3",
+    "spacer_escape_7",
     "spacer_escape_8",
-    "spacer_escape_9",
+    "spacer_fourth_5",
     "spacer_fourth_6",
-    "spacer_fourth_7",
     "spacer_pallet_10",
+    "spacer_pallet_9",
+    "spacer_third_3",
     "spacer_third_4",
-    "spacer_third_5",
     "spacer_winding",
-    "winding_collar"
+    "winding_collar",
+    "barrel_cap"
    ],
-   "seconds": 1139,
-   "grams": 2.4,
-   "metres": 0.8
+   "seconds": 1129,
+   "grams": 2.1,
+   "metres": 0.7
   },
   {
    "id": "6",
@@ -1026,9 +1125,9 @@
    "parts": [
     "hairspring_1.0"
    ],
-   "seconds": 202,
-   "grams": 2.1,
-   "metres": 0.69
+   "seconds": 238,
+   "grams": 2.5,
+   "metres": 0.83
   },
   {
    "id": "6b",
@@ -1039,9 +1138,9 @@
     "hairspring_0.85",
     "hairspring_1.15"
    ],
-   "seconds": 415,
-   "grams": 4.2,
-   "metres": 1.38
+   "seconds": 488,
+   "grams": 5.1,
+   "metres": 1.66
   },
   {
    "id": "7",
@@ -1051,9 +1150,9 @@
    "parts": [
     "click"
    ],
-   "seconds": 242,
-   "grams": 0.5,
-   "metres": 0.15
+   "seconds": 243,
+   "grams": 0.4,
+   "metres": 0.14
   }
  ]
 }

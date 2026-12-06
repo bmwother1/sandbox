@@ -9,9 +9,13 @@ import json, os, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..')
 BOOK = 'https://claude.ai/artifact/BiLDGup1QJJf1XmrNKoQLg'
+EXPLAINER = 'https://claude.ai/artifact/RjKvdYksNKAJjdSBL9p83U'
 d = json.load(open(os.path.join(ROOT, 'page_data.json')))
 P = {p['name']: p for p in d['parts']}
 PLATES = d.get('plates', [])
+AUD = json.load(open(os.path.join(ROOT, 'audit.json')))     # written by audit.py
+assert AUD['failed'] == 0, AUD
+AUDIT_N = AUD['checks']
 
 
 def hm(s):
@@ -36,26 +40,46 @@ def plan_lines():
     return L
 
 
+F = d['fit']
 HEAD = ['Printer: Bambu Lab P1S (256 x 256 mm bed). Every STL is already in print orientation. No supports needed.',
-        'PRINT fit_test.stl FIRST and check bearing pockets (5.95/6.05/6.15/6.25) and rod holes (2.85/2.95/3.05/3.4).', '']
+        'PRINT fit_test.stl FIRST. Top row: bearing pockets %s mm. Bottom row: rod holes %s mm.' % (
+            ' / '.join('%.2f' % x for x in F['pockets']), ' / '.join('%.2f' % x for x in F['holes'])),
+        'The notches point at the sizes the parts use: %.2f mm pockets (a bearing presses in with your thumb and stays)' % F['pocket'],
+        'and %.2f mm rod holes (grip the rod firmly; it can still be pushed by hand). The %.2f mm hole is the spacers\' slide fit,' % (F['press'], F['slide']),
+        'the %.2f mm hole the screw clearance. If a neighbour fits better, regenerate the parts with that size before printing the rest' % F['screw'],
+        '(BEARING_D and ROD_HOLE_PRESS at the top of src/build.py).', '']
 HW = ['HARDWARE (where to buy: see the build book)', '--------',
-      '16 x MR63ZZ ball bearings (3 x 6 x 2.5 mm): 7 plate, 6 bridges/balance cock, 1 pallet cock, 2 barrel bridge (winding arbor, one per face)',
-      '3 mm steel rod, about 370 mm (e.g. McMaster-Carr 1327K504, 400 mm)',
-      '9 x M3x6 (8 timing screws + hairspring stud)',
+      '15 x MR63ZZ ball bearings (3 x 6 x 2.5 mm), buy 20: 7 plate, 3 train bridge, 1 escape bridge, 1 balance cock,',
+      '     1 pallet cock, 2 barrel bridge (winding arbor, one per face). The barrel tube turns in a plain hole.',
+      '3 mm steel rod, about %d mm with the 6 mm impulse pin (e.g. McMaster-Carr 1327K504, 400 mm)' % round(sum(d['rods'].values()) + 6),
+      'Screws: all M3 button head (ISO 7380), so the heads stay low under the hands and knob.',
       '%d x M3x12 (bridges and balance cock)' % d['posts'],
-      '%d x M3x10 (pallet cock x%d, click pivot x1)' % (d['pc_feet'] + 1, d['pc_feet']), '']
+      '%d x M3x10 (pallet cock x%d, click pivot x1)' % (d['pc_feet'] + 1, d['pc_feet']),
+      '1 x M3x8 (hairspring stud, driven down through the balance cock)',
+      '8 x M3x6 grub screws, cup point (timing screws in the balance rim)',
+      'Before you start: wash the grease out of the balance, pallet and escape bearings and oil them lightly.',
+      '     Greased ZZ bearings can need several times the knob torque (see the build book).', '']
 
 # ---- README (full package)
-L = ['CALIBRE 01 DEMONSTRATOR - PRINT FILES (v2)', '', 'Full build book with 3D model: ' + BOOK, ''] + HEAD + [
-     'v2 changes: one-piece PETG click with a built-in spring arm (replaces click + click_spring);',
-     'click boss and spring post printed on the barrel bridge; winding arbor now runs in one bearing',
-     'in each face of the barrel bridge, with a washer (spacer_winding) under the crown wheel.',
-     'Every design passes a 93-point connection audit (src/audit.py).', ''] + plan_lines() + ['PARTS', '-----']
+L = ['CALIBRE 01 DEMONSTRATOR - PRINT FILES (v3)', '', 'Full build book with 3D model: ' + BOOK,
+     'How it works, part by part (escapement frame by frame, checks, troubleshooting): ' + EXPLAINER, ''] + HEAD + [
+     'v3 changes (from the deep check, src/deep_check.py):',
+     ' - Barrel, tube and hex are one print. The ratchet slides onto the hex and a barrel cap holds it down,',
+     '   so winding torque never passes through a press fit on the smooth rod. 15 bearings instead of 16.',
+     ' - Escape wheel teeth have rounded tips (0.3 mm), more drop and more run, so the escapement still',
+     '   works with parts printed 0.1-0.15 mm oversize or arbors 0.1 mm off.',
+     ' - New pallet-fork notch and horns: the impulse pin can no longer jam on the way in or out.',
+     ' - Impulse pin pressed down from the top; the roller rides above the fork.',
+     ' - Hands at two heights (centre hand below, seconds hand above), so they cannot touch.',
+     ' - Ratchet and crown wheel teeth cut deeper so the tips cannot bottom out.',
+     ' - Bigger 40 mm knob; button-head screws; grub screws for timing; stud screw driven from above.',
+     ' - Hands turn clockwise seen from above; the knob turns CLOCKWISE to drive.',
+     'Every design passes the %d-point connection audit (src/audit.py) and the deep check.' % AUDIT_N, ''] + plan_lines() + ['PARTS', '-----']
 for n, p in P.items():
     L.append('%-22s %-5s %-22s %s' % (n + '.stl', p['material'], p['size'], p['settings']))
 L += [''] + HW + ['ROD CUT LIST', '------------']
 L += ['%-17s %.1f mm' % (a, v) for a, v in d['rods'].items()]
-L += ['Impulse pin       6.0 mm (press flush with the roller underside; 4.2 mm stands up)', '',
+L += ['Impulse pin       6.0 mm (press down from the top, flush with the roller top face; 4.2 mm hangs below)', '',
       'ARBOR STACKS (bottom to top; each part presses down onto the spacer below it)',
       '-----------------------------------------------------------------------']
 for a, v in d['stacks'].items():
@@ -63,7 +87,7 @@ for a, v in d['stacks'].items():
                                       else s['title'] for s in v))
 L += ['', 'CLICK: seat it on the round boss with an M3x10, snug but free to swing. The spring arm rests against',
       'the small post beside it, holding the tip in the ratchet teeth with about 0.7 mm of preload.', '',
-      'Turn the winding knob ANTICLOCKWISE to drive the movement.',
+      'Turn the winding knob CLOCKWISE to drive the movement (seen from above).',
       'Hairspring choices: 0.85 mm ~%.2f Hz, 1.0 mm ~%.2f Hz, 1.15 mm ~%.2f Hz.' % (d['freq']['0.85'], d['freq']['1.0'], d['freq']['1.15']), '']
 readme = '\n'.join(L)
 open(os.path.join(ROOT, 'README.txt'), 'w').write(readme)
@@ -76,8 +100,8 @@ with zipfile.ZipFile(full, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('Calibre-01-Demonstrator/README.txt', readme)
     for f in stls:
         z.write(os.path.join(stl_dir, f), 'Calibre-01-Demonstrator/stl/' + f)
-    for f in ['audit.py', 'build.py', 'escapement.py', 'gears.py', 'layout.py', 'layout.json', 'page_data.py', 'print_plan.py',
-              'p1s_estimate.ini', 'package.py', 'swing_check.py']:
+    for f in ['audit.py', 'build.py', 'deep_check.py', 'escapement.py', 'gears.py', 'layout.py', 'layout.json', 'page_data.py',
+              'print_plan.py', 'p1s_estimate.ini', 'package.py', 'swing_check.py']:
         z.write(os.path.join(HERE, f), 'Calibre-01-Demonstrator/src/' + f)
 
 # ---- print-only pack, one folder per printer profile
@@ -90,10 +114,11 @@ FOLD = {'fit_test': '0_PRINT_FIRST_fit_test',
 groups = {}
 for n in P:
     groups.setdefault(FOLD['fit_test'] if n == 'fit_test' else FOLD[P[n]['kind']], []).append(n)
-L = ['CALIBRE 01 DEMONSTRATOR - PRINT PACK (v2)', '',
+L = ['CALIBRE 01 DEMONSTRATOR - PRINT PACK (v3)', '',
      'Only the files you print. Each folder is one printer profile, so you can load a whole folder onto',
      'one or more plates in Bambu Studio with the same settings. The plate plan below groups them into',
-     'eight plates. Build book, 3D model and assembly steps: ' + BOOK, ''] + HEAD + plan_lines() + ['CHECKLIST BY FOLDER', '-------------------', '']
+     'eight plates. Build book, 3D model and assembly steps: ' + BOOK,
+     'How it works, part by part: ' + EXPLAINER, ''] + HEAD + plan_lines() + ['CHECKLIST BY FOLDER', '-------------------', '']
 for f in sorted(groups):
     L += [f, '-' * len(f)]
     for n in groups[f]:

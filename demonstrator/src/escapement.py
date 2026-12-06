@@ -4,7 +4,16 @@ Local frame: escape wheel centre at the origin, turning clockwise seen from abov
 pallet arbor at (0, D) with D = R / cos 30 (pallets span 2.5 teeth); balance at (0, D + LEVER).
 Fork angle alpha > 0 means rotated anticlockwise about the pallet arbor.
 
-Pointed (ratchet) teeth carry the locking corner; all the lift is on the pallet stones.
+Hooked teeth carry the locking corner; all the lift is on the pallet stones.
+The tooth tips are rounded to TIP_R so a 0.4 mm nozzle prints them as drawn: a sharp tip would come out
+about 0.6 mm short and lose almost all the lock (see deep_check.py, section 4).
+
+Lock, drop and run are several times a watch's, on purpose: FDM parts can print 0.1-0.15 mm over or under size,
+and the arbors can sit 0.1 mm closer or further apart. With LOCK 3.5 and IMPULSE_WHEEL 7.5 every one of those
+errors still lands each tooth with at least 1.3 deg of lock and leaves at least 0.3 mm between teeth and stones
+(deep_check.py section 4 runs all of these cases. With LOCK 2.5 / IMPULSE 8.5, parts printed 0.1 mm small landed
+with only 0.2 deg of lock; with LOCK 3.5 / IMPULSE 8.5, parts printed 0.15 mm large jammed.)
+A watch would use about 1.5 deg of lock and 1-1.5 deg of drop.
 """
 import numpy as np
 from shapely.geometry import Polygon, Point, LineString
@@ -15,12 +24,13 @@ R = 24.0                      # tooth tip radius
 D = R/np.cos(np.radians(30))
 LEVER = 35.0                  # pallet arbor to balance
 PIN_R = 7.0                   # impulse pin radius on the roller
-HALF_LIFT = 5.25              # half of the total fork swing between bankings (deg)
-LOCK = 2.5                    # deg of fork rotation to unlock
-IMPULSE_WHEEL = 9.5           # deg of wheel rotation during impulse
+HALF_LIFT = 5.25              # fork angle at the end of impulse (deg); the bankings are RUN further out
+LOCK = 3.5                    # designed lock as a tooth lands: fork degrees past the locking corner at the end of impulse (total lock at the banking: LOCK + RUN)
+IMPULSE_WHEEL = 7.5           # deg of wheel rotation during impulse (leaves 4.5 deg of drop: room for print error)
 DROP = 24/2 - IMPULSE_WHEEL   # deg
 DRAW = 12.0
-RUN = 0.5                     # fork travel past full lock to the banking (deg)
+RUN = 1.5                     # fork travel past full lock to the banking (deg): margin so oversize parts still release
+TIP_R = 0.3                   # tooth tip radius, larger than the nozzle's 0.2 mm corner radius
 STONE_LEN = 7.0
 P = np.array([0.0, D])
 
@@ -74,15 +84,29 @@ def design(sign=+1):
     return out
 
 
-def wheel_poly(root=17.0, lead=4.0):
-    """15 hooked teeth: the tip leads, the front face leans back to its root, the back falls away."""
-    pts = []
-    for k in range(N):
-        th = 120 + k*24
-        for dd, rr in [(lead, root), (0, R), (5, 21.6), (9, 19.3), (12.5, 17.7), (15, root), (19, root)]:
-            a = np.radians(th + dd)
-            pts.append((rr*np.cos(a), rr*np.sin(a)))
-    return Polygon(pts).buffer(0.25).buffer(-0.25)
+def wheel_poly(root=17.0, lead=4.0, tip_r=None):
+    """15 hooked teeth: the tip leads, the front face leans back to its root, the back falls away.
+    The tips are rounded to tip_r; the sharp outline is drawn a little taller so the rounded tip still reaches R."""
+    tip_r = TIP_R if tip_r is None else tip_r
+
+    def outline(rt):
+        pts = []
+        for k in range(N):
+            th = 120 + k*24
+            for dd, rr in [(lead, root), (0, rt), (5, 21.6), (9, 19.3), (12.5, 17.7), (15, root), (19, root)]:
+                a = np.radians(th + dd)
+                pts.append((rr*np.cos(a), rr*np.sin(a)))
+        p = Polygon(pts).buffer(0.25).buffer(-0.25)
+        return p.buffer(-tip_r, 32).buffer(tip_r, 32) if tip_r else p
+
+    lo, hi = R, R + 3.0
+    for _ in range(30):
+        mid = (lo + hi)/2
+        if max(np.hypot(*c) for c in outline(mid).exterior.coords) < R:
+            lo = mid
+        else:
+            hi = mid
+    return outline(lo)
 
 
 def simulate(stones, sign, steps=24):

@@ -27,7 +27,12 @@ ROD_HOLE_PRESS = 2.95                  # printed part pressed onto 3 mm rod (che
 ROD_CLEAR = 3.4
 POST_R = 5.0
 M3_PILOT, M3_CLEAR, M3_HEAD = 2.6, 3.4, 6.2
+HEAD_D, HEAD_H = 5.7, 1.65               # ISO 7380 button-head M3: low enough to sit inside every counterbore
+TAB_PILOT = 2.7                           # the M3 stud screw threads straight into the PETG hairspring tab
 ENDSHAKE = 0.4
+BEAR_RELIEF = 4.6                      # hole under/over each bearing: wider than the inner ring (NSK db max 3.7), so only the outer ring sits on plastic
+FACE_D = 3.6                           # spacer ends that press on a bearing are chamfered down to this, so they touch only the inner ring
+MIR = -1                               # -1: escapement mirrored so the train turns the right way when seen from the hands
 LAY = {k: np.array(v) for k, v in json.load(open(os.path.join(HERE, 'layout.json'))).items()}
 
 # levels (see layout.py)
@@ -35,9 +40,14 @@ Z = dict(third_w=(1.0, 5.0), fourth_p=(0.8, 5.6),
          barrel=(6.2, 10.8), centre_p=(6.0, 11.0),
          centre_w=(11.6, 14.6), third_p=(11.2, 15.4),
          fourth_w=(16.2, 19.2), escape_p=(15.8, 19.8),
-         escape_w=(20.8, 23.8), fork=(24.2, 26.0), stones=(20.8, 26.0), roller=(21.6, 23.4), pin=(20.5, 26.0),
+         escape_w=(20.8, 23.8), fork=(24.2, 26.0), stones=(20.8, 26.0), roller=(27.0, 28.8), pin=(22.8, 28.8),
          pcock=(26.6, 30.2), balance=(31.0, 35.0), hspring=(35.6, 38.0))
 TOP = BRIDGE_Z + BRIDGE_T
+W0, W1 = TOP + 1.0, TOP + 5.0          # winding level above the barrel bridge (ratchet and crown wheel)
+HANDS = dict(centre=(TOP + 0.6, TOP + 1.8), seconds=(TOP + 2.6, TOP + 3.8))   # seconds hand passes over the centre hand
+PIN_RAD = 1.5                          # impulse pin: 3 mm steel rod
+HEX_AF = 6.0                           # hex on top of the barrel tube that drives the ratchet
+TUBE_R = 4.0                           # barrel tube, running in a plain hole in the barrel bridge
 
 
 # ---------------------------------------------------------------- 2D -> 3D helpers
@@ -59,6 +69,39 @@ def ext(g, z0, z1):
 
 def cyl(r, z0, z1, x=0, y=0):
     return mf.Manifold.cylinder(z1 - z0, r, r).translate([x, y, z0])
+
+
+def cone(r0, r1, z0, z1, x=0, y=0):
+    return mf.Manifold.cylinder(z1 - z0, r0, r1).translate([x, y, z0])
+
+
+def tube(r_out, r_in, z0, z1, x, y, chamfer_lo=0.0, chamfer_hi=0.0):
+    """Tube with optional 45-degree chamfers so an end that presses on a bearing touches only its inner ring."""
+    lo, hi = z0 + chamfer_lo, z1 - chamfer_hi
+    body = [cyl(r_out, lo, hi, x, y)]
+    if chamfer_lo:
+        body.append(cone(r_out - chamfer_lo, r_out, z0, lo + 0.001, x, y))
+    if chamfer_hi:
+        body.append(cone(r_out, r_out - chamfer_hi, hi - 0.001, z1, x, y))
+    return union(body) - cyl(r_in, z0 - 1, z1 + 1, x, y)
+
+
+def bearing_tube(r_out, r_in, z0, z1, x, y, lo=False, hi=False, foot=0.15):
+    """Tube whose end(s) pressing on a bearing narrow to FACE_D, so they touch only the inner ring (NSK: a shaft
+    shoulder at most 3.7 mm across). Each such end is a short straight foot at FACE_D, then a taper out to r_out:
+    45 degrees where the tube is long enough, steeper on short ones. Print that end facing up (narrowing upwards
+    needs no support)."""
+    if not (lo or hi):
+        return tube(r_out, r_in, z0, z1, x, y)
+    n = int(lo) + int(hi)
+    t = min(r_out - FACE_D/2, ((z1 - z0) - 0.12)/n - foot)          # keep at least one 0.12 mm layer at full width
+    assert t >= 0.1, (z0, z1)
+    body = [cyl(r_out, z0 + (foot + t if lo else 0.0), z1 - (foot + t if hi else 0.0), x, y)]
+    if lo:
+        body += [cyl(FACE_D/2, z0, z0 + foot + 0.001, x, y), cone(FACE_D/2, r_out, z0 + foot, z0 + foot + t + 0.001, x, y)]
+    if hi:
+        body += [cyl(FACE_D/2, z1 - foot - 0.001, z1, x, y), cone(r_out, FACE_D/2, z1 - foot - t - 0.001, z1 - foot, x, y)]
+    return union(body) - cyl(r_in, z0 - 1, z1 + 1, x, y)
 
 
 def disk(r, x=0, y=0, res=64):
@@ -90,8 +133,8 @@ BAR_W, BAR_I, CEN_P, CEN_PI = gear_pair(60, 15, 1.5)
 CEN_W, CEN_WI, THI_P, THI_PI = gear_pair(54, 12, 1.25)
 THI_W, THI_WI, FOU_P, FOU_PI = gear_pair(48, 12, 1.25)
 FOU_W, FOU_WI, ESC_P, ESC_PI = gear_pair(48, 12, 1.25)
-RAT_W, RAT_I = gears.wheel(48, 1.25, 24, thick=0.44, ded=1.7)
-CRN_W, CRN_I = gears.wheel(24, 1.25, 48, thick=0.44, ded=1.7)
+RAT_W, RAT_I = gears.wheel(48, 1.25, 24, thick=0.44, ded=2.0)   # ded 2.0: 0.3-0.4 mm tip clearance in this wheel-to-wheel pair
+CRN_W, CRN_I = gears.wheel(24, 1.25, 48, thick=0.44, ded=2.0)
 
 
 def spoked(W, info, n=5, hub=7.0, rim=3.2, width=3.0):
@@ -110,23 +153,40 @@ STONES = esc.design(SIGN)
 
 
 def esc_local_to_world(g):
+    if MIR < 0:
+        g = affinity.scale(g, xfact=-1, yfact=1, origin=(0, 0))
     return place(g, E, ESC_ANG)
 
 
-def fork_2d():
-    """Fork drawn in the escapement's local frame at alpha = 0."""
+# running direction of each arbor seen from above (+1 anticlockwise, -1 clockwise). The escapement's local frame
+# turns the escape wheel clockwise; mirroring it reverses the whole train.
+DIRS = dict(E=-MIR, F=MIR, T=-MIR, C=MIR, Bz=-MIR, K=MIR)
+
+
+def fork_2d(clear=0.3):
+    """Fork drawn in the escapement's local frame at alpha = 0.
+    The notch and the flared horns are cut along the impulse pin's real path: while the pin drives the fork,
+    and while it leaves or comes back with the fork resting on either banking. A straight deep notch would
+    trap the pin when the fork reaches its banking."""
     Pl = esc.P
+    Bl = Pl + np.array([0.0, esc.LEVER])
+    bank = esc.HALF_LIFT + esc.RUN
+    pin_c = lambda th: Bl + esc.PIN_R*np.array([math.sin(math.radians(th)), -math.cos(math.radians(th))])
+    centred = lambda th: -math.degrees(math.atan2(*(pin_c(th) - Pl)))      # fork angle with the pin mid-notch
+    th_e = next(t/100 for t in range(9000) if abs(centred(t/100)) >= bank)  # balance angle where the pin leaves
     hub = disk(5.0, *Pl)
-    arms = []
-    for nm in ('entry', 'exit'):
-        st = STONES[nm][0]
-        arms.append(st.union(hub).convex_hull)
-    # lever with horns towards the balance (local +y)
+    arms = [STONES[k][0].union(hub).convex_hull for k in ('entry', 'exit')]
     L0, L1 = 26.0, esc.LEVER - esc.PIN_R + 2.8          # notch bottom, horn tips
-    lever = Polygon([(Pl[0] - 2.2, Pl[1]), (Pl[0] + 2.2, Pl[1]), (Pl[0] + 4.0, Pl[1] + L1), (Pl[0] - 4.0, Pl[1] + L1)])
-    notch = Polygon([(Pl[0] - 1.8, Pl[1] + L0), (Pl[0] + 1.8, Pl[1] + L0), (Pl[0] + 1.8, Pl[1] + L1 + 1), (Pl[0] - 1.8, Pl[1] + L1 + 1)])
-    body = unary_union(arms + [hub, lever]).difference(notch)
-    return body
+    lever = Polygon([(Pl[0] - 2.2, Pl[1]), (Pl[0] + 2.2, Pl[1]), (Pl[0] + 5.5, Pl[1] + L1), (Pl[0] - 5.5, Pl[1] + L1)])
+    r = PIN_RAD + clear
+    cut = [Polygon([(Pl[0] - r, Pl[1] + L0), (Pl[0] + r, Pl[1] + L0), (Pl[0] + r, Pl[1] + L1 + 2), (Pl[0] - r, Pl[1] + L1 + 2)])]
+    for th in np.arange(-th_e, th_e + 0.01, 0.5):
+        cut.append(Point(*esc.rot(pin_c(th), -centred(th), Pl)).buffer(r, 32))
+    for th in np.arange(th_e - 3, 95, 0.5):
+        cut.append(Point(*esc.rot(pin_c(th), bank, Pl)).buffer(r, 32))
+        cut.append(Point(*esc.rot(pin_c(-th), -bank, Pl)).buffer(r, 32))
+    body = unary_union(arms + [hub, lever]).difference(unary_union(cut))
+    return max(body.geoms, key=lambda g: g.area) if hasattr(body, 'geoms') else body
 
 
 def banking_points(pin_r=1.6, along=12.0, touch=0.05):
@@ -149,7 +209,7 @@ def banking_points(pin_r=1.6, along=12.0, touch=0.05):
 # ---------------------------------------------------------------- balance and hairspring
 PLA_RHO, PETG_E = 1.24e3, 2.0e9
 BAL_RO, BAL_RI = 40.0, 34.0
-SCREW_MASS, SCREW_R = 0.45e-3, 41.5          # M3x6 timing screws
+SCREW_MASS, SCREW_R = 0.28e-3, 37.0          # M3x6 grub (set) screws as timing screws, flush in the rim
 
 
 def balance_inertia():
@@ -177,7 +237,7 @@ def hairspring_2d(t, r_in=4.6, r_out=27.5, turns=None, I=None, f=1.0):
     end = pts[-1]
     tab_dir = end/np.linalg.norm(end)
     tab = capsule(end, end + tab_dir*4.5, 3.0).union(disk(3.6, *(end + tab_dir*6.5)))
-    tab = tab.difference(disk(M3_CLEAR/2, *(end + tab_dir*6.5), res=32))
+    tab = tab.difference(disk(TAB_PILOT/2, *(end + tab_dir*6.5), res=32))
     return unary_union([spiral, collet, tab]), turns, end + tab_dir*6.5
 
 
@@ -196,10 +256,11 @@ def add(name, mesh, arbor=None, material='PLA', qty=1, note='', flip=False, movi
     parts[name] = dict(mesh=mesh, arbor=arbor, material=material, qty=qty, note=note, flip=flip, moving=moving)
 
 
-def gear_part(name, arbor, pieces, note, flip=False):
-    """pieces: list of (2D geom centred at origin, z0, z1[, rotation])."""
+def gear_part(name, arbor, pieces, note, flip=False, extra=()):
+    """pieces: list of (2D geom centred at origin, z0, z1[, rotation]). extra: solids (local, centred at origin)."""
     c = LAY[arbor]
     ms = [ext(place(bore(pc[0]), c, pc[3] if len(pc) > 3 else 0.0), pc[1], pc[2]) for pc in pieces]
+    ms += [e.translate([c[0], c[1], 0]) - cyl(ROD_HOLE_PRESS/2, -10, 80, *c) for e in extra]
     add(name, union(ms), arbor=arbor, note=note, flip=flip)
 
 
@@ -219,29 +280,57 @@ bz = LAY['Bz']
 barrel_teeth = bore(spoked(BAR_W, BAR_I, n=6, hub=8, rim=6))
 drum = disk(BAR_I['root'] - 1.0).difference(disk(BAR_I['root'] - 3.2))
 cover = disk(BAR_I['root'] - 1.0).difference(disk(8)).difference(MultiPolygon())
+HEX = Polygon([(HEX_AF/math.sqrt(3)*math.cos(math.radians(30 + 60*k)), HEX_AF/math.sqrt(3)*math.sin(math.radians(30 + 60*k))) for k in range(6)])
+# the knob's torque must never pass through a press fit on the smooth rod (PLA cannot grip it hard enough), so the
+# barrel, its tube and the hex are one print and the ratchet sits on the hex
 add('barrel', union([ext(place(barrel_teeth, bz), 6.2, 10.2), ext(place(drum, bz), 6.2, 10.8),
-                     ext(place(bore(disk(8)), bz), 6.2, 10.8)]), arbor='Bz',
-    note='Barrel. In this hand-turned version it is fixed to its arbor, so winding drives the train directly.')
+                     ext(place(bore(disk(8)), bz), 6.2, 10.8),
+                     ext(place(bore(disk(TUBE_R), 3.2), bz), 10.8 - 0.01, TOP + 0.2),
+                     ext(place(bore(HEX, 3.2), bz), TOP + 0.2 - 0.01, W1)]), arbor='Bz',
+    note='Barrel, its tube and the hex that drives it, in one piece. The tube turns in a plain hole in the barrel bridge.')
 # mesh phases for the assembly pose (wheel and pinion of one part may sit at any relative angle)
 ph_cp = phase(place(BAR_W, bz), CEN_P, LAY['C'], 15)
 ph_tp = phase(place(CEN_W, LAY['C']), THI_P, LAY['T'], 12)
 ph_fp = phase(place(THI_W, LAY['T']), FOU_P, LAY['F'], 12)
 ph_ep = phase(place(FOU_W, LAY['F']), ESC_P, E, 12)
-gear_part('centre_wheel', 'C', [(CEN_P, 6.0, 11.0, ph_cp), (disk(6.5), 11.0, 11.6), (spoked(CEN_W, CEN_WI), 11.6, 14.6)],
+# every pinion sits on solid material when printed: a wide hub under it, or a 45-degree cone up to its tip circle
+PS = lambda info: info['tip'] + 0.3
+gear_part('centre_wheel', 'C', [(CEN_P, 6.0, 11.0, ph_cp), (disk(PS(CEN_PI)), 11.0, 11.6), (spoked(CEN_W, CEN_WI, hub=PS(CEN_PI) + 0.5), 11.6, 14.6)],
           'Centre wheel (54) with its pinion (15). Print wheel-side down.', flip=True)
 gear_part('third_wheel', 'T', [(spoked(THI_W, THI_WI), 1.0, 5.0), (disk(4.2), 5.0, 11.2), (THI_P, 11.2, 15.4, ph_tp)],
-          'Third wheel (48) with its pinion (12). Print wheel-side down.')
+          'Third wheel (48) with its pinion (12). Print wheel-side down.',
+          extra=[cone(4.2, PS(THI_PI), 11.2 - (PS(THI_PI) - 4.2), 11.2 + 0.01)])
 gear_part('fourth_wheel', 'F', [(FOU_P, 0.8, 5.6, ph_fp), (disk(4.2), 5.6, 16.2), (spoked(FOU_W, FOU_WI), 16.2, 19.2)],
-          'Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.', flip=True)
+          'Fourth wheel (48) with its pinion (12); carries the seconds hand. Print wheel-side down.', flip=True,
+          extra=[cone(PS(FOU_PI), 4.2, 5.6 - 0.01, 5.6 + (PS(FOU_PI) - 4.2))])
 
 # escape wheel + pinion
 ew = esc.wheel_poly().union(disk(7.0)).difference(disk(ROD_HOLE_PRESS/2, res=32))
-ew = gears.spokes(ew, 7.0, 15.4, 5, 2.6)
+ew = gears.spokes(ew, PS(ESC_PI) + 0.5, 15.4, 5, 2.6)
 # assembly pose: fork centred (alpha = 0) part-way through the entry impulse
 F_IMP = (esc.HALF_LIFT - esc.LOCK)/(2*esc.HALF_LIFT - esc.LOCK)
 W_POSE = -F_IMP*esc.IMPULSE_WHEEL
+
+
+def _wheel_hits(rot_deg):
+    w = affinity.rotate(esc.wheel_poly(), rot_deg, origin=(0, 0))
+    return any(w.intersects(STONES[k][0]) and w.intersection(STONES[k][0]).area > 1e-6 for k in ('entry', 'exit'))
+
+
+# settle the assembly pose on the real outlines: from the ideal estimate, turn the wheel forwards (clockwise in the
+# local frame) until a tooth just touches the entry stone's impulse face, as it does mid-impulse
+lo = W_POSE
+while _wheel_hits(lo):
+    lo += 0.05
+hi = lo - 0.05
+while not _wheel_hits(hi):
+    lo, hi = hi, hi - 0.05
+for _ in range(24):
+    mid = (lo + hi)/2
+    lo, hi = (lo, mid) if _wheel_hits(mid) else (mid, hi)
+W_POSE = lo
 ew_world = esc_local_to_world(affinity.rotate(ew, W_POSE, origin=(0, 0)))
-add('escape_wheel', union([ext(place(bore(ESC_P), E, ph_ep), 15.8, 19.8), ext(place(bore(disk(4.5)), E), 19.8, 20.8),
+add('escape_wheel', union([ext(place(bore(ESC_P), E, ph_ep), 15.8, 19.8), ext(place(bore(disk(PS(ESC_PI))), E), 19.8, 20.8),
                            ext(ew_world, 20.8, 23.8)]), arbor='E',
     note='Escape wheel (15 hooked teeth) with its pinion (12). Print wheel-side down.', flip=True)
 
@@ -249,8 +338,7 @@ add('escape_wheel', union([ext(place(bore(ESC_P), E, ph_ep), 15.8, 19.8), ext(pl
 fork_local = fork_2d().difference(disk(ROD_HOLE_PRESS/2, *esc.P, res=32))
 stones_local = unary_union([STONES['entry'][0], STONES['exit'][0]])
 fork_m = union([ext(esc_local_to_world(fork_local), *Z['fork']),
-                ext(esc_local_to_world(stones_local), Z['stones'][0], Z['fork'][0] + 0.01),
-                ext(place(bore(disk(2.4)), PV), Z['fork'][1], Z['fork'][1] + 0.4)])
+                ext(esc_local_to_world(stones_local), Z['stones'][0], Z['fork'][0] + 0.01)])
 add('pallet_fork', fork_m, arbor='PV',
     note='Pallet fork with both stones. Print fork-side down, stones pointing up.', flip=True)
 
@@ -259,7 +347,9 @@ pin_dir = (PV - B)/np.linalg.norm(PV - B)
 pin_c = B + pin_dir*esc.PIN_R
 roller = disk(9.0).difference(disk(ROD_HOLE_PRESS/2, res=32)).difference(disk(1.48, *(pin_dir*esc.PIN_R), res=32))
 add('balance_roller', ext(place(roller, B), *Z['roller']), arbor='B',
-    note='Roller. Press a 6 mm piece of 3 mm rod into the off-centre hole as the impulse pin.')
+    note='Roller. Press a 6 mm piece of 3 mm rod down through the off-centre hole as the impulse pin, flush with the top.')
+parts['impulse_pin'] = dict(mesh=cyl(1.5, Z['pin'][0], Z['pin'][1], *pin_c), arbor='B', material='steel', qty=1, moving=True, flip=False,
+                           note='Impulse pin: 6 mm of 3 mm rod', hardware=True)
 I_BAL = balance_inertia()
 bal2d = disk(BAL_RO, res=160).difference(disk(BAL_RI, res=160))
 for k in range(4):
@@ -272,7 +362,12 @@ for k in range(8):
     a = k*math.pi/4
     hole = mf.Manifold.cylinder(6.0, 1.25, 1.25, 24).rotate([0, 90, 0]).translate([BAL_RO - 5.5, 0, 0]).rotate([0, 0, math.degrees(a)])
     bal_m = bal_m - hole.translate([B[0], B[1], zc])
-add('balance_wheel', bal_m, arbor='B', note='Balance wheel. Eight M3x6 screws in the rim are the timing screws.')
+add('balance_wheel', bal_m, arbor='B', note='Balance wheel. Eight M3x6 grub screws in the rim are the timing screws.')
+ts = []
+for k in range(8):
+    a = k*math.pi/4
+    ts.append(mf.Manifold.cylinder(6.0, 1.5, 1.5, 24).rotate([0, 90, 0]).translate([BAL_RI, 0, 0]).rotate([0, 0, math.degrees(a)]).translate([B[0], B[1], zc]))
+parts['timing_screws'] = dict(mesh=union(ts), arbor='B', material='steel', qty=8, moving=True, flip=False, note='8 x M3x6 grub screws', hardware=True)
 HS_T = 1.0
 hs2d, HS_TURNS, HS_TAB = hairspring_2d(HS_T, I=I_BAL, f=1.0)
 add('hairspring_1.0', ext(place(hs2d, B), *Z['hspring']), arbor='B', material='PETG',
@@ -286,26 +381,33 @@ for t in (0.85, 1.15):
 k_dir = np.array([math.cos(math.radians(-46)), math.sin(math.radians(-46))])
 K = bz + 45.0*k_dir
 LAY['K'] = K
-W0, W1 = TOP + 1.0, TOP + 5.0          # winding level above the barrel bridge
-add('ratchet_wheel', ext(place(bore(RAT_W.difference(MultiPolygon())), bz), W0, W1), arbor='Bz',
-    note='Ratchet wheel (48), pressed onto the top of the barrel arbor.')
-knob = Polygon([(14*math.cos(a)*(1 - 0.04*(i % 2)), 14*math.sin(a)*(1 - 0.04*(i % 2))) for i, a in enumerate(np.linspace(0, 2*math.pi, 73)[:-1])])
+HEX_HOLE = HEX.buffer(0.1, join_style=2)
+add('ratchet_wheel', union([ext(place(RAT_W.difference(HEX_HOLE), bz), W0, W1),
+                            ext(place(disk(6.0).difference(HEX_HOLE), bz), TOP + 0.2, W0 + 0.01)]), arbor='Bz',
+    note='Ratchet wheel (48). Its hex hole slides onto the hex on the barrel tube; the boss underneath stops the barrel arbor lifting. Print teeth-side down, boss up.',
+    flip=True)
+add('barrel_cap', tube(4.0, ROD_HOLE_PRESS/2, W1, W1 + 2.0, *bz), arbor='Bz',
+    note='Cap pressed onto the top of the barrel rod; it holds the ratchet down on its hex.')
 ph_cw = phase(place(RAT_W, bz), CRN_W, K, 24)
-add('crown_wheel_knob', union([ext(place(bore(CRN_W), K, ph_cw), W0, W1), ext(place(bore(knob), K), W1, W1 + 15.5)]),
-    arbor='K', note='Crown wheel (24) with winding knob. Turn the knob anticlockwise to drive the movement.')
+grip = Polygon([(20*math.cos(a)*(1 - 0.03*(i % 2)), 20*math.sin(a)*(1 - 0.03*(i % 2))) for i, a in enumerate(np.linspace(0, 2*math.pi, 97)[:-1])])
+knob_m = union([ext(place(bore(CRN_W), K, ph_cw), W0, W1), ext(place(bore(disk(10.0)), K), W1 - 0.01, W1 + 1.0),
+                cone(10.0, 20.0, W1 + 1.0 - 0.01, W1 + 11.0, *K) - cyl(ROD_HOLE_PRESS/2, W1, W1 + 12, *K),
+                ext(place(bore(grip), K), W1 + 11.0 - 0.01, W1 + 15.5)])
+add('crown_wheel_knob', knob_m,
+    arbor='K', note='Crown wheel (24) with winding knob. Turn the knob %s to drive the movement.' % ('clockwise' if DIRS['K'] < 0 else 'anticlockwise'))
 # the winding arbor sits in two bearings, one in each face of the barrel bridge; a collar below and a washer
 # above press only on the bearings' inner rings, so nothing rubs on the bridge
-add('winding_collar', cyl(2.4, BRIDGE_Z - 0.8, BRIDGE_Z - 0.2, *K) - cyl(ROD_HOLE_PRESS/2, BRIDGE_Z - 2, BRIDGE_Z + 1, *K), arbor='K',
-    note='Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out.')
-add('spacer_winding', cyl(2.4, TOP + 0.2, W0, *K) - cyl(ROD_HOLE_PRESS/2 + 0.1, TOP, W0 + 1, *K), arbor='K',
-    note='Washer between the top bearing and the crown wheel.')
+add('winding_collar', bearing_tube(2.4, ROD_HOLE_PRESS/2, BRIDGE_Z - 0.8, BRIDGE_Z - 0.2, *K, hi=True), arbor='K',
+    note='Collar pressed onto the bottom of the winding arbor, under the bridge, so the knob cannot lift out. Narrow end up.')
+add('spacer_winding', bearing_tube(2.4, ROD_HOLE_PRESS/2 + 0.1, TOP + 0.2, W0, *K, lo=True), arbor='K',
+    note='Washer between the top bearing and the crown wheel. Print narrow end up; fit narrow end down.', flip=True)
 
 # click: a one-piece PETG pawl. It pivots on an M3 screw over a boss on the barrel bridge; its own spring arm
 # is pre-bent against a post on the bridge, which holds the tip in the ratchet teeth.
 rad = bz/np.linalg.norm(bz)
 q_ang = math.atan2(rad[1], rad[0]) + math.radians(70)
 Q = bz + 38.5*np.array([math.cos(q_ang), math.sin(q_ang)])
-tip_ang = q_ang - math.radians(17)
+tip_ang = q_ang + DIRS['Bz']*math.radians(17)     # tip trails the pivot in the running direction
 Gt = bz + (RAT_I['root'] + 0.9)*np.array([math.cos(tip_ang), math.sin(tip_ang)])
 perp = lambda v: np.array([-v[1], v[0]])
 CLICK_S = np.sign(np.dot(perp(Gt - Q), bz - Gt))        # rotation sense that pushes the tip into the teeth
@@ -336,9 +438,9 @@ add('click', ext(pawl, W0, W0 + 3.5), material='PETG', moving=False,
 
 # ---------------------------------------------------------------- hands
 sec = unary_union([capsule((0, -9), (0, 32), 1.6), disk(3.2), disk(2.2, 0, -9)]).difference(disk(ROD_HOLE_PRESS/2, res=32))
-add('seconds_hand', ext(place(sec, LAY['F']), TOP + 0.6, TOP + 1.8), arbor='F', note='Seconds hand, on the fourth-wheel arbor.')
+add('seconds_hand', ext(place(sec, LAY['F']), *HANDS['seconds']), arbor='F', note='Seconds hand, on the fourth-wheel arbor.')
 cen = unary_union([Polygon([(-2.2, 0), (2.2, 0), (0.6, 19), (-0.6, 19)]), disk(3.6)]).difference(disk(ROD_HOLE_PRESS/2, res=32))
-add('centre_hand', ext(place(cen, LAY['C']), TOP + 0.6, TOP + 1.8), arbor='C', note='Centre hand, on the centre-wheel arbor.')
+add('centre_hand', ext(place(cen, LAY['C']), *HANDS['centre']), arbor='C', note='Centre hand, on the centre-wheel arbor.')
 
 # ---------------------------------------------------------------- static structure
 moving_circles = []   # (centre, radius, z0, z1) for clearance search
@@ -357,7 +459,7 @@ mc(E, ESC_PI['tip'], Z['escape_p']); mc(E, esc.R + 0.2, Z['escape_w']); mc(PV, F
 mc(B, 9.5, (Z['pin'][0], Z['pin'][1])); mc(B, 43.0, (Z['balance'][0], Z['hspring'][1]))
 for a in ['Bz', 'C', 'T', 'F', 'E', 'B']:
     mc(LAY[a], 2.6, (0, BRIDGE_Z))
-mc(PV, 2.6, (0, Z['pcock'][0]))
+mc(PV, 2.6, (0, Z['pcock'][0])); mc(bz, TUBE_R + 0.3, (Z['barrel'][1], TOP))
 
 
 def clear(p, r, z0, z1, extra=1.5, skip=None):
@@ -418,18 +520,20 @@ pcock_shape = unary_union([disk(7.0, *PV)] + [capsule(PV, f, 9.0) for f in pc_fe
 
 # banking posts
 bank = [esc.rot(p, 0) for p in banking_points()]
-bank_world = [np.array(place(Point(*p), E, ESC_ANG).coords[0]) for p in bank]
+bank_world = [np.array(esc_local_to_world(Point(*p)).coords[0]) for p in bank]
 
 
 def bridge_mesh(shape, z0, z1, arbs, feet, bearing_side='under'):
     m = ext(shape, z0, z1)
     for a in arbs:
         c = LAY[a]
-        if a == 'K':     # cantilevered winding arbor: one bearing in each face, a web between them
+        if a == 'Bz':    # the barrel tube turns slowly in a plain hole (no bearing)
+            m = m - cyl(TUBE_R + 0.25, z0 - 1, z1 + 1, *c)
+        elif a == 'K':   # cantilevered winding arbor: one bearing in each face, a web between them
             m = (m - cyl(BEARING_D/2, z0 - 1, z0 + BEARING_H, *c) - cyl(BEARING_D/2, z1 - BEARING_H, z1 + 1, *c)
-                 - cyl(2.0, z0 - 1, z1 + 1, *c))
+                 - cyl(BEAR_RELIEF/2, z0 - 1, z1 + 1, *c))
         else:
-            m = m - cyl(BEARING_D/2, z0 - 1, z0 + BEARING_H, *c) - cyl(ROD_CLEAR/2, z0 - 1, z1 + 1, *c)
+            m = m - cyl(BEARING_D/2, z0 - 1, z0 + BEARING_H, *c) - cyl(BEAR_RELIEF/2, z0 - 1, z1 + 1, *c)
     for f in feet:
         m = m - cyl(M3_CLEAR/2, z0 - 1, z1 + 1, *f) - cyl(M3_HEAD/2, z1 - 2.2, z1 + 1, *f)
     return m
@@ -444,22 +548,25 @@ for name, (shape, fp, arbs) in bridges.items():
     if name == 'balance_cock':     # hairspring stud hanging under the cock
         stud = cyl(4.0, Z['hspring'][0] - 0.2, BRIDGE_Z + 0.01, *(B + (HS_TAB - 0) if False else place(Point(*HS_TAB), B).coords[0]))
         sp = np.array(place(Point(*HS_TAB), B).coords[0])
-        stud = cyl(4.2, Z['hspring'][1] + 0.05, BRIDGE_Z + 0.01, *sp) - cyl(M3_PILOT/2, Z['hspring'][1] - 1, BRIDGE_Z - 1, *sp)
-        m = m + stud
+        stud = cyl(4.2, Z['hspring'][1] + 0.05, BRIDGE_Z + 0.01, *sp)
+        m = (m + stud) - cyl(M3_CLEAR/2, Z['hspring'][1] - 0.5, TOP + 1, *sp) - cyl(M3_HEAD/2, TOP - 1.2, TOP + 1, *sp)
+        STUD_SEAT = TOP - 1.2
         LAY['STUD'] = sp
-    add(name, m, material='PLA', moving=False, note='Bridge. Print top-face down.' if name != 'balance_cock' else 'Balance cock, with the hairspring stud underneath. Print top-face down.', flip=True)
+    note = {'balance_cock': 'Balance cock, with the hairspring stud underneath. Print top-face down.',
+            'barrel_bridge': 'Bridge. Print bottom-face down: the click boss and spring post stand on its top face.'}.get(name, 'Bridge. Print top-face down.')
+    add(name, m, material='PLA', moving=False, note=note, flip=name != 'barrel_bridge')
 
 pc = ext(pcock_shape, *Z['pcock'])
-pc = pc - cyl(BEARING_D/2, Z['pcock'][0] - 1, Z['pcock'][0] + BEARING_H, *PV) - cyl(ROD_CLEAR/2, Z['pcock'][0] - 1, Z['pcock'][1] + 1, *PV)
+pc = pc - cyl(BEARING_D/2, Z['pcock'][0] - 1, Z['pcock'][0] + BEARING_H, *PV) - cyl(BEAR_RELIEF/2, Z['pcock'][0] - 1, Z['pcock'][1] + 1, *PV)
 for f in pc_feet:
-    pc = pc - cyl(M3_CLEAR/2, Z['pcock'][0] - 1, Z['pcock'][1] + 1, *f) - cyl(M3_HEAD/2, Z['pcock'][1] - 1.6, Z['pcock'][1] + 1, *f)
+    pc = pc - cyl(M3_CLEAR/2, Z['pcock'][0] - 1, Z['pcock'][1] + 1, *f) - cyl(M3_HEAD/2, Z['pcock'][1] - 1.8, Z['pcock'][1] + 1, *f)
 add('pallet_cock', pc, material='PLA', moving=False, note='Pallet cock: the small bridge holding the top of the pallet-fork arbor.', flip=True)
 
 # main plate with integral posts
 plate = cyl(PLATE_R, -PLATE_T, 0)
 for a in ['Bz', 'C', 'T', 'F', 'E', 'PV', 'B']:
     c = LAY[a]
-    plate = plate - cyl(BEARING_D/2, -BEARING_H, 1, *c) - cyl(ROD_CLEAR/2, -PLATE_T - 1, 1, *c)
+    plate = plate - cyl(BEARING_D/2, -BEARING_H, 1, *c) - cyl(BEAR_RELIEF/2, -PLATE_T - 1, 1, *c)
 post_ms = []
 for p in posts:
     post_ms.append(cyl(POST_R, -0.01, BRIDGE_Z, *p) - cyl(M3_PILOT/2, BRIDGE_Z - 14, BRIDGE_Z + 1, *p))
@@ -468,13 +575,28 @@ for p in pc_feet:
 for p in bank_world:
     post_ms.append(cyl(1.6, -0.01, Z['fork'][1], *p))
 plate = union([plate] + post_ms)
+# screw heads (button head), modelled so every clearance check sees them
+def screw_head(name, xy, z_seat, length):
+    # head plus a 2.5 mm core for the shank (the thread crests, 3.0 mm, cut into the 2.6-2.7 mm pilot by design)
+    m = cyl(HEAD_D/2, z_seat, z_seat + HEAD_H, *xy) + cyl(1.25, z_seat - length, z_seat + 0.01, *xy)
+    parts['screw_' + name] = dict(mesh=m, arbor=None, material='steel', qty=1, moving=False,
+                                  flip=False, note='M3x%d button head' % length, hardware=True, length=length, seat=z_seat, xy=np.asarray(xy))
+
+
+for name, (shape, fp, arbs) in bridges.items():
+    for i, f in enumerate(fp):
+        screw_head('%s_%d' % (name, i), f, TOP - 2.2, 12)
+for i, f in enumerate(pc_feet):
+    screw_head('pallet_cock_%d' % i, f, Z['pcock'][1] - 1.8, 10)
+screw_head('click_pivot', Q, W0 + 3.5, 10)
+screw_head('hairspring_stud', LAY['STUD'], STUD_SEAT, 8)
 add('main_plate', plate, material='PLA', moving=False,
     note='Main plate with the bridge posts and the two banking pins printed in. Print as is, bottom face down.')
 
 # spacers (collars) on each arbor: fill the gaps between parts and bearings
 arbor_items = {}
 for nm, p in parts.items():
-    if p['arbor'] and p['moving'] and p['arbor'] != 'K':
+    if p['arbor'] and p['moving'] and p['arbor'] != 'K' and not p.get('hardware'):
         bb = p['mesh'].bounding_box()
         z_lo = Z['fork'][0] if nm == 'pallet_fork' else bb[2]     # the fork's hub, not its stones, sits on the spacer
         arbor_items.setdefault(p['arbor'], []).append((z_lo, bb[5], nm))
@@ -482,37 +604,49 @@ tops = {a: BRIDGE_Z for a in ['Bz', 'C', 'T', 'F', 'E', 'B']}
 tops['PV'] = Z['pcock'][0]
 spacers = []
 for a, items in arbor_items.items():
-    items = sorted([it for it in items if it[1] <= tops[a] + 0.01])
+    items = sorted([it for it in items if it[0] < tops[a]])
     z = 0.0 + ENDSHAKE/2
     for z0, z1, nm in items:
         if z0 - z > 0.6:
             spacers.append((a, z, z0))
         z = max(z, z1)
-    if tops[a] - ENDSHAKE/2 - z > 0.6:
+    if z < tops[a] and tops[a] - ENDSHAKE/2 - z > 0.3:
         spacers.append((a, z, tops[a] - ENDSHAKE/2))
 spacer_list = []
 for i, (a, z0, z1) in enumerate(spacers):
     r_out = 2.4
-    m = cyl(r_out, z0, z1, *LAY[a]) - cyl(ROD_HOLE_PRESS/2 + 0.1, z0 - 1, z1 + 1, *LAY[a])
+    lo = z0 < ENDSHAKE/2 + 0.01                        # bottom end sits on the plate bearing
+    hi = z1 > tops[a] - ENDSHAKE/2 - 0.01               # top end meets the bridge or cock bearing
+    m = bearing_tube(r_out, ROD_HOLE_PRESS/2 + 0.1, z0, z1, *LAY[a], lo=lo, hi=hi)
     nm = 'spacer_%s_%d' % ({'Bz': 'barrel', 'C': 'centre', 'T': 'third', 'F': 'fourth', 'E': 'escape', 'PV': 'pallet', 'B': 'balance'}[a], i)
-    add(nm, m, arbor=a, note='Spacer collar %.1f mm long.' % (z1 - z0))
+    assert not (lo and hi), nm
+    add(nm, m, arbor=a, flip=lo,        # the narrow bearing end always prints facing up
+        note='Spacer collar %.1f mm long.%s' % (z1 - z0, ' Narrow end goes %s, against the bearing.' % ('down' if lo else 'up') if (lo or hi) else ''))
     spacer_list.append((nm, round(z1 - z0, 1)))
 
 # steel rods (hardware, checked for collisions but not exported)
-ROD_SPAN = dict(Bz=(-2.6, W1), C=(-2.6, TOP + 1.8), T=(-2.6, TOP), F=(-2.6, TOP + 1.8), E=(-2.6, TOP),
+ROD_SPAN = dict(Bz=(-2.6, W1 + 2.0), C=(-2.6, HANDS['centre'][1]), T=(-2.6, TOP), F=(-2.6, HANDS['seconds'][1]), E=(-2.6, TOP),
                 PV=(-2.6, Z['pcock'][1]), B=(-2.6, TOP), K=(BRIDGE_Z - 0.8, W1 + 15.5))
 for a, (z0, z1) in ROD_SPAN.items():
     parts['rod_' + a] = dict(mesh=cyl(1.5, z0, z1, *LAY[a]), arbor=a, material='steel', qty=1, moving=True, flip=False,
                              note='3 mm steel rod', hardware=True)
 
 # fit test
-ft = ext(Polygon([(0, 0), (70, 0), (70, 16), (0, 16)]), 0, 5)
-for i, d in enumerate([5.95, 6.05, 6.15, 6.25]):
-    ft = ft - cyl(d/2, 5 - BEARING_H, 6, 8 + i*11, 5)
-for i, d in enumerate([2.85, 2.95, 3.05, 3.4]):
-    ft = ft - cyl(d/2, -1, 6, 8 + i*11, 12)
+# top row: bearing pockets around BEARING_D; bottom row: rod holes around the press fit, the spacers' slide fit and
+# the screw clearance. A notch in each long edge points at the size the parts are made with.
+FIT_POCKETS = [BEARING_D - 0.1, BEARING_D, BEARING_D + 0.1, BEARING_D + 0.2]
+FIT_HOLES = [ROD_HOLE_PRESS - 0.1, ROD_HOLE_PRESS, ROD_HOLE_PRESS + 0.1, ROD_HOLE_PRESS + 0.2, M3_CLEAR]
+fx = lambda i: 8 + i*13.0
+ft = ext(Polygon([(0, 0), (66, 0), (66, 17), (0, 17)]), 0, 5)
+for i, d in enumerate(FIT_POCKETS):
+    ft = ft - cyl(d/2, 5 - BEARING_H, 6, fx(i), 5)
+for i, d in enumerate(FIT_HOLES):
+    ft = ft - cyl(d/2, -1, 6, fx(i), 12.5)
+for x, y, s_ in [(fx(FIT_POCKETS.index(BEARING_D)), 0, 1), (fx(FIT_HOLES.index(ROD_HOLE_PRESS)), 17, -1)]:
+    ft = ft - ext(Polygon([(x - 1.2, y - s_*0.01), (x + 1.2, y - s_*0.01), (x, y + s_*1.3)]), -1, 6)
 parts['fit_test'] = dict(mesh=ft, arbor=None, material='PLA', qty=1, moving=False, flip=False,
-                         note='Print first. Top row: bearing pockets 5.95-6.25 mm. Bottom row: rod holes 2.85-3.4 mm.')
+                         note='Print first. Top row: bearing pockets %s mm. Bottom row: rod holes %s mm. The notches point at the sizes the parts use.' % (
+                             ', '.join('%.2f' % d for d in FIT_POCKETS), ', '.join('%.2f' % d for d in FIT_HOLES)))
 
 # ---------------------------------------------------------------- checks
 print('Balance inertia %.2e kg m2' % I_BAL)
@@ -520,16 +654,8 @@ print('Pallet fork reach %.1f mm' % FORK_REACH)
 for t in (0.85, 1.0, 1.15):
     print('  hairspring %.2f mm, %.1f turns -> %.2f Hz' % (t, HS_TURNS, hairspring_freq(t, HS_TURNS, I_BAL)))
 
-# escapement contact during impulse (should stay near zero)
-Wl = esc.wheel_poly()
-dmax = 0
-for i in range(21):
-    f = i/20
-    al = SIGN*((esc.HALF_LIFT - esc.LOCK) - f*(2*esc.HALF_LIFT - esc.LOCK))
-    wr = affinity.rotate(Wl, -f*esc.IMPULSE_WHEEL, origin=(0, 0))
-    st = affinity.rotate(STONES['entry'][0], al, origin=tuple(esc.P))
-    dmax = max(dmax, wr.distance(st))
-print('Escapement: largest tooth-to-stone gap during entry impulse %.3f mm' % dmax)
+print('Escapement: assembly pose has the tooth %.3f mm from the entry stone (mid-impulse); full cycle in deep_check.py'
+      % affinity.rotate(esc.wheel_poly(), W_POSE, origin=(0, 0)).distance(STONES['entry'][0]))
 
 names = [n for n in parts if n not in ('fit_test', 'hairspring_0.85', 'hairspring_1.15')]
 HW = [n for n in parts if parts[n].get('hardware')]
@@ -585,11 +711,11 @@ for n, p in parts.items():
 scene.export(os.path.join(OUT, '..', 'assembly.glb'))
 rods = {}
 for a in ['Bz', 'C', 'T', 'F', 'E', 'PV', 'B']:
-    top = dict(Bz=W1, C=TOP + 1.8, F=TOP + 1.8, PV=Z['pcock'][1]).get(a, TOP)
+    top = dict(Bz=W1 + 2.0, C=HANDS['centre'][1], F=HANDS['seconds'][1], PV=Z['pcock'][1]).get(a, TOP)
     rods[a] = round(top + BEARING_H, 1)
 rods['K'] = round(W1 + 15.5 - (BRIDGE_Z - 0.8), 1)
-json.dump(dict(parts=manifest, rods=rods, spacers=spacer_list, layout={k: [round(float(x), 2) for x in v] for k, v in LAY.items()},
-               bearings=7 + 6 + 1 + 2, hairspring_turns=round(HS_TURNS, 2),
+json.dump(dict(parts=manifest, rods=rods, spacers=spacer_list, fit=dict(pockets=FIT_POCKETS, holes=FIT_HOLES, pocket=BEARING_D, press=ROD_HOLE_PRESS, slide=ROD_HOLE_PRESS + 0.2, screw=M3_CLEAR), layout={k: [round(float(x), 2) for x in v] for k, v in LAY.items()},
+               bearings=7 + 5 + 1 + 2, hairspring_turns=round(HS_TURNS, 2),
                freq={str(t): round(hairspring_freq(t, HS_TURNS, I_BAL), 2) for t in (0.85, 1.0, 1.15)}),
           open(os.path.join(HERE, '..', 'parts.json'), 'w'), indent=1)
 print('Exported %d parts to %s' % (len(manifest), os.path.abspath(OUT)))

@@ -1,0 +1,921 @@
+<title>Calibre 01 Explained</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical explainer for two people about to print and build the demonstrator
+   IDEA an engraved plate from a horology treatise: lettered figures, fine ink lines, each part named and explained
+   PICTURE the real movement from above, sliced from the print files and running at true ratios, with lettered callouts
+   COLOUR white ground, ink #10131a, carmine #c1121f for the power path, prussian #0b4f8a for the regulator; night #0f1217
+   TYPE Literata 600 display + Literata text
+   LAYOUT laptop: plan view left, title, key and controls right; phone: title, plan, controls, key; sections below in figure + text pairs */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ebef);--muted:light-dark(#4b5362,#a6aebb);--rule:light-dark(#d9dde3,#2a303a);--panel:light-dark(#f4f5f7,#161a21);--red:light-dark(#c1121f,#ff6168);--blue:light-dark(#0b4f8a,#7db6ee);--redf:light-dark(#f8e1e3,#3b1a1e);--redf2:light-dark(#efc3c7,#5a252a);--bluef:light-dark(#dce8f4,#15293e);--bluef2:light-dark(#b9d0e8,#21456a);--plate:light-dark(#eef0f2,#1a1f28);--bridge:light-dark(#cfd4db,#333b47);--steel:light-dark(#8a929e,#7d8796);--stf:light-dark(#e3e6ea,#262c36);--ok:light-dark(#10131a,#e9ebef)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,4.2vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);max-width:26ch}
+h3{font-size:21px;letter-spacing:-.01em}
+p{margin:0 0 .8em}
+a{color:var(--blue)}
+.muted{color:var(--muted)}
+.lede{font-size:18px;max-width:62ch;margin-top:14px}
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero-grid{display:grid;gap:20px 40px;grid-template-areas:"head" "fig" "stat" "key"}
+.hero-head{grid-area:head}
+.hero-grid>.status{grid-area:stat;margin:0}
+.hero-fig{grid-area:fig}
+.hero-key{grid-area:key}
+@media(min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"fig head" "fig stat" "fig key";grid-template-rows:auto auto 1fr}}
+.fig{position:relative}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#planbox{aspect-ratio:1/1;width:100%;max-height:92svh;margin-inline:auto}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-style:italic;text-align:center;padding:20px}
+.load[hidden]{display:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-right:1px solid var(--rule);background:none}
+.seg button:last-child{border-right:0}
+button{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;min-height:40px;padding:6px 12px;cursor:pointer}
+button:hover{background:var(--panel)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.read{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+label.tog{display:inline-flex;gap:8px;align-items:center;font-size:15px;min-height:40px}
+label.tog input{width:18px;height:18px;accent-color:var(--blue)}
+.status{display:flex;flex-wrap:wrap;gap:10px 28px;margin:18px 0 4px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.status div{font-size:15px;color:var(--muted);line-height:1.3}
+.status b{display:block;font-size:30px;color:var(--ink);font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted);margin:12px 0 6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1.5px solid}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.key button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:baseline;width:100%;text-align:left;border:0;border-radius:6px;min-height:36px;padding:5px 8px;background:none}
+.key button:hover,.key button.on{background:var(--panel)}
+.key .l{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ink);font-size:13px;font-weight:700;align-self:center}
+.key .t{font-size:15.5px;line-height:1.35}
+.key .t b{font-weight:600}
+.key .t span{color:var(--muted)}
+nav.toc{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+nav.toc .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;padding-block:10px;font-size:15px}
+nav.toc a{color:var(--ink);text-decoration:none;padding:6px 0}
+nav.toc a:hover{color:var(--blue);text-decoration:underline}
+.sec-h{display:grid;gap:12px;margin-bottom:26px}
+.sec-h p{max-width:70ch;margin:0}
+.stations{display:grid;gap:0}
+.st{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 36px;padding:26px 0;border-top:1px solid var(--rule)}
+@media(min-width:760px){.st{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+.st figure{margin:0;background:var(--panel);border-radius:10px;display:grid;place-items:center;padding:14px;min-height:200px}
+.st figure img{max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain}
+.st-h{display:flex;gap:12px;align-items:baseline;margin-bottom:6px}
+.st-h .l{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--ink);font-size:14px;font-weight:700;transform:translateY(-3px)}
+.spec{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--muted);margin:2px 0 12px;font-variant-numeric:tabular-nums}
+.spec span{white-space:nowrap}
+.st dl{margin:0;display:grid;gap:10px}
+.st dt{font-weight:600;font-size:15px}
+.st dd{margin:0;max-width:66ch}
+.st dd.warn{color:var(--ink)}
+.st dt.warn{color:var(--red)}
+.esc-grid{display:grid;gap:22px 36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.esc-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}}
+#escbox{aspect-ratio:72/108;width:100%;max-height:86svh;margin-inline:auto;background:var(--panel);border-radius:10px}
+.phases{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.phases li{padding:10px 12px 10px 14px;border-left:4px solid var(--rule);border-radius:0 8px 8px 0}
+.phases li b{display:block;font-size:16px}
+.phases li p{margin:2px 0 0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.phases li.on{background:var(--panel);border-left-color:var(--ph)}
+.phases li.on p{color:var(--ink)}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.readout div{font-size:14px;color:var(--muted);line-height:1.25}
+.readout b{display:block;font-size:24px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+#stripbox{height:150px;margin-top:22px}
+#stripbox svg{touch-action:none;cursor:ew-resize}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14.5px;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap}
+caption{caption-side:top;text-align:left;font-size:15px;color:var(--muted);padding-bottom:8px}
+.cols2{display:grid;gap:28px 40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+#sidebox{height:300px;min-width:860px}
+.side-note{display:grid;gap:18px 40px;grid-template-columns:minmax(0,1fr);margin-top:18px}
+@media(min-width:900px){.side-note{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.stack{list-style:none;margin:0;padding:0;font-size:15.5px}
+.stack li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.stack li span:last-child{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tally{display:grid;gap:10px;margin:8px 0 18px}
+.tally .row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center}
+.tally .row>span{font-size:15px}
+.sq{display:flex;flex-wrap:wrap;gap:3px}
+.sq i{width:11px;height:11px;border-radius:2px;background:var(--ok)}
+.sq i.bad{background:none;border:2px solid var(--red)}
+details{border-top:1px solid var(--rule);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.fixed{counter-reset:f;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fixed li{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding-left:16px;border-left:3px solid var(--red)}
+.fixed b{font-weight:600}
+.cant{padding-left:1.1em;margin:0}
+.cant li{margin-bottom:8px}
+.gallery{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.card{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.card figure{margin:0;background:var(--panel);height:180px;display:grid;place-items:center;padding:10px}
+.card img{max-width:100%;max-height:160px;width:auto;height:auto;object-fit:contain}
+.card div{padding:12px 14px 14px;font-size:15px;line-height:1.45}
+.card h3{font-size:17px;margin-bottom:4px}
+.card .meta{color:var(--muted);font-size:14px;margin-top:6px}
+footer{border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
+svg text{font-family:Literata,Georgia,serif;paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round;fill:var(--ink)}
+#plan text{stroke:var(--bg)}
+@media(max-width:600px){body{font-size:16px}table{font-size:13.5px}th,td{padding:6px 4px}.stackt thead{display:none}.stackt tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stackt td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stackt td::before{content:attr(data-l);color:var(--muted);font-size:13px}.readout b{font-size:20px}.status b{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<header class="band hero">
+  <div class="wrap hero-grid">
+    <div class="hero-head">
+      <h1>How the Calibre 01 demonstrator works</h1>
+      <p class="lede">Hold a steady clockwise twist on the knob and the power runs through four pairs of gears to the escape wheel. The pallet fork lets that wheel turn only half a tooth at a time, twice a second, timed by the swinging balance. Every drawing on this page is cut from the real print files, so what you see is what you will print.</p>
+    </div>
+    <div class="status" aria-label="Check results">
+      <div><b id="s-audit">121 / 121</b>connection checks pass</div>
+      <div><b id="s-deep">0 / 0</b>deep-check failures / warnings</div>
+      <div><b>240 mm</b>across, 71.5 mm tall</div>
+    </div>
+    <div class="hero-fig">
+      <div class="fig" id="planbox"><svg id="plan" role="img" aria-label="The movement seen from above, running: the power path in red, the regulator in blue"></svg><div class="load" id="loadstate">Loading the drawings…</div></div>
+      <div class="ctrl" aria-label="Animation controls">
+        <button type="button" id="p-play">Pause</button>
+        <span class="seg" role="group" aria-label="Speed"><button type="button" data-ps="0.25">¼×</button><button type="button" data-ps="1" aria-pressed="true">Real time</button><button type="button" data-ps="10">10×</button></span>
+        <label class="tog"><input type="checkbox" id="p-br" checked> Bridges</label>
+        <span class="read" id="p-read">0:00</span>
+      </div>
+    </div>
+    <div class="hero-key">
+      <div class="legend"><span><i style="background:var(--redf);border-color:var(--red)"></i>Power path</span><span><i style="background:var(--bluef);border-color:var(--blue)"></i>Regulator</span><span><i style="background:var(--bridge);border-color:var(--steel)"></i>Frame</span></div>
+      <ol class="key" id="key"></ol>
+      <p class="muted" style="font-size:15px;margin-top:10px">Seen from above, the side the hands are on. Point at a letter to find the part; tap it to read about it. At 10× the balance becomes a blur, as it would on a fast camera.</p>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Contents"><div class="wrap" style="padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:none"><a href="#power">Follow the power</a><a href="#escapement">The escapement</a><a href="#ratios">Why these numbers</a><a href="#section">Every arbor, cut open</a><a href="#checks">What was checked</a><a href="#trouble">If something goes wrong</a><a href="#parts">Every printed part</a></div></nav>
+
+<section class="band" id="power">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Power flows one way, from your hand to the balance</h2>
+      <p>Each station below is one link in the chain, in the order the power reaches it. For each part: what it does, why it is built the way it is, and what you will see if it goes wrong. The letters match the drawing at the top.</p>
+    </div>
+    <div class="stations" id="stations"></div>
+  </div>
+</section>
+
+<section class="band" id="escapement" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>The escapement lets the train move only when the balance says so</h2>
+      <p>Left alone, the train would spin the escape wheel round in a blur. The pallet fork holds it still. Twice in every swing the balance's impulse pin knocks the fork over; the fork lets one tooth go, the tooth gives the fork a push on its way past, and the fork hands that push to the balance. This is one full swing, computed by the deep check from the real outlines of the printed wheel, fork and stones, not drawn by hand.</p>
+    </div>
+    <div class="esc-grid">
+      <div class="fig" id="escbox" style="background:var(--bg)"><svg id="esc" role="img" aria-label="Escape wheel, pallet fork and impulse pin, seen from above and turned so the wheel is at the bottom"></svg></div>
+      <div>
+        <div class="ctrl" style="margin-top:0">
+          <button type="button" id="e-play">Pause</button>
+          <span class="seg" role="group" aria-label="Speed"><button type="button" data-es="0.125">⅛×</button><button type="button" data-es="0.5" aria-pressed="true">½×</button><button type="button" data-es="1">Real time</button></span>
+          <button type="button" id="e-next">Next step</button>
+        </div>
+        <div class="ctrl"><span class="read">Balance swing</span><span class="seg" role="group" aria-label="Balance amplitude"><button type="button" data-ea="120">120°</button><button type="button" data-ea="180" aria-pressed="true">180°</button><button type="button" data-ea="240">240°</button></span></div>
+        <p class="read" id="e-amp" style="margin-top:6px"></p>
+        <div class="readout"><div><b id="r-bal">0°</b>balance from rest</div><div><b id="r-fork">0°</b>fork from centre</div><div><b id="r-wheel">0°</b>wheel, this tick</div></div>
+        <ol class="phases" id="phases">
+          <li data-ph="free" style="--ph:var(--steel)"><b>Free swing</b><p>The fork rests against a banking pin and a tooth rests on a stone, so the wheel is locked. The balance swings out and back touching nothing. This is most of every second.</p></li>
+          <li data-ph="unlock" style="--ph:var(--blue)"><b>Unlocking</b><p>The impulse pin swings into the fork's notch and pushes the fork over about 5°. The stone slides off the tooth's locking corner. The wheel even backs up a hair as the stone leaves (that is the draw).</p></li>
+          <li data-ph="impulse" style="--ph:var(--red)"><b>Impulse</b><p>The tooth is free and pushes along the stone's slanted face. The fork flicks over, catches up with the pin and pushes it, giving the balance the kick that keeps it swinging.</p></li>
+          <li data-ph="drop" style="--ph:var(--ink)"><b>Drop and lock</b><p>The tooth slips off the end of the stone and the wheel jumps free until the next tooth lands on the other stone: that landing is the tick you hear. Draw then pulls the fork the last 1.5° onto its banking pin.</p></li>
+        </ol>
+      </div>
+    </div>
+    <div class="fig" id="stripbox"><svg id="strip" role="img" aria-label="Balance angle over one swing, with the moments the escapement acts"></svg></div>
+    <label class="read" for="scrub" style="display:block;margin-top:4px">Drag along the curve or this slider to move through one swing (1 second)</label>
+    <input type="range" id="scrub" min="0" max="1000" value="0">
+    <p class="muted" style="font-size:15px;max-width:80ch">The curve is the balance angle through one full swing. The fork only touches the impulse pin inside the shaded band: <span id="t-lift"></span>. The notch is a little wider than the pin, so the pin first touches the fork <span id="t-first"></span> from the centre, and the fork jumps across that gap when the wheel takes over at the start of impulse. The dashed outline is the balance wheel, which swings above the fork. The fork has no guard pin; between ticks draw holds it on its banking.</p>
+
+    <h3 style="margin-top:34px">It still works if the print comes out a little off</h3>
+    <p style="max-width:76ch;margin-top:8px">A 3D printer rounds sharp corners and can print parts slightly fat or thin, and holes can land a little off. The deep check ran the full cycle again for each of these cases. "Lock as it lands" is how far a tooth lands onto the stone's locking face: it must stay above zero or the wheel slips through. "Closest pass" is the smallest gap between a tooth and a stone while they move past each other.</p>
+    <div class="scroll"><table class="stackt" id="t-var"></table></div>
+  </div>
+</section>
+
+<section class="band" id="ratios">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>One swing a second sets the speed of every wheel</h2>
+      <p>The numbers were chosen backwards from the balance. It swings once a second and ticks twice, and each tick lets the escape wheel turn 12°, half of one tooth's 24°. So the 15-tooth escape wheel turns once every 15 seconds. One more 4× step puts the fourth wheel at exactly one turn a minute, which is why it carries the seconds hand. From the barrel to the escape wheel the four steps multiply to 4 × 4.5 × 4 × 4 = 288. Splitting that into four steps keeps every wheel a sensible size: a single 288 to 1 pair would need a wheel 288 times the size of its pinion.</p>
+    </div>
+    <div class="scroll"><table class="stackt" id="t-ratio"></table></div>
+    <p class="muted" style="font-size:15px;margin-top:12px;max-width:80ch">Ratio is how many times faster an arbor turns than the one before it; the barrel turns at half the knob's speed. Directions are seen from above. Neighbouring arbors always turn opposite ways, because two gears in mesh turn in opposite directions. Read the centre hand as a slow progress hand: it turns once in 18 minutes. A watch gets its hour and minute hands from extra gearing under the dial, which this model leaves out so the train stays in view.</p>
+  </div>
+</section>
+
+<section class="band" id="section" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Each wheel sits at exactly the height of the pinion it drives</h2>
+      <p>Here every arbor is cut in half down its rod and drawn at true height, in the order the power reaches them, with the main plate at the bottom and the bridges at the top. Follow the red links: each wheel meets its partner's pinion at the same level. The spacers on each rod set those levels. Parts wider than the column are cut off at the zig-zag; every part is drawn as if turned round its rod, so the fork shows its stones on both sides.</p>
+    </div>
+    <div class="scroll"><div class="fig" id="sidebox"><svg id="side" role="img" aria-label="Section through every arbor at true height"></svg></div></div>
+    <div class="side-note">
+      <div>
+        <h3>Why it is held this way</h3>
+        <p style="margin-top:8px">Every arbor turns in two ball bearings, one in the plate and one in its bridge; the winding arbor has both in the barrel bridge, and the barrel tube turns in a plain hole because it barely moves. Each rod has <span id="t-es">0.4 mm</span> of endshake, a little up-and-down play, so screwing a bridge down can never pinch an arbor. Every spacer meets its bearing with a narrow step that touches only the inner ring, which turns with the rod, so nothing rubs the still outer ring or the shield.</p>
+      </div>
+      <div>
+        <div class="tabs" id="side-tabs" role="group" aria-label="Choose an arbor"></div>
+        <ul class="stack" id="side-stack" aria-live="polite"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="checks">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Every connection and every moving clearance was checked before printing</h2>
+      <p>Two programs check the design from the same files you will print. The connection audit makes sure every piece is one solid part, every screw lands in a post, every bearing has a wall round it, every arbor stack runs bearing to bearing and every gear mesh sits at its exact distance. The deep check then runs the mechanism: the escapement and impulse pin through full beats, every gear mesh tooth by tooth, every moving part swept through a full turn, all repeated with the parts printed too fat, too thin or slightly out of place.</p>
+    </div>
+    <h3>Connection audit: <span id="a-sum"></span></h3>
+    <div class="tally" id="tally"></div>
+    <details><summary>All <span id="a-n"></span> audit checks</summary><div class="scroll"><table id="t-audit"></table></div></details>
+    <div class="cols2" style="margin-top:34px">
+      <div>
+        <h3>Gear meshes</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">Smallest play between the teeth, in mm. Zero would mean the teeth jam. "Fat teeth" is every tooth printed 0.1 mm too thick, the worst case.</p>
+        <div class="scroll"><table id="t-mesh"></table></div>
+      </div>
+      <div>
+        <h3>Impulse pin in the fork</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">Where the pin first touches the fork, and where the fork comes to rest on its far banking pin, in degrees of balance swing from the centre. Every case runs both ways without jamming.</p>
+        <div class="scroll"><table id="t-pin"></table></div>
+        <p class="muted" style="font-size:15px" id="t-wrong"></p>
+      </div>
+    </div>
+    <div class="cols2" style="margin-top:34px">
+      <div>
+        <h3>Closest moving gaps</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">The tightest places anywhere in the movement, in mm, with every moving part swept through its full motion. "Worst" adds every print error at once.</p>
+        <div class="scroll"><table id="t-clr"></table></div>
+      </div>
+      <div>
+        <h3>Hairspring coils</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">The narrowest gap between neighbouring coils, in mm, as the spring winds up at the far end of a swing. The coils never touch.</p>
+        <div class="scroll"><table id="t-hs"></table></div>
+        <h3 style="margin-top:26px">How hard you will need to twist</h3>
+        <p class="muted" style="font-size:15px;margin-top:6px">Knob torque (N·m) to keep the balance swinging. A steady comfortable twist on the 40 mm knob is about 0.2 to 0.5 N·m. Bearings straight out of the packet are full of grease and need far more, so wash the balance, pallet and escape bearings first.</p>
+        <div class="scroll"><table id="t-torque"></table></div>
+      </div>
+    </div>
+    <div class="cols2" style="margin-top:34px">
+      <div>
+        <h3>Found and fixed by these checks</h3>
+        <ol class="fixed" style="margin-top:12px">
+          <li><b>The ratchet could float on the rod.</b>The barrel, its tube and a hex are now one print; the ratchet slides onto the hex and a barrel cap holds it down, so the winding twist never relies on a press fit on smooth rod.</li>
+          <li><b>Lock too thin if parts print small.</b>Lock raised to 3.5° and the wheel's impulse cut to 7.5°, which leaves 4.5° of drop. Every single print error now lands each tooth with at least 1.3° of lock.</li>
+          <li><b>The impulse pin could jam in the notch.</b>The fork's notch and horns are now cut along the pin's real path, in and out, on both sides.</li>
+          <li><b>Short spacers rubbed the bearings' shields.</b>Every spacer now meets its bearing with a narrow foot that touches only the inner ring, and is printed narrow end up or down as needed.</li>
+          <li><b>The ratchet's teeth would have printed over thin air.</b>It now prints teeth-side down.</li>
+          <li><b>The fit test and the parts used different sizes.</b>The fit test is centred on the real sizes, with notches pointing at the two the parts use.</li>
+          <li><b>The barrel cap was missing from the print plan.</b>It is on plate 5, and the plan now refuses to build if any part is missing.</li>
+          <li><b>Old numbers in the build book.</b>Lift, lock and mesh counts now come straight from the checks, so the text cannot drift from the parts again.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>What software cannot check</h3>
+        <ul class="cant" style="margin-top:12px">
+          <li><b>Friction.</b> The torque figures are estimates. Real bearings, oil and plastic-on-plastic rubbing decide whether a comfortable twist is enough; the free-swing test below measures it on your own build.</li>
+          <li><b>Print quality.</b> Blobs, stringing, a squashed first layer ("elephant's foot") or warped bridges. Look at every tooth and every stone face before you assemble.</li>
+          <li><b>The hairspring's real stiffness.</b> PETG's stiffness varies by brand and print, and a plastic spring slowly sets over weeks. That is why there are three springs and eight timing screws.</li>
+          <li><b>Wear.</b> PLA teeth running on PLA wear. Fine for a demonstrator, not for years of running.</li>
+          <li><b>Assembly.</b> A spacer on the wrong rod, a part not pressed fully down or a bent rod. The arbor stacks in the build book, and the section above, show what goes where.</li>
+          <li><b>Safety in a knock.</b> There is no guard pin. If the fork gets knocked onto the wrong banking, the horns stop the pin and you push the fork back by hand.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="trouble" style="background:var(--panel)">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>If something goes wrong, the symptom points to the part</h2>
+      <p>Start with the fork out: lift off the pallet cock, take the fork away and turn the knob. The whole train should spin freely, the barrel barely moving while the escape wheel races. If it does, the problem is in the escapement or balance; if not, it is in the train. A noise that repeats tells you which arbor it is: time it against the table above.</p>
+    </div>
+    <div class="scroll"><table class="stackt" id="t-trouble"></table></div>
+    <h3 style="margin-top:34px">The free-swing test tells you how hard the knob will be</h3>
+    <p style="max-width:76ch;margin-top:8px">With the balance, hairspring and balance cock fitted but no fork, turn the balance half a turn from rest and let go. Count full swings, there and back, until it swings only a quarter turn each way. A free balance that keeps going longer needs less push to keep running.</p>
+    <div class="scroll" style="max-width:640px"><table id="t-swing"></table></div>
+  </div>
+</section>
+
+<section class="band" id="parts">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2>Every printed part, as it will come off the printer</h2>
+      <p>Rendered from the print files. Sizes are the part's bounding box; settings are the printer profile it needs. Print the fit test first: it checks your printer's bearing and rod fits before anything else.</p>
+    </div>
+    <div class="gallery" id="gallery"></div>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">
+  <p>Assembly steps, the 3D model, print plan and shopping list are in the <a href="https://claude.ai/artifact/BiLDGup1QJJf1XmrNKoQLg">Calibre 01 demonstrator build book</a>. Every drawing here is sliced from the print files; the escapement cycle, gear meshes, clearances and torque come from src/deep_check.py and the connection list from src/audit.py.</p>
+</div></footer>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const RD = Math.PI / 180;
+const NS = 'http://www.w3.org/2000/svg';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtT = s => s < 120 ? Math.round(s) + ' s' : Math.round(s / 60) + ' min';
+let D = null;
+
+/* ---------- static content: stations along the power path ---------- */
+const ST = [
+  {l: 'A', id: 'knob', img: 'crown_wheel_knob', w: 972, h: 854, title: 'Winding knob and crown wheel', parts: ['crown_wheel_knob'], at: 'K',
+   spec: ['Crown wheel 24 teeth', 'Turns clockwise', 'One turn in 36 min while running'],
+   what: 'The only way power gets in. You hold a steady clockwise twist on the 40 mm knob, and the crown wheel under it turns the ratchet wheel.',
+   why: 'In a watch this would wind a mainspring, which then drives the train for days. The demonstrator has no mainspring, so your hand is the mainspring: the twist you hold is the drive, and the escapement decides how fast it may turn. That is why the knob creeps round once in 36 minutes however hard you push. Pushing harder makes the balance swing wider, not faster. Nothing holds this arbor from below, so it runs in two bearings, one in each face of the barrel bridge.',
+   wrong: 'The knob turns but nothing else does: the crown wheel is slipping on its rod (the press fit is loose; compare with the 2.95 mm hole in the fit test) or it is not meshing with the ratchet.'},
+  {l: 'B', id: 'ratchet', img: 'group_winding', w: 875, h: 757, title: 'Ratchet wheel, click and barrel cap', parts: ['ratchet_wheel', 'click', 'barrel_cap'], at: 'Q',
+   spec: ['Ratchet 48 teeth', 'Click: PETG with a built-in spring arm'],
+   what: 'The ratchet is keyed to the barrel by a hex, so the barrel turns with it. The click rides over the ratchet teeth as they pass and drops in behind each one.',
+   why: 'It lets the power go one way only. Turn the knob the wrong way and the click blocks the ratchet, so you cannot drive the train backwards and jam the escape wheel\'s teeth back into the pallet stones. The hex carries all the twist, and the barrel cap holds the ratchet down on it: this is the fix for the ratchet that could float on its rod.',
+   wrong: 'The click does not catch: its spring arm is not resting against its post, or the M3 × 10 screw is clamping it. Snug the screw only until the click still swings freely; the arm then presses the tip into the teeth with about 0.7 mm of preload.'},
+  {l: 'C', id: 'barrel', img: 'barrel', w: 918, h: 700, title: 'Barrel', parts: ['barrel'], at: 'Bz',
+   spec: ['60 teeth, module 1.5', 'Turns anticlockwise', 'One turn in 72 min'],
+   what: 'The first wheel of the train. Barrel, tube and hex are one print, so the twist goes from the ratchet at the top straight down the tube to the teeth at the bottom of the movement, with no joint on the way.',
+   why: 'It carries the most force of any wheel, so its teeth are the biggest (module 1.5; the rest of the train is 1.25). At a firm 0.5 N·m twist the most loaded teeth in the movement, the crown wheel\'s, see about <span data-stress="0"></span> MPa, well under what printed PLA takes along its layers (about 50 MPa). The tube turns so slowly that it runs in a plain hole in the barrel bridge with 0.25 mm of clearance, no bearing.',
+   wrong: 'The barrel wobbles or drags: the tube is rubbing its hole in the barrel bridge. With the train bridge off, the barrel should turn by hand with no tight spot.'},
+  {l: 'D', id: 'centre', img: 'centre_wheel', w: 1146, h: 695, title: 'Centre wheel and centre hand', parts: ['centre_wheel', 'centre_hand'], at: 'C',
+   spec: ['Pinion 15, wheel 54', 'Turns clockwise', 'One turn in 18 min', '4× faster than the barrel'],
+   what: 'Its pinion is driven by the barrel; its wheel drives the third pinion. Its rod comes up through the middle of the movement and carries the centre hand.',
+   why: 'Sits at the centre of the plate so its hand turns round the middle like a watch. It turns once in 18 minutes, not once an hour: this model has no motion works (the extra gearing that makes hour and minute hands), so the train stays in view.',
+   wrong: 'The hand catches on the train bridge: press it on only until its top is flush with the rod end, which leaves 0.6 mm of clearance. Grinding once every 18 minutes points at this wheel.'},
+  {l: 'E', id: 'third', img: 'third_wheel', w: 1058, h: 684, title: 'Third wheel', parts: ['third_wheel'], at: 'T',
+   spec: ['Pinion 12, wheel 48', 'Turns anticlockwise', 'One turn in 4 min', '4.5× faster'],
+   what: 'A middle step of the train: it speeds the motion up 4.5 times and passes it on.',
+   why: 'Its wheel sits low, near the plate, and its pinion sits high, so the train can climb and fall between levels without wheels hitting each other. The section further down shows the levels.',
+   wrong: 'A tight spot or click once every 4 minutes: a bad tooth on this wheel or its pinion. Look for a blob or a stringy hair between teeth.'},
+  {l: 'F', id: 'fourth', img: 'fourth_wheel', w: 1058, h: 628, title: 'Fourth wheel and seconds hand', parts: ['fourth_wheel', 'seconds_hand'], at: 'F',
+   spec: ['Pinion 12, wheel 48', 'Turns clockwise', 'One turn in 60 s', '4× faster'],
+   what: 'Turns exactly once a minute, so it carries the seconds hand. Each tick moves the hand 3°.',
+   why: 'The one-minute turn is not luck; the whole train was chosen backwards from it (see the ratios below). The seconds hand sits above the centre hand, at a different height, so the two can never touch.',
+   wrong: 'The seconds hand keeps steady ticks but runs slow or fast: the balance is not swinging once a second. That is timing, not the train; see the hairspring.'},
+  {l: 'G', id: 'escape', img: 'escape_wheel', w: 997, h: 775, title: 'Escape wheel', parts: ['escape_wheel'], at: 'E',
+   spec: ['15 hooked teeth, pinion 12', 'Turns anticlockwise', 'One turn in 15 s', '12° per tick'],
+   what: 'The last wheel of the train and the first part of the escapement. Each tooth needs two ticks to get past the fork: 12° per tick, 24° per tooth.',
+   why: 'The teeth are hooked so that, while a tooth rests on a stone, it pulls the fork onto its banking pin (that pull is called draw, and it is what holds the fork still between ticks). The tips are rounded to 0.3 mm on purpose: a 0.4 mm nozzle cannot print a sharp tip, and a sharp tip would print about 0.6 mm short and lose most of the lock.',
+   wrong: 'The wheel slips past a stone without stopping, so the train races: lock is lost. Check the stones are whole, the fork is tight on its rod, and the escape wheel is tight on its rod.'},
+  {l: 'H', id: 'fork', img: 'pallet_fork', w: 827, h: 835, title: 'Pallet fork', parts: ['pallet_fork'], at: 'PV',
+   spec: ['Swings ±6.75° between banking pins', 'Stones span 2½ teeth', '35 mm from its pivot to the balance'],
+   what: 'A rocking lever. Its two stones take turns stopping the escape wheel; the notch at its far end holds the balance\'s impulse pin.',
+   why: 'It is the go-between: it keeps the train locked most of the time and lets it go only when the balance knocks it. Each stone has a flat locking face (where the tooth rests) and a slanted impulse face (where the tooth pushes). The two banking pins printed in the main plate stop its swing. Its lock, drop and run are several times a watch\'s on purpose, so parts printed slightly off still work.',
+   wrong: 'The balance stops with the pin pressed against the outside of a horn: the fork has been knocked onto the wrong banking. Push it back across with a toothpick. If the fork is stiff on its own, check the pallet cock is not pressing on it.'},
+  {l: 'I', id: 'balance', img: 'balance_wheel', w: 1164, h: 722, title: 'Balance, roller and impulse pin', parts: ['balance_wheel', 'balance_roller'], at: 'B',
+   spec: ['80 mm across, 8 timing screws', 'One swing a second, two ticks', 'Impulse pin 7 mm from the axis'],
+   what: 'The timekeeper. It swings out about half a turn each way and back, once a second; the hairspring pulls it back each time. The roller under it carries the impulse pin, a 6 mm piece of 3 mm rod.',
+   why: 'A balance and spring take the same time per swing whether they swing wide or narrow, which is what makes them a clock. The pin is in the fork\'s notch for only <span data-lift></span> of each swing; for the rest the balance swings free, touching nothing but its bearings, and that freedom is what keeps the rate steady.',
+   wrong: 'It barely swings: something drags. Usually greased bearings; otherwise the rim touching the pallet cock (0.8 mm gap) or the hairspring touching the arms. Do the free-swing test.'},
+  {l: 'J', id: 'hairspring', img: 'hairspring', w: 1066, h: 763, title: 'Hairspring', parts: ['hairspring_1.0'], at: 'J',
+   spec: ['PETG, <span data-hsturns></span> turns', '1.0 mm, with 0.85 and 1.15 mm spares'],
+   what: 'A flat spiral spring. Its inner end is clamped to the balance staff by a collet; its outer tab is held by the stud screw driven down through the balance cock.',
+   why: 'The spring\'s stiffness and the balance\'s weight fix the swing time. A thicker spring is stiffer, so faster: <span data-freq></span>. Fine tuning is the eight timing screws in the rim: screw opposite pairs out together to slow it, in to speed it up.',
+   wrong: 'The ticks are uneven (tick … tock, tick … tock): out of beat. At rest the pin should sit in the middle of the notch; turn the collet a little on the staff until it does.'},
+  {l: 'K', id: 'frame', img: 'group_open', w: 1039, h: 753, title: 'Plate, bridges, bearings, spacers and rods', parts: ['main_plate', 'train_bridge', 'barrel_bridge', 'escape_bridge', 'balance_cock', 'pallet_cock'], at: 'P',
+   spec: ['15 MR63ZZ bearings', 'Five bridges and cocks', '3 mm steel rods'],
+   what: 'The frame. The 240 mm main plate and five bridges hold every arbor between two ball bearings. Each part presses onto a 3 mm steel rod, and spacers on the rod set the height of each wheel.',
+   why: 'The balance gets only a tiny push each tick, so friction matters more than anything. Ball bearings make the steel rods turn almost freely, and the 0.4 mm endshake keeps a tightened bridge from pinching any arbor.',
+   wrong: 'An arbor spins freely until its bridge is screwed down: the endshake is gone. A spacer is too long, a part is not pressed fully down, or a spacer is upside down with its wide end on the bearing.'}
+];
+
+$('#key').innerHTML = ST.map(s => '<li><button type="button" data-k="' + s.l + '"><span class="l">' + s.l + '</span><span class="t"><b>' + esc(s.title) + '</b></span></button></li>').join('');
+$('#stations').innerHTML = ST.map(s =>
+  '<article class="st" id="st-' + s.id + '"><figure><img src="img/' + s.img + '.webp" width="' + s.w + '" height="' + s.h + '" loading="lazy" alt="' + esc(s.title) + ', rendered from its print file"></figure><div>' +
+  '<div class="st-h"><span class="l">' + s.l + '</span><h3>' + esc(s.title) + '</h3></div>' +
+  '<div class="spec">' + s.spec.map(x => '<span>' + x + '</span>').join('') + '</div>' +
+  '<dl><dt>What it does</dt><dd>' + s.what + '</dd><dt>Why it is built this way</dt><dd>' + s.why + '</dd><dt class="warn">If it goes wrong</dt><dd>' + s.wrong + '</dd></dl></div></article>').join('');
+
+/* ---------- troubleshooting ---------- */
+const TR = [
+  ['The knob will not turn at all, even with the fork out', 'A tight gear mesh or a pinched arbor', 'Take the bridges off one at a time and spin each arbor alone', 'Ease the tight hole with a 3 mm drill turned by hand; check its spacers are the right way up and the 0.4 mm endshake is there'],
+  ['The train spins with the fork out but locks solid with it in', 'The balance is not swinging far enough to unlock, or the pin is not in the notch', 'With a gentle twist held, give the balance a small push', 'If it then runs, it only needed starting. If not, lift the balance and check the pin drops into the notch'],
+  ['It ticks unevenly: tick … tock, tick … tock', 'Out of beat', 'At rest, the impulse pin should sit in the middle of the notch with the fork centred between its bankings', 'Turn the hairspring collet a little on the staff'],
+  ['The balance stops with the pin pressed against the outside of the fork', 'The fork was knocked onto the wrong banking (there is no guard pin)', 'Look at the notch: the pin is outside it', 'Push the fork back across with a toothpick'],
+  ['The escape wheel races round without stopping', 'Lock is lost: a stone damaged or the fork or wheel loose on its rod', 'Hold the wheel and try to wobble the fork on its rod', 'Reprint the damaged part; if the rod fit is loose, compare the fit test and regenerate with a smaller hole'],
+  ['It runs, but needs a hard twist', 'Friction, nearly always greased bearings', 'Free-swing test: if it stops in fewer than 20 swings, the balance itself drags', 'Wash the balance, pallet and escape bearings, oil lightly; make sure nothing touches the rim or the spring'],
+  ['It runs fast or slow', 'The hairspring is a little stiffer or softer than designed', 'Count ticks for a minute: 120 is right', 'Swap springs (0.85 mm slower, 1.15 mm faster), then trim with the timing screws in opposite pairs'],
+  ['Hairspring coils touch, or catch the balance arms', 'The spring sags, or the collet sits at the wrong height', 'Look from the side while it swings', 'Reprint the spring flat on a clean bed; press the collet to sit at its spacer'],
+  ['The ratchet slips back when you let go of the knob', 'The click is not catching', 'Watch the click tip as the ratchet turns', 'Loosen the click screw until it swings freely and make sure its spring arm rests on its post'],
+  ['The hands touch each other or the bridge', 'A hand not pressed to its height', 'Look from the side', 'Centre hand flush with its rod end, 0.6 mm over the train bridge; seconds hand flush with its rod, above it'],
+  ['A click or tight spot that repeats', 'One bad tooth', 'Time it: 15 s escape wheel, 60 s fourth, 4 min third, 18 min centre, 72 min barrel', 'Clean the blob off that wheel with a knife, or reprint it']
+];
+$('#t-trouble').innerHTML = '<thead><tr><th>Symptom</th><th>Likely cause</th><th>How to check</th><th>Fix</th></tr></thead><tbody>' +
+  TR.map(r => '<tr>' + r.map((c, i) => '<td data-l="' + ['Symptom', 'Cause', 'Check', 'Fix'][i] + '">' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+
+/* ---------- load the drawing data ---------- */
+async function load() {
+  const st = $('#loadstate');
+  try {
+    const res = await fetch('explainer_data.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    let txt;
+    if (res.body && res.body.getReader) {
+      const rd = res.body.getReader(), parts = []; let n = 0;
+      for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; st.textContent = 'Loading the drawings… ' + Math.round(n / 1000) + ' KB'; }
+      const buf = new Uint8Array(n); let o = 0; for (const p of parts) { buf.set(p, o); o += p.length; }
+      txt = new TextDecoder().decode(buf);
+    } else txt = await res.text();
+    D = JSON.parse(txt);
+  } catch (e) {
+    st.textContent = 'The drawings could not be loaded (' + e.message + '). The text on this page is complete without them.';
+    return;
+  }
+  st.hidden = true;
+  try { init(); } catch (e) { st.hidden = false; st.textContent = 'Drawing failed: ' + e.message; console.error(e); }
+}
+
+/* ---------- the escapement model: balance angle -> fork angle -> escape wheel ---------- */
+let M = null;
+function buildModel() {
+  const E = D.escape, b = E.bank, r = E.pin_r, L = E.lever;
+  const centred = th => -Math.atan2(r * Math.sin(th * RD), L - r * Math.cos(th * RD)) / RD;   // fork angle with the pin centred in the notch
+  const thFor = a => { let lo = -89, hi = 89; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (centred(m) > a) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const dl = b - Math.abs(centred(D.pin_check.results[0].first));    // notch clearance, in fork degrees
+  const H = E.halves.map((h, i) => { const s = i ? b : -b; return {fr: h.frames, s, u: Math.abs(h.unlock - s), drop: h.drop, wend: h.w_end, w0: h.w0}; });
+  H[0].tc = thFor(-b + dl); H[0].tu = thFor(-b + H[0].u + dl); H[0].tb = thFor(b - dl);
+  H[1].tc = thFor(b - dl); H[1].tu = thFor(b - H[1].u - dl); H[1].tb = thFor(-b + dl);
+  const interp = (fr, a) => {
+    const up = fr[fr.length - 1][0] > fr[0][0];
+    if (up ? a <= fr[0][0] : a >= fr[0][0]) return fr[0][1];
+    for (let i = 1; i < fr.length; i++) {
+      const [a0, w0] = fr[i - 1], [a1, w1] = fr[i];
+      if (up ? a <= a1 : a >= a1) return w0 + (w1 - w0) * (a - a0) / (a1 - a0);
+    }
+    return fr[fr.length - 1][1];
+  };
+  // fork angle and phase for balance angle th in half h (0: balance turning one way, 1: back)
+  function fork(th, h) {
+    const c = centred(th), q = H[h];
+    if (h === 0) {
+      if (th >= q.tc) return [-b, 'free'];
+      if (th > q.tu) return [c - dl, 'unlock'];
+      if (th > q.tb) { const a = c + dl; return [a, a < q.drop ? 'impulse' : 'drop']; }
+      return [b, 'free'];
+    }
+    if (th <= q.tc) return [b, 'free'];
+    if (th < q.tu) return [c + dl, 'unlock'];
+    if (th < q.tb) { const a = c - dl; return [a, a > q.drop ? 'impulse' : 'drop']; }
+    return [-b, 'free'];
+  }
+  // full state at time t (s) for amplitude A (deg); period 1 s
+  function state(t, A) {
+    const k = Math.floor(t), tc = t - k, th = A * Math.cos(2 * Math.PI * tc), h = tc < 0.5 ? 0 : 1;
+    const [a, ph] = fork(th, h);
+    const rel = interp(H[h].fr, a);
+    const w = H[0].w0 + 24 * k + (h ? H[0].wend + rel * (24 - H[0].wend) / H[1].wend : rel);
+    return {th, a, ph, w, rel: h ? rel * (24 - H[0].wend) / H[1].wend : rel, tc, h};
+  }
+  return {centred, dl, H, state, b, thE: E.th_e};
+}
+
+/* ---------- svg helpers ---------- */
+const el = (tag, at, parent) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; };
+const STY = {
+  plate: 'fill:var(--plate);stroke:var(--steel)', bridge: 'fill:var(--bridge);fill-opacity:.62;stroke:var(--steel)',
+  wheel: 'fill:var(--redf);stroke:var(--red)', pinion: 'fill:var(--redf2);stroke:var(--red)', click: 'fill:var(--redf2);stroke:var(--red)',
+  knob: 'fill:var(--redf);fill-opacity:.9;stroke:var(--red)', fork: 'fill:var(--bluef);stroke:var(--blue)', roller: 'fill:var(--bluef2);stroke:var(--blue)',
+  balance: 'fill:var(--bluef);fill-opacity:.85;stroke:var(--blue)', spring: 'fill:var(--blue);stroke:none', hand: 'fill:var(--ink);stroke:none'
+};
+const LOCALP = new Set(['escape_wheel|wheel', 'pallet_fork|fork', 'balance_roller|roller', 'balance_wheel|balance']);
+
+/* ---------- figure 1: the plan view ---------- */
+let plan = null;
+function buildPlan() {
+  const svg = $('#plan'), E = D.escape, A = D.arbors, VB = 150;
+  svg.setAttribute('viewBox', [-VB, -VB, 2 * VB, 2 * VB].join(' '));
+  svg.innerHTML = '';
+  const world = el('g', {transform: 'scale(1,-1)'}, svg);
+  const rot = [], local = [];
+  const escT = 'translate(' + A.E.x + ' ' + A.E.y + ') rotate(' + E.esc_angle + ') scale(-1 1)';
+  const order = D.plan.slice().sort((p, q) => p.z - q.z);
+  const groups = {};
+  const addGroup = (g, part) => { (groups[part] = groups[part] || []).push(g); };
+  for (const p of order) {
+    const key = p.part + '|' + p.layer;
+    const top = p.layer === 'bridge' || p.layer === 'knob';
+    if (LOCALP.has(key)) {
+      const g0 = el('g', {transform: escT, class: 'lay'}, world);
+      const g = el('g', {}, g0);
+      if (p.part === 'escape_wheel') { el('path', {d: E.wheel, style: STY.wheel, 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke', 'stroke-width': 1}, g); local.push(['wheel', g]); }
+      if (p.part === 'pallet_fork') {
+        for (const bp of E.bank_pts) el('circle', {cx: bp[0], cy: bp[1], r: E.bank_pin_r, style: 'fill:var(--stf);stroke:var(--steel)', 'vector-effect': 'non-scaling-stroke'}, g0);
+        el('path', {d: E.fork, style: STY.fork, 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke', 'stroke-width': 1}, g);
+        el('path', {d: E.stones, style: 'fill:var(--bluef2);stroke:var(--blue)', 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke'}, g);
+        local.push(['fork', g]);
+      }
+      if (p.part === 'balance_roller') {
+        el('path', {d: E.roller, style: STY.roller, 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke'}, g);
+        el('circle', {cx: E.B[0], cy: E.B[1] - E.pin_r, r: E.pin_rad, style: 'fill:var(--steel);stroke:var(--ink)', 'vector-effect': 'non-scaling-stroke'}, g);
+        local.push(['bal', g]);
+      }
+      if (p.part === 'balance_wheel') { el('path', {d: E.balance, style: STY.balance, 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke'}, g); local.push(['bal', g]); }
+      addGroup(g0, p.part);
+      continue;
+    }
+    const g = el('g', {class: 'lay' + (top ? ' top' : '')}, world);
+    el('path', {d: p.d, style: STY[p.layer] || STY.wheel, 'fill-rule': 'evenodd', 'vector-effect': 'non-scaling-stroke', 'stroke-width': p.layer === 'plate' ? 1.2 : 1}, g);
+    if (p.arbor && A[p.arbor] && A[p.arbor].dir) rot.push([g, p.arbor]);
+    addGroup(g, p.part);
+  }
+  // callouts
+  const tgt = {K: [A.K.x, A.K.y], Q: D.click_pivot, Bz: [A.Bz.x + 44 * 0.723, A.Bz.y + 44 * 0.691], C: [0, 0], T: [A.T.x, A.T.y], F: [A.F.x, A.F.y], E: [A.E.x, A.E.y], PV: [A.PV.x, A.PV.y], B: [A.B.x, A.B.y], J: [A.B.x + 14, A.B.y + 9], P: [60, -95]};
+  const prefer = {C: 112};
+  const cs = ST.map(s => { const [x, y] = tgt[s.at]; return {s, x, y, ang: prefer[s.at] != null ? prefer[s.at] : Math.atan2(y, x) / RD}; });
+  cs.sort((p, q) => p.ang - q.ang);
+  const SEP = 11.5;
+  for (let it = 0; it < 200; it++) {            // spread the letters round the ring
+    let moved = false;
+    for (let i = 0; i < cs.length; i++) {
+      const p = cs[i], q = cs[(i + 1) % cs.length];
+      let d = q.ang - p.ang; if (i === cs.length - 1) d += 360;
+      if (d < SEP) { const m = (SEP - d) / 2 + 0.01; p.ang -= m; q.ang += m; moved = true; }
+    }
+    if (!moved) break;
+  }
+  const lab = el('g', {}, svg);
+  plan = {svg, rot, local, groups, cs, lab, VB};
+  drawPlanLabels();
+}
+function drawPlanLabels() {
+  if (!plan) return;
+  const {svg, cs, lab, VB} = plan;
+  const s = Math.min(svg.clientWidth, svg.clientHeight) / (2 * VB) || 2;        // px per mm
+  const R = 136, r = 11 / s;
+  lab.innerHTML = cs.map(c => {
+    const lx = R * Math.cos(c.ang * RD), ly = -R * Math.sin(c.ang * RD), tx = c.x, ty = -c.y;
+    const dx = tx - lx, dy = ty - ly, d = Math.hypot(dx, dy) || 1;
+    return '<g class="call" data-k="' + c.s.l + '" style="cursor:pointer"><line x1="' + (lx + dx / d * r) + '" y1="' + (ly + dy / d * r) + '" x2="' + tx + '" y2="' + ty + '" stroke="var(--ink)" stroke-width="' + (1 / s) + '"/>' +
+      '<circle cx="' + tx + '" cy="' + ty + '" r="' + (2.2 / s) + '" fill="var(--ink)"/>' +
+      '<circle cx="' + lx + '" cy="' + ly + '" r="' + r + '" fill="var(--bg)" stroke="var(--ink)" stroke-width="' + (1.5 / s) + '"/>' +
+      '<text x="' + lx + '" y="' + ly + '" dy="0.36em" text-anchor="middle" font-size="' + (13 / s) + '" font-weight="700" style="stroke-width:0">' + c.s.l + '</text></g>';
+  }).join('');
+}
+function setFocus(letter) {
+  if (!plan) return;
+  const s = ST.find(x => x.l === letter);
+  for (const [part, gs] of Object.entries(plan.groups)) for (const g of gs) g.style.opacity = !s || s.parts.some(p => part === p) ? '' : '.22';
+  for (const c of plan.lab.querySelectorAll('.call')) c.style.opacity = !s || c.dataset.k === letter ? '' : '.3';
+  for (const b of document.querySelectorAll('#key button')) b.classList.toggle('on', b.dataset.k === letter);
+}
+
+/* ---------- figure 2: the escapement close-up ---------- */
+let escFig = null;
+function buildEsc() {
+  const svg = $('#esc'), E = D.escape;
+  svg.setAttribute('viewBox', '-36 -77 72 108');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svg.innerHTML = '';
+  const g = el('g', {transform: 'scale(-1,-1)'}, svg);    // local frame mirrored: as seen from above, wheel at the bottom
+  const nss = {'vector-effect': 'non-scaling-stroke', 'fill-rule': 'evenodd'};
+  const wheel = el('g', {}, g);
+  el('path', Object.assign({d: E.wheel, style: STY.wheel, 'stroke-width': 1.2}, nss), wheel);
+  el('circle', {cx: 0, cy: 0, r: 1.5, style: 'fill:var(--steel)'}, g);
+  for (const bp of E.bank_pts) el('circle', Object.assign({cx: bp[0], cy: bp[1], r: E.bank_pin_r, style: 'fill:var(--stf);stroke:var(--ink)'}, nss), g);
+  const fork = el('g', {}, g);
+  el('path', Object.assign({d: E.fork, style: STY.fork, 'stroke-width': 1.2}, nss), fork);
+  el('path', Object.assign({d: E.stones, style: 'fill:var(--bluef2);stroke:var(--blue)', 'stroke-width': 1.2}, nss), fork);
+  el('circle', {cx: E.P[0], cy: E.P[1], r: 1.5, style: 'fill:var(--steel)'}, g);
+  const bal = el('g', {}, g);
+  el('path', Object.assign({d: E.roller, style: 'fill:var(--bluef2);fill-opacity:.45;stroke:var(--blue)'}, nss), bal);
+  el('circle', {cx: E.B[0], cy: E.B[1] - E.pin_r, r: E.pin_rad, style: 'fill:var(--steel);stroke:var(--ink)', 'vector-effect': 'non-scaling-stroke'}, bal);
+  el('path', Object.assign({d: E.balance, style: 'fill:none;stroke:var(--blue);stroke-opacity:.45', 'stroke-dasharray': '5 4'}, nss), bal);
+  el('circle', {cx: E.B[0], cy: E.B[1], r: 1.5, style: 'fill:var(--steel)'}, g);
+  const lab = el('g', {}, svg);
+  escFig = {svg, wheel, fork, bal, lab};
+  drawEscLabels();
+}
+function drawEscLabels() {
+  if (!escFig) return;
+  const E = D.escape, svg = escFig.svg;
+  const s = Math.min(svg.clientWidth / 72, svg.clientHeight / 108) || 5;
+  const S = v => [-v[0], -v[1]];                     // local frame -> screen (mirrored, wheel at the bottom)
+  const ent = E.entry.match(/-?[\d.]+/g).map(Number), ext = E.exit.match(/-?[\d.]+/g).map(Number);
+  const mid = a => [(a[0] + a[2] + a[4] + a[6]) / 4, (a[1] + a[3] + a[5] + a[7]) / 4];
+  const bl = E.bank_pts.map(S).sort((p, q) => p[0] - q[0])[0];
+  // [screen x, screen y, text, anchor, screen point the leader goes to]
+  const L = [
+    [0, 28.5, 'Escape wheel', 'middle', null],
+    [15, -35, 'Entry stone', 'start', S(mid(ent))],
+    [-15, -35, 'Exit stone', 'end', S(mid(ext))],
+    [-14, -46, 'Banking pin', 'end', bl],
+    [14, -48, 'Pallet fork', 'start', [0.5, -44]],
+    [-14, -58, 'Impulse pin', 'end', [0, -E.B[1] + E.pin_r], 'pin'],
+    [14, -68, 'Roller', 'start', [6.5, -E.B[1] - 2.5]]
+  ];
+  const fs = 13 / s, gap = 0.9 / s * 3;
+  escFig.lab.innerHTML = L.map(([x, y, t, anc, to, id]) => {
+    let line = '';
+    if (to) line = '<line' + (id ? ' id="lead-' + id + '"' : '') + ' x1="' + (x + (anc === 'start' ? -gap : anc === 'end' ? gap : 0)) + '" y1="' + (y - fs * 0.35) + '" x2="' + to[0] + '" y2="' + to[1] + '" stroke="var(--ink)" stroke-width="' + (1 / s) + '"/><circle' + (id ? ' id="dot-' + id + '"' : '') + ' cx="' + to[0] + '" cy="' + to[1] + '" r="' + (2 / s) + '" fill="var(--ink)"/>';
+    return line + '<text x="' + x + '" y="' + y + '" text-anchor="' + anc + '" font-size="' + fs + '" style="stroke-width:' + (4 / s) + 'px;stroke:var(--bg)">' + esc(t) + '</text>';
+  }).join('');
+}
+
+/* ---------- figure 3: one swing on a strip ---------- */
+let amp = 180;
+function drawStrip() {
+  const svg = $('#strip'), W = svg.clientWidth, H = svg.clientHeight;
+  if (!W || !M) return;
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const ml = 46, mr = 12, mt = 12, mb = 26, iw = W - ml - mr, ih = H - mt - mb;
+  const X = tc => ml + tc * iw, Y = th => mt + ih / 2 - th / amp * ih / 2;
+  const band = M.thE;
+  let h = '<rect x="' + ml + '" y="' + Y(band) + '" width="' + iw + '" height="' + (Y(-band) - Y(band)) + '" fill="var(--bluef)" opacity=".7"/>';
+  h += '<line x1="' + ml + '" x2="' + (ml + iw) + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--rule)"/>';
+  const N = 800, col = {free: 'var(--steel)', unlock: 'var(--blue)', impulse: 'var(--red)', drop: 'var(--ink)'};
+  let seg = [], ph = null;
+  const flush = () => { if (seg.length > 1) h += '<polyline fill="none" stroke="' + col[ph] + '" stroke-width="' + (ph === 'free' ? 1.5 : 4) + '" stroke-linecap="round" points="' + seg.join(' ') + '"/>'; };
+  for (let i = 0; i <= N; i++) {
+    const tc = Math.min(i / N, 0.99999), s = M.state(tc, amp);
+    const pt = X(i / N).toFixed(1) + ',' + Y(s.th).toFixed(1);
+    if (s.ph !== ph) { if (ph) { seg.push(pt); flush(); } seg = [pt]; ph = s.ph; } else seg.push(pt);
+  }
+  flush();
+  const ticks = [[0, '0 s'], [0.25, '¼'], [0.5, '½ s'], [0.75, '¾'], [1, '1 s']];
+  h += ticks.map(([v, t]) => '<text x="' + X(v) + '" y="' + (H - 6) + '" text-anchor="' + (v === 0 ? 'start' : v === 1 ? 'end' : 'middle') + '" font-size="13" style="stroke:var(--panel)">' + t + '</text>').join('');
+  h += [[amp, '+' + amp + '°'], [0, '0°'], [-amp, '−' + amp + '°']].map(([v, t]) => '<text x="' + (ml - 6) + '" y="' + Y(v) + '" dy=".35em" text-anchor="end" font-size="13" style="stroke:var(--panel)">' + t + '</text>').join('');
+  h += '<text x="' + (ml + 8) + '" y="' + (Y(band) - 5) + '" font-size="13" style="stroke:var(--panel)">pin in the fork (±' + band.toFixed(1) + '°)</text>';
+  h += '<line id="st-now" y1="' + mt + '" y2="' + (mt + ih) + '" stroke="var(--ink)" stroke-width="1.5"/><circle id="st-dot" r="5" fill="var(--ink)"/>';
+  svg.innerHTML = h;
+  stripGeom = {X, Y};
+}
+let stripGeom = null;
+
+/* ---------- figure 4: every arbor cut open ---------- */
+const SIDE = ['K', 'Bz', 'C', 'T', 'F', 'E', 'PV', 'B'];
+const SIDE_N = {K: 'Winding', Bz: 'Barrel', C: 'Centre', T: 'Third', F: 'Fourth', E: 'Escape', PV: 'Pallet', B: 'Balance'};
+let sideSel = 'B';
+function partFill(n) {
+  if (/^spacer|collar/.test(n)) return 'fill:var(--stf);stroke:var(--steel)';
+  if (/hand/.test(n)) return 'fill:var(--ink);stroke:var(--ink)';
+  if (/pallet|balance|roller|hairspring/.test(n)) return 'fill:var(--bluef);stroke:var(--blue)';
+  return 'fill:var(--redf);stroke:var(--red)';
+}
+function drawSide() {
+  const svg = $('#side'), W = svg.clientWidth, H = svg.clientHeight;
+  if (!W) return;
+  const P = 34, RC = 14, z0 = -8, z1 = 67, MR = 44, x1 = SIDE.length * P + MR;
+  const s = W / x1, need = Math.round((z1 - z0) * s + 40);
+  if (Math.abs(need - H) > 2) { $('#sidebox').style.height = need + 'px'; return; }
+  const ox = 0;
+  const X = x => ox + x * s, Y = z => 8 + (z1 - z) * s, xc = i => P / 2 + i * P;
+  let h = '';
+  const rect = (xa, xb, za, zb, st, extra) => '<rect x="' + X(Math.min(xa, xb)).toFixed(1) + '" y="' + Y(Math.max(za, zb)).toFixed(1) + '" width="' + (Math.abs(xb - xa) * s).toFixed(1) + '" height="' + (Math.abs(zb - za) * s).toFixed(1) + '" style="' + st + '"' + (extra || '') + '/>';
+  h += '<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--bg)"/><line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" stroke-width="1.4"/></pattern></defs>';
+  // plate and bridges
+  h += rect(1, x1 - MR - 1, -6, 0, 'fill:var(--plate);stroke:var(--steel)');
+  const br = [[0, 1, 39, 45, 'barrel bridge'], [2, 4, 39, 45, 'train bridge'], [5, 5, 39, 45, 'escape bridge'], [6, 6, D.levels.pcock[0], D.levels.pcock[1], 'pallet cock'], [7, 7, 39, 45, 'balance cock']];
+  for (const [a, b, za, zb] of br) h += rect(xc(a) - RC - 1, xc(b) + RC + 1, za, zb, 'fill:var(--bridge);fill-opacity:.75;stroke:var(--steel)');
+  SIDE.forEach((a, i) => {
+    const sd = D.side[a], c = xc(i), sel = a === sideSel;
+    if (sel) h += rect(c - P / 2 + 0.5, c + P / 2 - 0.5, z0 + 0.5, z1 - 0.5, 'fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 3');
+    // rod
+    h += rect(c - 1.5, c + 1.5, sd.rod[0], sd.rod[1], 'fill:var(--steel);stroke:none');
+    // parts
+    for (const it of sd.items) {
+      const st = partFill(it.part);
+      if (it.kind === 'spring') {
+        for (const [za, zb] of it.prof) {
+          h += rect(c - 4.4, c - 1.5, za, zb, st) + rect(c + 1.5, c + 4.4, za, zb, st);
+          for (let rr = 4.4 + D.hairspring.pitch * 0.6; rr < RC; rr += D.hairspring.pitch) h += rect(c - rr - 0.5, c - rr + 0.5, za, zb, 'fill:var(--blue)') + rect(c + rr - 0.5, c + rr + 0.5, za, zb, 'fill:var(--blue)');
+        }
+        continue;
+      }
+      // one outline per run of slabs that touch each other and reach the rod
+      const runs = [];
+      for (const [za, zb, ri, ro] of it.prof) {
+        const re = Math.min(ro, RC), inner = Math.max(ri, 1.5);
+        if (re <= inner) continue;
+        const lr = runs[runs.length - 1], solid = ri <= 1.5;
+        if (solid && lr && lr.solid && Math.abs(lr.segs[lr.segs.length - 1][1] - za) < 0.02) lr.segs.push([za, zb, re]);
+        else runs.push({solid, inner, segs: [[za, zb, re]]});
+      }
+      for (const run of runs) for (const sg of [-1, 1]) {
+        const pts = [[c + sg * run.inner, run.segs[0][0]]];
+        for (const [za, zb, re] of run.segs) pts.push([c + sg * re, za], [c + sg * re, zb]);
+        pts.push([c + sg * run.inner, run.segs[run.segs.length - 1][1]]);
+        h += '<path d="M' + pts.map(([x, z]) => X(x).toFixed(1) + ' ' + Y(z).toFixed(1)).join(' L') + 'Z" style="' + st + ';stroke-linejoin:round"/>';
+      }
+      for (const [za, zb, ri, ro] of it.prof) {
+        if (ro > RC + 0.01 && zb - za > 0.5) {
+          for (const sg of [-1, 1]) {
+            const xe = c + sg * RC, n = Math.max(2, Math.round((zb - za) / 1.2));
+            let d = 'M' + X(xe) + ' ' + Y(za);
+            for (let k = 1; k <= n; k++) d += ' L' + X(xe + sg * (k % 2 ? 0.9 : 0)) + ' ' + Y(za + (zb - za) * k / n);
+            h += '<path d="' + d + '" fill="none" stroke="var(--bg)" stroke-width="3"/><path d="' + d + '" fill="none" stroke="var(--ink)" stroke-width="1"/>';
+          }
+        }
+      }
+    }
+    if (a === 'B') h += rect(c - D.escape.pin_r - 1.5, c - D.escape.pin_r + 1.5, D.levels.pin[0], D.levels.pin[1], 'fill:var(--steel);stroke:var(--ink)');
+    // bearings
+    for (const [za, zb] of sd.bearings) h += rect(c - 3, c - 1.5, za, zb, 'fill:url(#hatch);stroke:var(--ink)') + rect(c + 1.5, c + 3, za, zb, 'fill:url(#hatch);stroke:var(--ink)');
+    h += '<text x="' + X(c) + '" y="' + (Y(z0) + 20) + '" text-anchor="middle" font-size="14" font-weight="' + (sel ? 700 : 400) + '" style="stroke:var(--panel)">' + SIDE_N[a] + '</text>';
+    h += '<rect x="' + X(c - P / 2) + '" y="' + Y(z1) + '" width="' + P * s + '" height="' + ((z1 - z0) * s + 26) + '" fill="transparent" data-a="' + a + '" style="cursor:pointer"/>';
+  });
+  // meshes between neighbours
+  const MESH = [[0, 'crown_wheel_knob', 'ratchet_wheel', 48, D.teeth.crown + ' : ' + D.teeth.ratchet], [1, 'barrel', 'centre_wheel', 8.5, D.teeth.barrel + ' : ' + D.teeth.centre_pinion],
+    [2, 'centre_wheel', 'third_wheel', 13.2, D.teeth.centre_wheel + ' : ' + D.teeth.third_pinion], [3, 'third_wheel', 'fourth_wheel', 3, D.teeth.third_wheel + ' : ' + D.teeth.fourth_pinion],
+    [4, 'fourth_wheel', 'escape_wheel', 17.7, D.teeth.fourth_wheel + ' : ' + D.teeth.escape_pinion], [5, 'escape_wheel', 'pallet_fork', 22.3, 'tooth on stone'], [6, 'pallet_fork', 'pin', 25.1, 'pin in notch']];
+  const rAt = (a, part, z) => { if (part === 'pin') return D.escape.pin_r + 1.5; const it = D.side[a].items.find(x => x.part === part); const sg = it && it.prof.find(p => z >= p[0] && z <= p[1]); return sg ? Math.min(sg[3], RC) : 3; };
+  for (const [i, pa, pb, z, t] of MESH) {
+    const xa = xc(i) + rAt(SIDE[i], pa, z), xb = xc(i + 1) - (pb === 'pin' ? D.escape.pin_r + 1.5 : rAt(SIDE[i + 1], pb, z));
+    h += '<line x1="' + X(xa) + '" x2="' + X(xb) + '" y1="' + Y(z) + '" y2="' + Y(z) + '" stroke="var(--red)" stroke-width="2.5"/>';
+    h += '<text x="' + X((xa + xb) / 2) + '" y="' + (Y(z) - 7) + '" text-anchor="middle" font-size="13" style="stroke:var(--panel)">' + esc(t) + '</text>';
+  }
+  // level names in the right margin
+  const xm = X(SIDE.length * P + 3);
+  h += [[-3, 'Main plate'], [42, 'Bridges'], [28.4, 'Pallet cock'], [47.8, 'Hands']].map(([z, t]) => '<text x="' + xm + '" y="' + Y(z) + '" dy=".35em" font-size="13" style="stroke:var(--panel)">' + t + '</text>').join('');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = h;
+}
+function sideStack() {
+  const sd = D.side[sideSel], tl = n => /^spacer_[a-z]+_\d+$/.test(n) ? null : D.titles[n];
+  const rows = [];
+  for (const [za, zb] of sd.bearings) rows.push([za, 'Ball bearing', za, zb]);
+  for (const it of sd.items) {
+    const za = Math.min(...it.prof.map(p => p[0])), zb = Math.max(...it.prof.map(p => p[1]));
+    rows.push([za, tl(it.part) || 'Spacer, ' + (zb - za).toFixed(1) + ' mm', za, zb]);
+  }
+  if (sideSel === 'B') rows.push([D.levels.pin[0], 'Impulse pin (6 mm of rod, off-centre)', D.levels.pin[0], D.levels.pin[1]]);
+  rows.push([sd.rod[0] - 0.001, '3 mm steel rod, ' + (sd.rod[1] - sd.rod[0]).toFixed(1) + ' mm', sd.rod[0], sd.rod[1]]);
+  rows.sort((p, q) => q[0] - p[0]);
+  $('#side-stack').innerHTML = '<li><span><b>' + esc(SIDE_N[sideSel]) + ' arbor, top to bottom</b></span><span>height, mm</span></li>' +
+    rows.map(r => '<li><span>' + esc(r[1]) + '</span><span>' + r[2].toFixed(1) + ' to ' + r[3].toFixed(1) + '</span></li>').join('');
+  for (const b of document.querySelectorAll('#side-tabs button')) b.setAttribute('aria-pressed', b.dataset.a === sideSel);
+}
+
+/* ---------- tables from the checks ---------- */
+function tables() {
+  const T = (id, head, rows, nums) => { $(id).innerHTML = '<thead><tr>' + head.map((x, i) => '<th' + (nums && nums.includes(i) ? ' class="n"' : '') + '>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr>' + r.map((c, i) => '<td' + (nums && nums.includes(i) ? ' class="n"' : '') + ' data-l="' + esc(head[i]) + '">' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody>'; };
+  const f = (x, n) => x == null ? '–' : (+x).toFixed(n);
+  T('#t-var', ['Case', 'Runs', 'Lock', 'Lock as it lands', 'Drop', 'Impulse', 'Closest pass'],
+    D.escape.variants.map(v => [v.variant, v.ok ? 'yes' : 'NO', f(v.lock, 2) + '°', f(v.land, 2) + '°', f(v.drop, 2) + '°', f(v.impulse, 2) + '°', f(v.passing, 2) + ' mm']), [2, 3, 4, 5, 6]);
+  const MK = ['nominal', 'centres 0.15 closer', 'centres 0.15 apart', 'teeth 0.1 fat'];
+  T('#t-mesh', ['Mesh', 'As drawn', 'Holes closer', 'Holes apart', 'Fat teeth'],
+    D.meshes.map(m => [m.name.replace('->', '→'), ...MK.map(k => m[k] ? (m[k].bind ? 'JAMS' : m[k].play_min_mm.toFixed(2)) : '–')]), [1, 2, 3, 4]);
+  T('#t-pin', ['Case', 'Pin touches', 'Fork on banking'], D.pin_check.results.map(r => [r.variant, r.ok ? f(Math.abs(r.first), 1) + '°' : 'JAMS', r.ok ? f(Math.abs(r.reached), 1) + '°' : '–']), [1, 2]);
+  $('#t-wrong').textContent = D.pin_check.wrong_side_stopped ? 'If the fork is knocked onto the wrong banking, a horn stops the pin at ' + Math.abs(D.pin_check.wrong_side_at).toFixed(1) + '° instead of letting it slip past, so nothing breaks; push the fork back.' : '';
+  T('#t-clr', ['Part', 'Passes', 'As drawn', 'Worst'], D.clearances.map(c => [c.a.replace(/_/g, ' '), c.b.replace(/_/g, ' '), c.nominal.toFixed(2), c.worst.toFixed(2)]), [2, 3]);
+  const hsT = [...new Set(D.hairspring.rows.map(r => r.t))], hsA = [...new Set(D.hairspring.rows.map(r => r.amp))];
+  T('#t-hs', ['Spring', 'At rest', ...hsA.map(a => 'Swing ' + a + '°')], hsT.map(t => { const rs = D.hairspring.rows.filter(r => r.t === t); return [t.toFixed(2) + ' mm', rs[0].gap_rest.toFixed(2), ...hsA.map(a => rs.find(r => r.amp === a).gap_min.toFixed(2))]; }), [1, 2, 3, 4]);
+  const amps = Object.keys(D.torque.scenarios[0].by_amp);
+  T('#t-torque', ['Bearings and print', ...amps.map(a => 'Swing ' + a + '°')], D.torque.scenarios.map(s => [s.scenario.charAt(0).toUpperCase() + s.scenario.slice(1), ...amps.map(a => s.by_amp[a].T_knob.toFixed(2))]), amps.map((_, i) => i + 1));
+  T('#t-swing', ['Full swings, half a turn down to a quarter', 'Knob torque it predicts'], D.torque.swing_test.map(s => [s.swings + ' swings', s.T_knob.toFixed(2) + ' N·m']), [0, 1]);
+  // gear ratio table
+  const A = D.arbors, ty = D.teeth;
+  const per = a => fmtT(A[a].period), dir = a => A[a].dir > 0 ? 'anticlockwise' : 'clockwise';
+  T('#t-ratio', ['Arbor', 'Driven through', 'Drives with', 'Ratio', 'One turn', 'Turns', 'Carries'], [
+    ['Winding knob', 'your hand', 'crown wheel ' + ty.crown, '–', per('K'), dir('K'), 'knob'],
+    ['Barrel', 'ratchet ' + ty.ratchet + ', from the crown wheel', 'barrel teeth ' + ty.barrel, '× ' + (ty.crown / ty.ratchet), per('Bz'), dir('Bz'), 'ratchet, cap'],
+    ['Centre', 'pinion ' + ty.centre_pinion + ', from the barrel', 'wheel ' + ty.centre_wheel, '× ' + ty.barrel / ty.centre_pinion, per('C'), dir('C'), 'centre hand'],
+    ['Third', 'pinion ' + ty.third_pinion + ', from the centre wheel', 'wheel ' + ty.third_wheel, '× ' + ty.centre_wheel / ty.third_pinion, per('T'), dir('T'), '–'],
+    ['Fourth', 'pinion ' + ty.fourth_pinion + ', from the third wheel', 'wheel ' + ty.fourth_wheel, '× ' + ty.third_wheel / ty.fourth_pinion, per('F'), dir('F'), 'seconds hand'],
+    ['Escape', 'pinion ' + ty.escape_pinion + ', from the fourth wheel', ty.escape_wheel + ' teeth, on the fork', '× ' + ty.fourth_wheel / ty.escape_pinion, per('E'), dir('E'), '–'],
+    ['Balance', 'impulse pin, from the fork', '–', '–', (1 / D.kinematics.freq).toFixed(0) + ' s a swing', 'both ways', 'roller, hairspring']
+  ], [4]);
+  // audit tally and list
+  const rows = D.audit.rows, secs = [...new Set(rows.map(r => r[0]))];
+  const pass = rows.filter(r => r[2]).length;
+  $('#a-sum').textContent = pass + ' of ' + rows.length + ' pass';
+  $('#a-n').textContent = rows.length;
+  $('#tally').innerHTML = secs.map(sn => { const rs = rows.filter(r => r[0] === sn); return '<div class="row"><span>' + esc(sn.replace(/^[A-Z]\. /, '')) + ' <span class="muted">' + rs.filter(r => r[2]).length + '/' + rs.length + '</span></span><span class="sq">' + rs.map(r => '<i class="' + (r[2] ? '' : 'bad') + '" title="' + esc(r[1] + ': ' + r[3]) + '"></i>').join('') + '</span></div>'; }).join('');
+  T('#t-audit', ['Group', 'Item', 'Result', 'Detail'], rows.map(r => [r[0].replace(/^[A-Z]\. /, ''), r[1].replace(/_/g, ' '), r[2] ? 'pass' : 'FAIL', r[3]]));
+  $('#s-audit').textContent = pass + ' / ' + rows.length;
+  $('#s-deep').textContent = D.fails.length + ' / ' + D.warns.length;
+  // numbers in the station text
+  for (const e of document.querySelectorAll('[data-stress]')) e.textContent = Math.round(D.torque.stress[+e.dataset.stress].stress_MPa);
+  for (const e of document.querySelectorAll('[data-lift]')) e.textContent = D.pin_check.lift_angle.toFixed(1) + '°';
+  for (const e of document.querySelectorAll('[data-hsturns]')) e.textContent = D.hairspring.turns.toFixed(1);
+  for (const e of document.querySelectorAll('[data-freq]')) e.textContent = Object.entries(D.freq).map(([t, v]) => t + ' mm gives ' + (+v).toFixed(2) + ' swings a second').join(', ');
+  $('#t-lift').textContent = 'the lift angle, ' + D.pin_check.lift_angle.toFixed(1) + '° of the balance\'s swing';
+  $('#t-first').textContent = Math.abs(D.pin_check.results[0].first).toFixed(1) + '°';
+  // gallery
+  const IMG = n => /^spacer|collar/.test(n) ? 'group_spacers' : /^hairspring/.test(n) ? 'hairspring' : n;
+  const have = new Set(['balance_cock', 'balance_roller', 'balance_wheel', 'barrel', 'barrel_bridge', 'barrel_cap', 'centre_hand', 'centre_wheel', 'click', 'crown_wheel_knob', 'escape_bridge', 'escape_wheel', 'fourth_wheel', 'group_spacers', 'hairspring', 'main_plate', 'pallet_cock', 'pallet_fork', 'ratchet_wheel', 'seconds_hand', 'third_wheel', 'train_bridge']);
+  const sp = D.parts.filter(p => /^spacer|collar/.test(p.name));
+  const cards = D.parts.filter(p => !/^spacer|collar/.test(p.name) && !/^hairspring_(0\.85|1\.15)$/.test(p.name)).map(p => ({img: IMG(p.name), title: p.title, note: p.note, meta: [p.material, p.size, p.settings].filter(Boolean).join(' · ')}));
+  if (sp.length) cards.push({img: 'group_spacers', title: 'Spacers, collar and washer (' + sp.length + ' pieces)', note: 'Short tubes that set each wheel\'s height on its rod. Each has a narrow foot that goes against its bearing; the build book lists which goes where.', meta: [sp[0].material, sp[0].settings].join(' · ')});
+  const hs = D.parts.filter(p => /^hairspring_(0\.85|1\.15)$/.test(p.name));
+  for (const c of cards) if (/^Hairspring/.test(c.title) && hs.length) c.note += ' Also print the spares: ' + hs.map(p => p.title).join(' and ') + '.';
+  $('#gallery').innerHTML = cards.map(c => '<article class="card"><figure>' + (have.has(c.img) ? '<img src="img/' + c.img + '.webp" alt="' + esc(c.title) + '" loading="lazy">' : '<span class="muted">print first</span>') + '</figure><div><h3>' + esc(c.title) + '</h3>' + esc(c.note) + '<div class="meta">' + esc(c.meta) + '</div></div></article>').join('');
+}
+
+/* ---------- animation ---------- */
+const pState = {t: 0.0, speed: 1, play: !reduceMotion};
+const eState = {t: 0.0, speed: 0.5, play: !reduceMotion};
+function updatePlan() {
+  if (!plan) return;
+  const s = M.state(pState.t, 180), E = D.escape, A = D.arbors;
+  const dw = s.w - E.w_pose;
+  for (const [g, a] of plan.rot) g.setAttribute('transform', 'rotate(' + (A[a].dir * 15 / A[a].period * dw).toFixed(4) + ' ' + A[a].x + ' ' + A[a].y + ')');
+  for (const [k, g] of plan.local) g.setAttribute('transform', k === 'wheel' ? 'rotate(' + (-s.w).toFixed(4) + ')' : k === 'fork' ? 'rotate(' + s.a.toFixed(4) + ' ' + E.P[0] + ' ' + E.P[1] + ')' : 'rotate(' + s.th.toFixed(3) + ' ' + E.B[0] + ' ' + E.B[1] + ')');
+  const sec = Math.floor(pState.t);
+  $('#p-read').textContent = 'Elapsed ' + Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0') + ' · ' + Math.floor(2 * pState.t) + ' ticks';
+}
+const PHN = {free: 'Free swing', unlock: 'Unlocking', impulse: 'Impulse', drop: 'Drop and lock'};
+let lastPh = null;
+function updateEsc() {
+  if (!escFig) return;
+  const s = M.state(eState.t, amp), E = D.escape;
+  escFig.wheel.setAttribute('transform', 'rotate(' + (-s.w).toFixed(4) + ')');
+  escFig.fork.setAttribute('transform', 'rotate(' + s.a.toFixed(4) + ' ' + E.P[0] + ' ' + E.P[1] + ')');
+  escFig.bal.setAttribute('transform', 'rotate(' + s.th.toFixed(3) + ' ' + E.B[0] + ' ' + E.B[1] + ')');
+  const px = -(E.B[0] + E.pin_r * Math.sin(s.th * RD)), py = -(E.B[1] - E.pin_r * Math.cos(s.th * RD)), ld = document.getElementById('lead-pin'), dd = document.getElementById('dot-pin');
+  if (ld) { ld.setAttribute('x2', px); ld.setAttribute('y2', py); dd.setAttribute('cx', px); dd.setAttribute('cy', py); }
+  $('#r-bal').textContent = Math.abs(s.th).toFixed(0) + '°';
+  $('#r-fork').textContent = Math.abs(s.a).toFixed(1) + '°';
+  $('#r-wheel').textContent = Math.max(0, s.rel).toFixed(1) + '°';
+  if (s.ph !== lastPh) { for (const li of document.querySelectorAll('#phases li')) li.classList.toggle('on', li.dataset.ph === s.ph); lastPh = s.ph; }
+  if (stripGeom) { const x = stripGeom.X(s.tc), y = stripGeom.Y(s.th), n = $('#st-now'), d = $('#st-dot'); if (n) { n.setAttribute('x1', x); n.setAttribute('x2', x); d.setAttribute('cx', x); d.setAttribute('cy', y); } }
+  const sc = $('#scrub'); if (document.activeElement !== sc) sc.value = Math.round(s.tc * 1000);
+}
+let vis = {plan: true, esc: false}, last = null;
+function frame(ts) {
+  const dt = last == null ? 0 : Math.min(0.1, (ts - last) / 1000); last = ts;
+  if (pState.play && vis.plan) { pState.t += dt * pState.speed; updatePlan(); }
+  if (eState.play && vis.esc) { eState.t += dt * eState.speed; updateEsc(); }
+  requestAnimationFrame(frame);
+}
+
+/* ---------- wiring ---------- */
+function setPressed(sel, btn) { for (const b of document.querySelectorAll(sel)) b.setAttribute('aria-pressed', b === btn); }
+function init() {
+  M = buildModel();
+  buildPlan(); buildEsc(); tables();
+  $('#side-tabs').innerHTML = SIDE.map(a => '<button type="button" data-a="' + a + '">' + SIDE_N[a] + '</button>').join('');
+  sideStack();
+  const roPlan = new ResizeObserver(() => drawPlanLabels()); roPlan.observe($('#plan'));
+  const roEsc = new ResizeObserver(() => { drawEscLabels(); updateEsc(); }); roEsc.observe($('#esc'));
+  const roStrip = new ResizeObserver(() => { drawStrip(); updateEsc(); }); roStrip.observe($('#strip'));
+  const roSide = new ResizeObserver(() => drawSide()); roSide.observe($('#side'));
+  const io = new IntersectionObserver(es => { for (const e of es) vis[e.target.id === 'planbox' ? 'plan' : 'esc'] = e.isIntersecting; }, {threshold: 0});
+  io.observe($('#planbox')); io.observe($('#escbox'));
+  // amplitude note
+  const ampNote = () => { const sc = D.torque.scenarios[0].by_amp[String(amp)]; $('#e-amp').textContent = sc ? 'Needs about ' + sc.T_knob.toFixed(2) + ' N·m on the knob with washed, oiled bearings. Same 1 s per swing at every amplitude.' : ''; };
+  ampNote();
+  for (const b of document.querySelectorAll('[data-ea]')) b.addEventListener('click', () => { amp = +b.dataset.ea; setPressed('[data-ea]', b); ampNote(); drawStrip(); updateEsc(); });
+  for (const b of document.querySelectorAll('[data-ps]')) b.addEventListener('click', () => { pState.speed = +b.dataset.ps; setPressed('[data-ps]', b); });
+  for (const b of document.querySelectorAll('[data-es]')) b.addEventListener('click', () => { eState.speed = +b.dataset.es; setPressed('[data-es]', b); });
+  const playBtn = (id, st) => { const b = $(id); const show = () => { b.textContent = st.play ? 'Pause' : 'Play'; }; show(); b.addEventListener('click', () => { st.play = !st.play; show(); }); return show; };
+  playBtn('#p-play', pState);
+  const showE = playBtn('#e-play', eState);
+  $('#e-next').addEventListener('click', () => {
+    eState.play = false; showE();
+    const p0 = M.state(eState.t, amp).ph; let t = eState.t;
+    for (let i = 0; i < 4000; i++) { t += 0.00025; if (M.state(t, amp).ph !== p0) break; }
+    eState.t = t + 0.002; updateEsc();
+  });
+  $('#p-br').addEventListener('change', e => { for (const g of plan.svg.querySelectorAll('.top')) g.style.display = e.target.checked ? '' : 'none'; });
+  const scrubTo = tc => { eState.play = false; showE(); eState.t = Math.floor(eState.t) + Math.min(Math.max(tc, 0), 0.9999); updateEsc(); };
+  $('#scrub').addEventListener('input', e => scrubTo(+e.target.value / 1000));
+  const strip = $('#strip');
+  const sx = e => { const r = strip.getBoundingClientRect(), W = r.width, ml = 46, mr = 12; return (e.clientX - r.left - ml) / (W - ml - mr); };
+  strip.addEventListener('pointerdown', e => { strip.setPointerCapture(e.pointerId); scrubTo(sx(e)); });
+  strip.addEventListener('pointermove', e => { if (strip.hasPointerCapture(e.pointerId)) scrubTo(sx(e)); });
+  // key and callouts
+  const go = k => { const s = ST.find(x => x.l === k); if (s) document.getElementById('st-' + s.id).scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block: 'start'}); };
+  for (const b of document.querySelectorAll('#key button')) {
+    b.addEventListener('mouseenter', () => setFocus(b.dataset.k)); b.addEventListener('focus', () => setFocus(b.dataset.k));
+    b.addEventListener('mouseleave', () => setFocus(null)); b.addEventListener('blur', () => setFocus(null));
+    b.addEventListener('click', () => go(b.dataset.k));
+  }
+  plan.lab.addEventListener('mouseover', e => { const c = e.target.closest('.call'); setFocus(c ? c.dataset.k : null); });
+  plan.lab.addEventListener('mouseleave', () => setFocus(null));
+  plan.lab.addEventListener('click', e => { const c = e.target.closest('.call'); if (c) go(c.dataset.k); });
+  $('#side').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a) { sideSel = a.dataset.a; drawSide(); sideStack(); } });
+  $('#side-tabs').addEventListener('click', e => { const a = e.target.closest('[data-a]'); if (a) { sideSel = a.dataset.a; drawSide(); sideStack(); } });
+  updatePlan(); updateEsc();
+  requestAnimationFrame(frame);
+}
+load();
+}
+</script>

@@ -19,7 +19,7 @@ PLATES = [
  ('2', 'Bridges and cocks', 'PLA', 'struct', ['barrel_bridge', 'train_bridge', 'escape_bridge', 'balance_cock', 'pallet_cock']),
  ('3', 'Large wheels', 'PLA', 'gear', ['barrel', 'centre_wheel', 'balance_wheel', 'ratchet_wheel']),
  ('4', 'Train, escapement and winding', 'PLA', 'gear', ['third_wheel', 'fourth_wheel', 'escape_wheel', 'pallet_fork', 'balance_roller', 'crown_wheel_knob', 'seconds_hand', 'centre_hand']),
- ('5', 'Spacers, collar and washer', 'PLA', 'small', None),
+ ('5', 'Spacers, collar, washer and barrel cap', 'PLA', 'small', None),
  ('6', 'Hairspring (1.0 mm)', 'PETG', 'spring', ['hairspring_1.0']),
  ('6b', 'Spare hairsprings (optional)', 'PETG', 'spring', ['hairspring_0.85', 'hairspring_1.15']),
  ('7', 'Click', 'PETG', 'pawl', ['click']),
@@ -29,10 +29,12 @@ def hms(s):
     for v, u in re.findall(r'(\d+)([dhms])', s):
         t += int(v) * dict(d=86400, h=3600, m=60, s=1)[u]
     return t
+allp = [n for _, _, _, _, ns in PLATES for n in (ns or [])] + [f[:-4] for f in os.listdir(STL) if f.startswith('spacer_')] + ['winding_collar', 'barrel_cap']
+assert sorted(allp) == sorted(f[:-4] for f in os.listdir(STL) if f.endswith('.stl')), set(allp) ^ {f[:-4] for f in os.listdir(STL)}
 out = []
 for pid, title, mat, prof, names in PLATES:
     if names is None:
-        names = sorted(f[:-4] for f in os.listdir(STL) if f.startswith('spacer_')) + ['winding_collar']
+        names = sorted(f[:-4] for f in os.listdir(STL) if f.startswith('spacer_')) + ['winding_collar', 'barrel_cap']
     p = PROF[prof]
     args = ['prusa-slicer', '--export-gcode', '--load', INI, '--merge', '--center', '128,128',
             '--layer-height', str(p['layer']), '--perimeters', str(p['per']), '--fill-density', '%d%%' % p['fill'],
