@@ -1,0 +1,267 @@
+<title>Pendulum Wall Clock</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a learning build for two friends, practical and calm
+   IDEA a clockmaker's job sheet: white enamel, black Roman lettering, brass wheels, blued-steel hands
+   PICTURE the clock itself drawn large, then the power path as a train of brass wheels from weight to pendulum
+   COLOUR white enamel ground, near-black ink, brass leading, blued steel accent, steel grey support
+   TYPE Cormorant Garamond (dial lettering) + Inter
+   LAYOUT laptop: clock picture left, title, facts and checks right; phone: title, picture, facts */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#16181b,#eceae4);--soft:light-dark(#5b5f66,#a9adb4);--line:light-dark(#e3e1dc,#2b2f35);--panel:light-dark(#f6f4ef,#1a1d21);--brass:light-dark(#a87516,#d9a441);--brass-f:light-dark(#f3e6c9,#3a2f18);--blue:light-dark(#2347a3,#7f9ff0);--steel:light-dark(#8b9099,#7d838c);--ok:light-dark(#1d7a46,#5cc98a);--plate:#f3f2ef}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:.4em}
+h3{font-size:24px;margin:1.4em 0 .3em}
+p{margin:.5em 0}
+a{color:var(--blue)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.tint{background:var(--panel)}
+.plate{background:var(--plate);border-radius:6px;display:block;width:100%;max-width:100%;height:auto}
+.hero{display:grid;gap:clamp(16px,3vw,28px) clamp(24px,5vw,72px);grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "pic" "body"}
+.h-title{grid-area:title;align-self:end}
+.h-pic{grid-area:pic;justify-self:center;width:auto;max-width:100%;max-height:min(64svh,620px)}
+.h-body{grid-area:body}
+.lede{font-size:19px;max-width:34em;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:22px 0}
+.fact{background:var(--bg);padding:12px 14px}
+.fact b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:34px;line-height:1;color:var(--brass);white-space:nowrap}
+.fact span{font-size:14px;color:var(--soft)}
+.passed{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.passed i{font-style:normal;color:var(--ok);font-weight:600;white-space:nowrap;flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+.train{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.st{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.st:first-child{border-top:0}
+.disc{justify-self:center;border-radius:50%;background:var(--brass-f);border:2px solid var(--brass);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink)}
+.disc.w{border-radius:4px;background:var(--steel);border-color:var(--steel);color:#fff}
+.disc.p{background:none;border-style:dashed;border-color:var(--blue);color:var(--blue)}
+.st h4{margin:0;font-size:16px;font-weight:600}
+.st .sp{color:var(--brass);font-weight:600;white-space:nowrap}
+.st .x{font-size:14px;color:var(--soft)}
+.ratio{font-size:13px;color:var(--blue);font-weight:600;padding:2px 0 2px 92px}
+.note{font-size:15px;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--soft);border-bottom:1px solid var(--ink);padding:8px 10px 6px 0}
+td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.q{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps>li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--brass);color:var(--brass);font-weight:600;font-size:14px;display:grid;place-items:center}
+.steps b{font-weight:600}
+.grp{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-top:8px}
+.grp figure{margin:0}
+.grp figcaption{font-size:14px;color:var(--soft);margin-top:6px}
+.trouble td:first-child{font-weight:600;width:34%}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.checks li::before{content:"\2713";color:var(--ok);font-weight:700}
+kbd{font:600 14px Inter,sans-serif;border:1px solid var(--line);border-radius:4px;padding:0 5px;white-space:nowrap}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"pic title" "pic body";grid-template-rows:auto 1fr}.h-pic{max-height:min(88svh,840px)}.cols{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}.grp{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}.grp figure{position:sticky;top:16px}}
+@media(min-width:700px) and (max-width:899px){.grp{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:500}.trouble td:first-child{width:auto}}
+</style>
+
+<section class="band">
+ <div class="wrap hero">
+  <h1 class="h-title">Pendulum Wall Clock</h1>
+  <img class="plate h-pic" src="front.png" alt="The finished clock seen from the front: white chapter ring with Roman numerals and a small seconds dial, brass wheels behind, the escapement at the top, the pendulum bob below the dial and the weight hanging on the left" width="680" height="1100">
+  <div class="h-body">
+   <p class="lede" style="margin-top:0">A traditional weight-driven clock you print and build to learn how a movement works. Hour, minute and seconds hands, a one-second pendulum and a Graham deadbeat escapement. Every wheel is on show.</p>
+   <div class="facts">
+    <div class="fact"><b>1.000 s</b><span>pendulum, ticks twice a second</span></div>
+    <div class="fact"><b>{{RUN_H}} h</b><span>on one winding: wind once a day</span></div>
+    <div class="fact"><b>{{PLATES}} plates</b><span>{{PRINT_H}} h of printing, {{GRAMS}} g of PLA</span></div>
+    <div class="fact"><b>1.5–2 kg</b><span>drive weight, steel BBs in a printed can</span></div>
+   </div>
+   <p class="passed"><i>&#10003; {{N_CHECKS}} checks passed</i><span>gear meshes and the escapement with parts printed 0.1 mm over or under size and holes 0.2 mm off, every moving part swept for collisions, run time and loads. <a href="#checks">What was checked</a></span></p>
+   <p class="note">Files: <b>Wall-Clock-PRINT.zip</b> (one folder per print plate, plus the parts list). Source and checks in <b>wall_clock/</b> of the sandbox repo.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="how">
+ <div class="wrap cols">
+  <div>
+   <h2>How it works</h2>
+   <p>The weight pulls a line off the drum. The drum turns a chain of wheels, each one faster than the last, down to the escape wheel at the top. The anchor lets the escape wheel move half a tooth each time the pendulum swings, and gives the pendulum a tiny push each time so it keeps going. The pendulum's steady swing sets the pace for everything above it.</p>
+   <ol class="train">
+    <li class="st"><span class="disc w" style="width:34px;height:46px">kg</span><div><h4>Weight</h4><span class="sp">falls 47 mm an hour</span> <span class="x">· 1.5–2 kg</span></div></li>
+    <li class="st"><span class="disc" style="width:70px;height:70px">48</span><div><h4>Drum and great wheel</h4><span class="sp">1 turn in 3 hours</span> <span class="x">· the click lets you wind backwards</span></div></li>
+    <li class="ratio">× 3 &nbsp;48 teeth drive a 16-leaf pinion</li>
+    <li class="st"><span class="disc" style="width:74px;height:74px">64</span><div><h4>Centre wheel</h4><span class="sp">1 turn an hour</span> <span class="x">· carries the minute hand</span></div></li>
+    <li class="ratio">× 8 &nbsp;64 teeth drive an 8-leaf pinion</li>
+    <li class="st"><span class="disc" style="width:70px;height:70px">60</span><div><h4>Third wheel</h4><span class="sp">1 turn in 7½ minutes</span></div></li>
+    <li class="ratio">× 7.5 &nbsp;60 teeth drive an 8-leaf pinion</li>
+    <li class="st"><span class="disc" style="width:58px;height:58px">48</span><div><h4>Fourth wheel</h4><span class="sp">1 turn a minute</span> <span class="x">· carries the seconds hand</span></div></li>
+    <li class="ratio">× 2 &nbsp;48 teeth drive a 24-leaf pinion</li>
+    <li class="st"><span class="disc" style="width:66px;height:66px">30</span><div><h4>Escape wheel</h4><span class="sp">1 turn in 30 seconds</span> <span class="x">· 60 ticks a turn</span></div></li>
+    <li class="st"><span class="disc p" style="width:56px;height:56px">1 s</span><div><h4>Anchor and pendulum</h4><span class="sp">there and back in 1 second</span> <span class="x">· bob 247 mm below the pivot</span></div></li>
+   </ol>
+   <p class="note">The hour hand: in front of the plate, a 15-tooth pinion on the minute pipe turns a 45-tooth minute wheel, whose 12-leaf pinion turns the 48-tooth hour wheel. That is 3 × 4 = 12 to 1. The minute pipe is driven by friction, so you can turn the minute hand to set the time.</p>
+  </div>
+  <figure class="grp" style="display:block;margin:0">
+   <img class="plate" src="movement.png" alt="The movement with the dial and front plate taken away: the weight drum and great wheel at lower left, the centre, third and fourth wheels climbing up the middle, the escape wheel near the top and the anchor straddling it" width="1100" height="1100">
+   <figcaption class="note" style="margin-top:8px">The movement with the front plate and dial off. Drum (pale disc, lower left) and great wheel, centre wheel in the middle, third wheel to the right, fourth wheel above, escape wheel and anchor at the top.</figcaption>
+   <h3>Why "deadbeat"</h3>
+   <p>The anchor's two pallets have locking faces curved around its own pivot. While a tooth rests on one, the pendulum swings freely and the wheel cannot move, so the seconds hand stops dead between ticks instead of shuddering back. The push comes only from the short sloping impulse face at the end of each pallet.</p>
+  </figure>
+ </div>
+</section>
+
+<section class="band" id="buy">
+ <div class="wrap cols">
+  <div>
+   <h2>What to buy</h2>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Qty</th><th>Item</th><th>Used for</th></tr></thead>
+    <tbody>
+     <tr><td class="q" data-l="Qty">11</td><td data-l="Item">MR63ZZ ball bearings, 3 × 6 × 2.5 mm</td><td data-l="For">every arbor, front and back</td></tr>
+     <tr><td class="q" data-l="Qty">500 mm</td><td data-l="Item">3 mm steel rod (silver steel or ground rod)</td><td data-l="For">six arbors: {{RODS}}</td></tr>
+     <tr><td class="q" data-l="Qty">1 + 3</td><td data-l="Item">M5 threaded rod 300 mm, and 3 M5 nuts</td><td data-l="For">pendulum rod, hub, regulating and lock nuts</td></tr>
+     <tr><td class="q" data-l="Qty">8</td><td data-l="Item">M3 × 10 button-head screws</td><td data-l="For">pillars between the plates</td></tr>
+     <tr><td class="q" data-l="Qty">8</td><td data-l="Item">M3 × 8 button-head screws</td><td data-l="For">dial (4), minute-wheel stud (1), weight lid (3)</td></tr>
+     <tr><td class="q" data-l="Qty">4 + 4</td><td data-l="Item">M3 × 20 button-head screws and M3 nuts</td><td data-l="For">closing the pendulum bob</td></tr>
+     <tr><td class="q" data-l="Qty">1 + 1</td><td data-l="Item">M3 × 16 screw and M3 nut</td><td data-l="For">pendulum hub clamp</td></tr>
+     <tr><td class="q" data-l="Qty">1</td><td data-l="Item">light compression spring, 5–6 mm across, 8–10 mm long</td><td data-l="For">friction drive of the hands (a pen spring cut short works)</td></tr>
+     <tr><td class="q" data-l="Qty">~2 kg</td><td data-l="Item">4.5 mm steel BBs</td><td data-l="For">{{BOB_G}} g in the bob, 1.5 kg in the weight</td></tr>
+     <tr><td class="q" data-l="Qty">2 m</td><td data-l="Item">1 mm braided line, 20 kg or stronger</td><td data-l="For">drum to weight (cut {{LINE_M}} m)</td></tr>
+     <tr><td class="q" data-l="Qty">2</td><td data-l="Item">wood screws about 4 × 40 mm, wall plugs</td><td data-l="For">hanging it</td></tr>
+    </tbody>
+   </table></div>
+   <p class="note">The weight can be filled with anything heavy that fits a 50 mm can: steel nuts, washers or lead shot. You want 1.5 to 2 kg.</p>
+  </div>
+  <div>
+   <h2>Print</h2>
+   <p>Print the <b>fit test</b> first. A bearing should press into the marked pocket with your thumb and stay; the steel rod should grip in the marked hole but still push through by hand, and spin freely in the fourth hole. If a neighbouring size fits better, change it at the top of <b>src/build.py</b> and rebuild before printing the rest.</p>
+   <div class="scroll"><table>
+    <thead><tr><th>Plate</th><th>What</th><th class="n">Time</th><th class="n">g</th></tr></thead>
+    <tbody id="plates"></tbody>
+   </table></div>
+   <p class="note">PLA throughout except the click (PETG; PLA will do). No supports. Every STL is already the right way up. The dial: white or cream, with a filament change to black at 2.4 mm for the raised numerals. Hands, cap and pendulum nuts look best in black. Times are a PrusaSlicer estimate for a Bambu P1S.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="build">
+ <div class="wrap">
+  <h2>Build it</h2>
+  <div class="grp">
+   <div>
+    <h3>Prepare</h3>
+    <ol class="steps">
+     <li>Clean every print: no blobs on the <b>anchor's two pallet faces</b> or the <b>escape wheel's tooth tips</b>. Those are the surfaces that work hardest; a light rub with fine sandpaper on a flat block is enough.</li>
+     <li>Cut the steel rod into six pieces (lengths below) and round the ends with a file so they slide into the bearings.</li>
+     <li>Press the bearings in: six into the <b>inner face of the back plate</b>, five into the inner face of the front plate. The great wheel has no front bearing: its drum turns in the plain hole in the front plate.</li>
+    </ol>
+    <h3>Arbors</h3>
+    <p>Each arbor is a rod with its wheel pressed on and a spacer tube either side. Press the wheel on so the rod sticks out <b>behind</b> it by the distance shown; the spacers then fill the gap between the bearings and leave about 0.4 mm of end play.</p>
+    <div class="scroll"><table class="stack">
+     <thead><tr><th>Arbor</th><th class="n">Rod</th><th>Press on, from the back</th><th class="n">Rod behind it</th></tr></thead>
+     <tbody>
+      <tr><td data-l="Arbor">Escape</td><td class="n" data-l="Rod">{{ROD_E}} mm</td><td data-l="Press on">escape wheel, wheel side back</td><td class="n" data-l="Behind">4.5 mm</td></tr>
+      <tr><td data-l="Arbor">Fourth</td><td class="n" data-l="Rod">{{ROD_F}} mm</td><td data-l="Press on">fourth wheel, wheel side back</td><td class="n" data-l="Behind">9.3 mm</td></tr>
+      <tr><td data-l="Arbor">Third</td><td class="n" data-l="Rod">{{ROD_T}} mm</td><td data-l="Press on">third wheel, wheel side back</td><td class="n" data-l="Behind">14.1 mm</td></tr>
+      <tr><td data-l="Arbor">Centre</td><td class="n" data-l="Rod">{{ROD_C}} mm</td><td data-l="Press on">centre wheel, wheel side back</td><td class="n" data-l="Behind">18.9 mm</td></tr>
+      <tr><td data-l="Arbor">Great wheel</td><td class="n" data-l="Rod">{{ROD_G}} mm</td><td data-l="Press on">spacer, great wheel (slides, click on its pin), ratchet (hex forward), then the drum onto the hex</td><td class="n" data-l="Behind">28.5 mm to the ratchet</td></tr>
+      <tr><td data-l="Arbor">Anchor</td><td class="n" data-l="Rod">{{ROD_A}} mm</td><td data-l="Press on">anchor; the pendulum hub goes on the bit behind the back plate later</td><td class="n" data-l="Behind">32.0 mm</td></tr>
+     </tbody>
+    </table></div>
+    <ol class="steps" style="counter-reset:s 3">
+     <li>Drop the <b>click</b> onto the pin on the front of the great wheel, with its spring arm resting against the second pin. Turn the ratchet by hand: one way it should click, the other way it should drive the great wheel.</li>
+     <li>Stand the back plate on its standoffs, inner face up. Screw the four <b>pillars</b> on from behind (M3 × 10).</li>
+     <li>Put each arbor's back spacer on (narrow end towards the bearing), then stand the arbors in their bearings: great wheel, centre, third, fourth, escape, and the anchor last.</li>
+     <li>Lower the <b>front plate</b> on, guiding each rod into its bearing and the drum's tube through its hole, and screw it to the pillars. Every wheel should spin freely and move in and out a fraction of a millimetre. If one doesn't, find the rub now.</li>
+    </ol>
+   </div>
+   <figure><img class="plate" src="side.png" style="max-height:760px;width:auto;margin:0 auto" alt="Side view of the clock: wall on the right, the two plates with pillars, wheels between them, the dial and hands in front, the pendulum hanging behind the back plate and the weight hanging in front of it" width="520" height="1100"><figcaption>From the side: the wall is on the right. The pendulum swings in the gap behind the back plate; the weight hangs in front.</figcaption></figure>
+  </div>
+  <div class="grp">
+   <div>
+    <h3>Hands and dial</h3>
+    <ol class="steps" style="counter-reset:s 7">
+     <li>Press the <b>drive collar</b> onto the centre rod just in front of the front plate, leaving a gap the thickness of four sheets of paper (0.4 mm).</li>
+     <li>Slide the <b>cannon pinion</b> onto the centre rod, teeth towards the plate, against the collar. Put the <b>minute wheel</b> on its stud, then the washer and an M3 × 8 screw. Slide the <b>hour wheel</b> over the cannon pipe so it meshes with the minute wheel's small pinion.</li>
+     <li>Screw the <b>dial</b> to its four posts (M3 × 8).</li>
+     <li>Push the <b>minute hand</b> onto the D-shaped end of the cannon pipe (it fits one way) and turn it to 12. Press the <b>hour hand</b> onto the hour pipe pointing exactly at an hour, and the <b>seconds hand</b> onto the end of the fourth-wheel rod.</li>
+     <li>Slip the spring over the centre rod and press the <b>end cap</b> on until the spring is squeezed to about half its length. The spring presses the cannon pinion against the collar: that friction drives the hands and lets you set them.</li>
+    </ol>
+    <h3>Pendulum and weight</h3>
+    <ol class="steps" style="counter-reset:s 12">
+     <li>Put the four M3 nuts in the traps in the back half of the <b>bob</b>, lay the M5 rod in the channel, close the halves with four M3 × 20 screws. Pour about {{BOB_G}} g of BBs in through the two fill holes in the top edge and press the plugs in with a drop of glue.</li>
+     <li>Slide an M5 nut into the side slot of the <b>pendulum hub</b> and screw the M5 rod up through it to the top of its hole. Put the M3 × 16 clamp screw and nut in. Press an M5 nut into each knurled nut. Thread the <b>lock nut</b> on above the bob and the <b>regulating nut</b> (the one with marks) below it, so the bob centre is 247 mm below the anchor rod, and tighten the lock nut down.</li>
+     <li>Slide the hub onto the end of the anchor rod behind the back plate, with the hub against the end of the rod, and tighten the clamp gently.</li>
+     <li>Fill the <b>weight can</b> with 1.5 kg, screw the lid on (three M3 × 8 through the side). Thread the line through the hole across the drum core, knot it, and lead it down the <b>left</b> side of the drum to the lid's eye. Cut it to {{LINE_M}} m before tying.</li>
+    </ol>
+   </div>
+   <figure><img class="plate" src="back.png" style="max-height:760px;width:auto;margin:0 auto" alt="The clock seen from behind: back plate with two standoffs at the top and two pads at the bottom, the pendulum hub on the anchor arbor and the bob with its knurled nuts" width="680" height="1100"><figcaption>From behind: two top standoffs screw to the wall, two pads below rest on it. The pendulum hangs from the anchor arbor.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="start">
+ <div class="wrap cols">
+  <div>
+   <h2>Start it</h2>
+   <ol class="steps">
+    <li><b>Hang it</b> with the dial centre at least <b>1.6 m</b> above the floor (or any furniture below): fully wound, the weight's bottom is {{BOTTOM_M}} m below the dial centre and it falls 47 mm an hour. Mark two holes 80 mm apart and level, plug them, hold the clock up and drive the screws through the two top standoffs with a long screwdriver from the front.</li>
+    <li><b>Wind</b> with the key on the square at 9 o'clock, clockwise, until the top of the weight is level with the bottom of the dial. That is about 8 turns a day. The hour hand covers the square for about an hour around 9 o'clock: wind before or after.</li>
+    <li><b>Swing</b> the pendulum about 4 cm to one side and let go. It settles to about 2 cm each side.</li>
+    <li><b>Put it in beat.</b> Listen: tick and tock should be evenly spaced. If they limp, stop the pendulum, loosen the hub clamp a little, hold the anchor still and move the bob about 5 mm towards the side where it had to swing further before ticking. Tighten and try again.</li>
+    <li><b>Set the time</b> by turning the minute hand. The hour hand follows.</li>
+    <li><b>Regulate</b> after a day against your phone. Gaining? Turn the regulating nut so the bob goes down. Losing? Up. One full turn is about <b>{{PER_TURN}} s a day</b>; each of its ten marks about {{PER_MARK}} s. Loosen the lock nut first and tighten it after. Expect the first day to be out by a minute or two.</li>
+   </ol>
+  </div>
+  <div>
+   <h2>If it stops</h2>
+   <div class="scroll"><table class="trouble stack">
+    <thead><tr><th>What you see</th><th>Try</th></tr></thead>
+    <tbody>
+     <tr><td data-l="">Runs a few minutes, then stops</td><td data-l="">Out of beat (step 4), or not quite enough weight: add 0.5 kg. Check nothing rubs: each arbor needs a little end play, and the hands must not touch each other or the dial.</td></tr>
+     <tr><td data-l="">Pendulum swings but nothing ticks</td><td data-l="">The weight isn't driving: check the click is in the ratchet teeth and the line comes off the left side of the drum.</td></tr>
+     <tr><td data-l="">Swing grows big and it knocks</td><td data-l="">Too much weight. Take some out until the bob settles at about 2 cm each side.</td></tr>
+     <tr><td data-l="">Seconds hand moves, minute hand doesn't</td><td data-l="">The friction drive slips: press the end cap on further to squeeze the spring more.</td></tr>
+     <tr><td data-l="">Hour hand isn't on the hour when the minute hand is at 12</td><td data-l="">Pull the hour hand off and press it on again pointing at the right hour.</td></tr>
+     <tr><td data-l="">Winding feels rough or jumps</td><td data-l="">Make sure the line lies in one neat layer, and the click's spring arm rests on its post.</td></tr>
+     <tr><td data-l="">Stops at the same time every day</td><td data-l="">The weight is reaching the floor or furniture: hang it higher or wind more often.</td></tr>
+     <tr><td data-l="">Gains or loses steadily</td><td data-l="">That's regulation, not a fault: turn the regulating nut (step 6).</td></tr>
+    </tbody>
+   </table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band tint" id="checks">
+ <div class="wrap cols">
+  <div>
+   <h2>What was checked</h2>
+   <p>Every part was tested in software before anything is printed (<b>src/check.py</b>, results in <b>check.json</b>). Printed parts come out a little over or under size and holes land a little off, so the tests include those errors.</p>
+   <ul class="checks" id="checklist"></ul>
+  </div>
+  <figure class="grp" style="display:block;margin:0">
+   <img class="plate" src="motion.png" alt="The front of the movement with the dial removed: the front plate, the motion works gears around the centre and the winding square of the drum at left" width="1100" height="1000">
+   <figcaption class="note" style="margin-top:8px">The front plate with the dial off: the cannon pinion, minute wheel and hour wheel that drive the hour hand, and the winding square at 9 o'clock.</figcaption>
+  </figure>
+ </div>
+</section>
+
+<script>
+{
+const PLATES = {{PLATES_JSON}};
+const CHECKS = {{CHECKS_JSON}};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm = s => { const m = Math.round(s/60), h = Math.floor(m/60); return h ? h + ' h ' + String(m%60).padStart(2,'0') : m + ' min'; };
+document.getElementById('plates').innerHTML = PLATES.map(p =>
+  '<tr><td class="q">' + esc(p.id) + '</td><td>' + esc(p.title) + (p.material !== 'PLA' ? ' (' + esc(p.material) + ')' : '') +
+  '</td><td class="n">' + esc(hm(p.seconds)) + '</td><td class="n">' + esc(Math.round(p.grams)) + '</td></tr>').join('');
+document.getElementById('checklist').innerHTML = CHECKS.map(c => '<li><span>' + esc(c) + '</span></li>').join('');
+}
+</script>

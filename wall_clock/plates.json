@@ -1,0 +1,205 @@
+[
+ {
+  "id": "0",
+  "title": "Fit test (print this first)",
+  "material": "PLA",
+  "profile": "small",
+  "parts": [
+   "fit_test"
+  ],
+  "seconds": 1202,
+  "grams": 6.5,
+  "metres": 2.17,
+  "layer": 0.12,
+  "infill": 100
+ },
+ {
+  "id": "1",
+  "title": "Back plate",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "back_plate"
+  ],
+  "seconds": 8084,
+  "grams": 59.7,
+  "metres": 20.01,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "2",
+  "title": "Front plate",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "front_plate"
+  ],
+  "seconds": 6209,
+  "grams": 47.7,
+  "metres": 15.98,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "3",
+  "title": "Dial (light colour; change to dark for the numerals)",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "dial"
+  ],
+  "seconds": 3648,
+  "grams": 38.1,
+  "metres": 12.78,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "4",
+  "title": "Wheels",
+  "material": "PLA",
+  "profile": "gear",
+  "parts": [
+   "centre_wheel",
+   "third_wheel",
+   "great_wheel",
+   "escape_wheel"
+  ],
+  "seconds": 10060,
+  "grams": 39.2,
+  "metres": 13.14,
+  "layer": 0.12,
+  "infill": 40
+ },
+ {
+  "id": "5",
+  "title": "Fourth wheel, anchor, motion works, ratchet",
+  "material": "PLA",
+  "profile": "gear",
+  "parts": [
+   "fourth_wheel",
+   "anchor",
+   "minute_wheel",
+   "hour_wheel",
+   "cannon_pinion",
+   "ratchet"
+  ],
+  "seconds": 6679,
+  "grams": 27.0,
+  "metres": 9.05,
+  "layer": 0.12,
+  "infill": 40
+ },
+ {
+  "id": "6",
+  "title": "Drum, pillars and spacers",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "drum",
+   "pillar",
+   "pillar",
+   "pillar",
+   "pillar",
+   "spacer_anchor_back",
+   "spacer_anchor_front",
+   "spacer_centre_back",
+   "spacer_centre_front",
+   "spacer_escape_back",
+   "spacer_escape_front",
+   "spacer_fourth_back",
+   "spacer_fourth_front",
+   "spacer_great_back",
+   "spacer_third_back",
+   "spacer_third_front",
+   "drive_collar",
+   "stud_washer"
+  ],
+  "seconds": 6254,
+  "grams": 39.2,
+  "metres": 13.15,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "7",
+  "title": "Hands, cap and pendulum nuts (dark)",
+  "material": "PLA",
+  "profile": "small",
+  "parts": [
+   "minute_hand",
+   "hour_hand",
+   "seconds_hand",
+   "end_cap",
+   "regulating_nut",
+   "lock_nut"
+  ],
+  "seconds": 2051,
+  "grams": 9.5,
+  "metres": 3.18,
+  "layer": 0.12,
+  "infill": 100
+ },
+ {
+  "id": "8",
+  "title": "Pendulum bob and hub",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "bob_front",
+   "bob_back",
+   "pendulum_hub",
+   "fill_plug",
+   "fill_plug"
+  ],
+  "seconds": 5800,
+  "grams": 57.7,
+  "metres": 19.34,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "9",
+  "title": "Weight canister and lid",
+  "material": "PLA",
+  "profile": "weight",
+  "parts": [
+   "weight_can",
+   "weight_lid"
+  ],
+  "seconds": 6009,
+  "grams": 92.7,
+  "metres": 31.09,
+  "layer": 0.24,
+  "infill": 15
+ },
+ {
+  "id": "10",
+  "title": "Winding key",
+  "material": "PLA",
+  "profile": "frame",
+  "parts": [
+   "key"
+  ],
+  "seconds": 922,
+  "grams": 6.4,
+  "metres": 2.15,
+  "layer": 0.2,
+  "infill": 20
+ },
+ {
+  "id": "11",
+  "title": "Click",
+  "material": "PETG",
+  "profile": "click",
+  "parts": [
+   "click"
+  ],
+  "seconds": 289,
+  "grams": 0.7,
+  "metres": 0.23,
+  "layer": 0.12,
+  "infill": 100
+ }
+]

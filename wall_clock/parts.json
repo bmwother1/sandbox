@@ -1,0 +1,735 @@
+{
+ "parts": [
+  {
+   "name": "escape_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    76.0,
+    75.8,
+    9.6
+   ],
+   "fits_bed": true,
+   "note": "Escape wheel (30 teeth) with its pinion (24). Print wheel-side down.",
+   "group": "movement",
+   "volume_cm3": 11.9
+  },
+  {
+   "name": "anchor",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    74.8,
+    36.9,
+    4.0
+   ],
+   "fits_bed": true,
+   "note": "Anchor (pallets). The two pallet faces must be smooth: clean off any blob or seam.",
+   "group": "movement",
+   "volume_cm3": 3.0
+  },
+  {
+   "name": "fourth_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    64.3,
+    64.3,
+    9.6
+   ],
+   "fits_bed": true,
+   "note": "Fourth wheel (48) with its pinion (8). Turns once a minute and carries the seconds hand. Print wheel-side down.",
+   "group": "movement",
+   "volume_cm3": 5.0
+  },
+  {
+   "name": "third_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    78.3,
+    78.3,
+    9.6
+   ],
+   "fits_bed": true,
+   "note": "Third wheel (60) with its pinion (8). Print wheel-side down.",
+   "group": "movement",
+   "volume_cm3": 6.1
+  },
+  {
+   "name": "centre_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    83.3,
+    83.3,
+    9.6
+   ],
+   "fits_bed": true,
+   "note": "Centre wheel (64) with its pinion (16). Turns once an hour. Print wheel-side down.",
+   "group": "movement",
+   "volume_cm3": 10.1
+  },
+  {
+   "name": "great_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    76.8,
+    76.8,
+    8.4
+   ],
+   "fits_bed": true,
+   "note": "Great wheel (48). Turns freely on the steel rod (only while you wind). The click pivots on its pin. Print with the plain face down, pins up.",
+   "group": "movement",
+   "volume_cm3": 7.3
+  },
+  {
+   "name": "click",
+   "material": "PETG",
+   "qty": 1,
+   "size_mm": [
+    27.9,
+    16.3,
+    4.0
+   ],
+   "fits_bed": true,
+   "note": "Click with its own spring arm. Drops onto the pin on the great wheel; the arm rests against the second pin. PETG is best (PLA works).",
+   "group": "movement",
+   "volume_cm3": 0.5
+  },
+  {
+   "name": "ratchet",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    34.0,
+    34.0,
+    7.0
+   ],
+   "fits_bed": true,
+   "note": "Ratchet (20). Its hex locks into the back of the drum. Print teeth-side down.",
+   "group": "movement",
+   "volume_cm3": 3.2
+  },
+  {
+   "name": "drum",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    53.0,
+    53.0,
+    39.2
+   ],
+   "fits_bed": true,
+   "note": "Drum with its winding square, one piece. The line threads through the hole across the core and is knotted. Print back flange down.",
+   "group": "movement",
+   "volume_cm3": 27.9
+  },
+  {
+   "name": "drive_collar",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    8.0,
+    8.0,
+    2.0
+   ],
+   "fits_bed": true,
+   "note": "Pressed onto the centre rod just in front of the front plate. The cannon pinion is pressed against it by the spring: that friction drives the hands, and lets you set them.",
+   "group": "motion works",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "cannon_pinion",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    22.0,
+    22.1,
+    18.6
+   ],
+   "fits_bed": true,
+   "note": "Cannon pinion (15) with the pipe that carries the minute hand. Turns on the rod. Print teeth down.",
+   "group": "motion works",
+   "volume_cm3": 1.5
+  },
+  {
+   "name": "minute_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    59.7,
+    59.8,
+    8.2
+   ],
+   "fits_bed": true,
+   "note": "Minute wheel (45) with its pinion (12). Turns on the stud on the front plate. Print wheel down.",
+   "group": "motion works",
+   "volume_cm3": 7.9
+  },
+  {
+   "name": "hour_wheel",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    63.3,
+    63.3,
+    11.0
+   ],
+   "fits_bed": true,
+   "note": "Hour wheel (48) with the pipe that carries the hour hand. Turns on the cannon pipe. Print wheel down.",
+   "group": "motion works",
+   "volume_cm3": 3.9
+  },
+  {
+   "name": "stud_washer",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    10.0,
+    10.0,
+    0.8
+   ],
+   "fits_bed": true,
+   "note": "Washer under the screw that keeps the minute wheel on its stud.",
+   "group": "motion works",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "minute_hand",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    102.1,
+    60.7,
+    2.0
+   ],
+   "fits_bed": true,
+   "note": "Minute hand. Its D-shaped hole fits the end of the cannon pipe. Print flat, boss up.",
+   "group": "hands",
+   "volume_cm3": 0.5
+  },
+  {
+   "name": "hour_hand",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    72.6,
+    52.2,
+    1.4
+   ],
+   "fits_bed": true,
+   "note": "Hour hand. Press it onto the hour pipe. Print flat.",
+   "group": "hands",
+   "volume_cm3": 0.6
+  },
+  {
+   "name": "seconds_hand",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.8,
+    30.7,
+    1.2
+   ],
+   "fits_bed": true,
+   "note": "Seconds hand. Press it onto the end of the fourth-wheel rod. Print flat.",
+   "group": "hands",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "end_cap",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    7.2,
+    7.2,
+    3.6
+   ],
+   "fits_bed": true,
+   "note": "Cap pressed onto the end of the centre rod. It holds the spring that presses the minute hand and cannon pinion back.",
+   "group": "hands",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "dial",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    200.0,
+    200.0,
+    3.0
+   ],
+   "fits_bed": true,
+   "note": "Chapter ring with Roman numerals (IIII at four, as on most clocks) and the seconds ring, one piece. Print face up; for dark numerals, add a filament change at the layer where they start (2.4 mm).",
+   "group": "dial",
+   "volume_cm3": 35.6
+  },
+  {
+   "name": "back_plate",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    114.0,
+    227.0,
+    46.0
+   ],
+   "fits_bed": true,
+   "note": "Back plate with its three wall standoffs. The bearings press into the pockets in its inner face. Print inner face down (the standoffs point up).",
+   "group": "frame",
+   "volume_cm3": 83.0
+  },
+  {
+   "name": "front_plate",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    144.5,
+    231.0,
+    17.8
+   ],
+   "fits_bed": true,
+   "note": "Front plate with the dial posts and the minute-wheel stud. Bearings press into the pockets in its inner face. Print inner face down.",
+   "group": "frame",
+   "volume_cm3": 64.6
+  },
+  {
+   "name": "pillar",
+   "material": "PLA",
+   "qty": 4,
+   "size_mm": [
+    10.0,
+    10.0,
+    47.0
+   ],
+   "fits_bed": true,
+   "note": "Pillar between the plates (4 of these). M3 screw into each end.",
+   "group": "frame",
+   "volume_cm3": 3.6
+  },
+  {
+   "name": "spacer_anchor_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer 1.8 mm long on the anchor arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "spacer_anchor_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    40.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer 40.8 mm long on the anchor arbor. Its narrow end goes against the front bearing.",
+   "group": "movement",
+   "volume_cm3": 0.8
+  },
+  {
+   "name": "spacer_centre_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    16.2
+   ],
+   "fits_bed": true,
+   "note": "Spacer 16.2 mm long on the centre arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.3
+  },
+  {
+   "name": "spacer_centre_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    20.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer 20.8 mm long on the centre arbor. Its narrow end goes against the front bearing.",
+   "group": "movement",
+   "volume_cm3": 0.4
+  },
+  {
+   "name": "spacer_escape_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    1.8
+   ],
+   "fits_bed": true,
+   "note": "Spacer 1.8 mm long on the escape arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.0
+  },
+  {
+   "name": "spacer_escape_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    35.2
+   ],
+   "fits_bed": true,
+   "note": "Spacer 35.2 mm long on the escape arbor. Its narrow end goes against the front bearing.",
+   "group": "movement",
+   "volume_cm3": 0.7
+  },
+  {
+   "name": "spacer_fourth_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    6.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer 6.6 mm long on the fourth arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.1
+  },
+  {
+   "name": "spacer_fourth_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    30.4
+   ],
+   "fits_bed": true,
+   "note": "Spacer 30.4 mm long on the fourth arbor. Its narrow end goes against the front bearing.",
+   "group": "movement",
+   "volume_cm3": 0.6
+  },
+  {
+   "name": "spacer_great_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    21.0
+   ],
+   "fits_bed": true,
+   "note": "Spacer 21.0 mm long on the great arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.4
+  },
+  {
+   "name": "spacer_third_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    11.4
+   ],
+   "fits_bed": true,
+   "note": "Spacer 11.4 mm long on the third arbor. Its narrow end goes against the back bearing.",
+   "group": "movement",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "spacer_third_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    6.0,
+    6.0,
+    25.6
+   ],
+   "fits_bed": true,
+   "note": "Spacer 25.6 mm long on the third arbor. Its narrow end goes against the front bearing.",
+   "group": "movement",
+   "volume_cm3": 0.5
+  },
+  {
+   "name": "pendulum_hub",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    16.0,
+    43.0,
+    20.0
+   ],
+   "fits_bed": true,
+   "note": "Pendulum hub: clamps onto the anchor rod behind the back plate (M3 screw and nut) and holds the top of the M5 pendulum rod (M5 nut in the side slot). Loosen the clamp to put the clock in beat. Print lying on its side, front face down.",
+   "group": "pendulum",
+   "volume_cm3": 12.6
+  },
+  {
+   "name": "bob_front",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    80.0,
+    12.0
+   ],
+   "fits_bed": true,
+   "note": "Front half of the bob. Print outer face down.",
+   "group": "pendulum",
+   "volume_cm3": 24.7
+  },
+  {
+   "name": "bob_back",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    80.0,
+    80.0,
+    12.0
+   ],
+   "fits_bed": true,
+   "note": "Back half of the bob (nut traps). Print outer face down.",
+   "group": "pendulum",
+   "volume_cm3": 24.9
+  },
+  {
+   "name": "fill_plug",
+   "material": "PLA",
+   "qty": 2,
+   "size_mm": [
+    9.2,
+    9.2,
+    4.2
+   ],
+   "fits_bed": true,
+   "note": "Plug for a fill hole in the bob (2). Press in after filling; a drop of glue keeps it.",
+   "group": "pendulum",
+   "volume_cm3": 0.2
+  },
+  {
+   "name": "regulating_nut",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    24.0,
+    8.0
+   ],
+   "fits_bed": true,
+   "note": "Regulating nut under the bob (M5 nut inside). One full turn moves the bob 0.8 mm: about 131 s a day. The 10 marks are tenths of a turn.",
+   "group": "pendulum",
+   "volume_cm3": 3.1
+  },
+  {
+   "name": "lock_nut",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    24.0,
+    24.0,
+    8.0
+   ],
+   "fits_bed": true,
+   "note": "Lock nut above the bob (M5 nut inside): clamps the bob square to the wall.",
+   "group": "pendulum",
+   "volume_cm3": 3.1
+  },
+  {
+   "name": "weight_can",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    54.0,
+    54.0,
+    190.0
+   ],
+   "fits_bed": true,
+   "note": "Weight canister: fill with steel BBs (about 1.5 kg). Print standing up, open end up.",
+   "group": "weight",
+   "volume_cm3": 66.7
+  },
+  {
+   "name": "weight_lid",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    54.0,
+    54.0,
+    26.4
+   ],
+   "fits_bed": true,
+   "note": "Lid with the eye for the line; three M3 screws through the canister wall hold it. Print spigot down.",
+   "group": "weight",
+   "volume_cm3": 25.5
+  },
+  {
+   "name": "key",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    56.0,
+    16.0,
+    24.0
+   ],
+   "fits_bed": true,
+   "note": "Winding key. Turn clockwise to wind (about 9 turns a day). Print handle down.",
+   "group": "tools",
+   "volume_cm3": 8.8
+  },
+  {
+   "name": "fit_test",
+   "material": "PLA",
+   "qty": 1,
+   "size_mm": [
+    66.0,
+    17.0,
+    5.0
+   ],
+   "fits_bed": true,
+   "note": "Print first. Top row: bearing pockets 6.00, 6.10, 6.20, 6.30 mm. Bottom row: holes 2.85, 2.95, 3.05, 3.25, 2.60 mm (press, press, press, turning fit, screw pilot). The notches mark the sizes the parts use.",
+   "group": "tools",
+   "volume_cm3": 5.1
+  }
+ ],
+ "rods": {
+  "A": 80,
+  "E": 52,
+  "T": 52,
+  "F": 72,
+  "C": 85,
+  "G": 68
+ },
+ "spacers": [
+  [
+   "anchor",
+   1.8
+  ],
+  [
+   "anchor",
+   40.8
+  ],
+  [
+   "centre",
+   16.2
+  ],
+  [
+   "centre",
+   20.8
+  ],
+  [
+   "escape",
+   1.8
+  ],
+  [
+   "escape",
+   35.2
+  ],
+  [
+   "fourth",
+   6.6
+  ],
+  [
+   "fourth",
+   30.4
+  ],
+  [
+   "great",
+   21.0
+  ],
+  [
+   "third",
+   11.4
+  ],
+  [
+   "third",
+   25.6
+  ]
+ ],
+ "layout": {
+  "C": [
+   0.0,
+   0.0
+  ],
+  "G": [
+   -48.0,
+   0.0
+  ],
+  "F": [
+   0.0,
+   50.0
+  ],
+  "T": [
+   35.86,
+   27.19
+  ],
+  "E": [
+   0.0,
+   95.0
+  ],
+  "A": [
+   0.0,
+   148.74
+  ],
+  "M": [
+   18.75,
+   -32.48
+  ]
+ },
+ "pillars": [
+  [
+   -39.0,
+   72.0
+  ],
+  [
+   44.0,
+   78.0
+  ],
+  [
+   -28.0,
+   -41.0
+  ],
+  [
+   46.0,
+   -18.0
+  ]
+ ],
+ "bob_centre_below_pivot": 247.3,
+ "train": {
+  "great_to_centre": 3.0,
+  "centre_to_third": 8.0,
+  "third_to_fourth": 7.5,
+  "fourth_to_escape": 2.0,
+  "cannon_to_minute": 3.0,
+  "minute_to_hour": 4.0
+ },
+ "fit": {
+  "pockets": [
+   6.0,
+   6.1,
+   6.199999999999999,
+   6.3
+  ],
+  "holes": [
+   2.85,
+   2.95,
+   3.0500000000000003,
+   3.25,
+   2.6
+  ],
+  "pocket": 6.1,
+  "press": 2.95,
+  "slide": 3.25
+ }
+}

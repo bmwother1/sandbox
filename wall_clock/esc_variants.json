@@ -1,0 +1,278 @@
+[
+ {
+  "name": "as designed",
+  "rounding": 0,
+  "growth": 0,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   2.25,
+   2.25
+  ],
+  "unlock": [
+   -0.4,
+   0.4
+  ],
+  "drop": [
+   2.58,
+   2.59
+  ],
+  "impulse": 3.41,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "printed (0.2 mm corner rounding)",
+  "rounding": 0.2,
+  "growth": 0,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   1.53,
+   1.61
+  ],
+  "unlock": [
+   -0.72,
+   0.72
+  ],
+  "drop": [
+   2.77,
+   2.71
+  ],
+  "impulse": 3.21,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "parts 0.1 mm oversize",
+  "rounding": 0.2,
+  "growth": 0.1,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   1.85,
+   1.85
+  ],
+  "unlock": [
+   -0.72,
+   0.72
+  ],
+  "drop": [
+   2.49,
+   2.62
+  ],
+  "impulse": 3.37,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "parts 0.15 mm oversize",
+  "rounding": 0.2,
+  "growth": 0.15,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   2.01,
+   2.01
+  ],
+  "unlock": [
+   -0.72,
+   0.72
+  ],
+  "drop": [
+   2.33,
+   2.47
+  ],
+  "impulse": 3.52,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "parts 0.1 mm undersize",
+  "rounding": 0.2,
+  "growth": -0.1,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   1.13,
+   1.21
+  ],
+  "unlock": [
+   -0.8,
+   0.8
+  ],
+  "drop": [
+   3.02,
+   3.01
+  ],
+  "impulse": 2.98,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "parts 0.15 mm undersize",
+  "rounding": 0.2,
+  "growth": -0.15,
+  "shift": 0,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   0.96,
+   1.04
+  ],
+  "unlock": [
+   -0.8,
+   0.8
+  ],
+  "drop": [
+   3.12,
+   3.13
+  ],
+  "impulse": 2.87,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "arbors 0.15 mm closer",
+  "rounding": 0.2,
+  "growth": 0,
+  "shift": -0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   1.85,
+   1.93
+  ],
+  "unlock": [
+   -0.56,
+   0.56
+  ],
+  "drop": [
+   3.11,
+   2.36
+  ],
+  "impulse": 3.19,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "arbors 0.15 mm apart",
+  "rounding": 0.2,
+  "growth": 0,
+  "shift": 0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   1.21,
+   1.29
+  ],
+  "unlock": [
+   -0.88,
+   0.88
+  ],
+  "drop": [
+   2.43,
+   3.06
+  ],
+  "impulse": 3.23,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "0.1 oversize + 0.15 closer",
+  "rounding": 0.2,
+  "growth": 0.1,
+  "shift": -0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   2.17,
+   2.17
+  ],
+  "unlock": [
+   -0.56,
+   0.56
+  ],
+  "drop": [
+   2.83,
+   2.28
+  ],
+  "impulse": 3.39,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "0.1 undersize + 0.15 apart",
+  "rounding": 0.2,
+  "growth": -0.1,
+  "shift": 0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   0.8,
+   0.96
+  ],
+  "unlock": [
+   -0.88,
+   0.96
+  ],
+  "drop": [
+   2.69,
+   3.35
+  ],
+  "impulse": 2.97,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "0.15 oversize + 0.15 closer",
+  "rounding": 0.2,
+  "growth": 0.15,
+  "shift": -0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   2.33,
+   2.33
+  ],
+  "unlock": [
+   -0.56,
+   0.56
+  ],
+  "drop": [
+   2.68,
+   2.13
+  ],
+  "impulse": 3.54,
+  "recoil": 0.0,
+  "max_swing": 9
+ },
+ {
+  "name": "0.15 undersize + 0.15 apart",
+  "rounding": 0.2,
+  "growth": -0.15,
+  "shift": 0.15,
+  "runs_3_4": true,
+  "runs_4_5": true,
+  "lock": [
+   0.64,
+   0.72
+  ],
+  "unlock": [
+   -0.96,
+   0.96
+  ],
+  "drop": [
+   2.79,
+   3.46
+  ],
+  "impulse": 2.86,
+  "recoil": 0.0,
+  "max_swing": 9
+ }
+]

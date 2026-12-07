@@ -1,0 +1,1308 @@
+{
+ "kinematics": {
+  "seconds_rpm": 1.0,
+  "hour_ratio": 12.0,
+  "ticks_per_s": 2.0,
+  "great_wheel_hours_per_turn": 3.0,
+  "pendulum_period": 0.9999999999999999,
+  "bob_centre_below_pivot": 247.2757512536923
+ },
+ "regulation": {
+  "s_per_day_per_turn": 129.9,
+  "s_per_day_per_mark": 13.0,
+  "estimated_error_s_per_day": 61,
+  "bob_bb_g": 323,
+  "pendulum_g": 434
+ },
+ "gears": [
+  {
+   "pair": "great wheel 48 -> centre pinion 16",
+   "centre_distance": 48.0,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 3.61,
+     "backlash_max": 3.61,
+     "error_range": 0.0,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 1.59,
+     "backlash_max": 1.69,
+     "error_range": 0.1,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 5.53,
+     "backlash_max": 5.59,
+     "error_range": 0.04,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 2.84,
+     "backlash_max": 3.03,
+     "error_range": 0.31,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 3.85,
+     "backlash_max": 3.96,
+     "error_range": 0.11,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 0.75,
+     "backlash_max": 0.99,
+     "error_range": 0.39,
+     "pitch": 22.5
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 5.77,
+     "backlash_max": 5.91,
+     "error_range": 0.13,
+     "pitch": 22.5
+    }
+   ]
+  },
+  {
+   "pair": "centre wheel 64 -> third pinion 8",
+   "centre_distance": 45.0,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 10.83,
+     "backlash_max": 10.91,
+     "error_range": 0.09,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 5.29,
+     "backlash_max": 6.13,
+     "error_range": 0.51,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 15.47,
+     "backlash_max": 15.88,
+     "error_range": 0.28,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 7.71,
+     "backlash_max": 9.96,
+     "error_range": 1.53,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 11.78,
+     "backlash_max": 12.26,
+     "error_range": 0.71,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 1.89,
+     "backlash_max": 5.04,
+     "error_range": 2.02,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 16.41,
+     "backlash_max": 17.04,
+     "error_range": 0.76,
+     "pitch": 45.0
+    }
+   ]
+  },
+  {
+   "pair": "third wheel 60 -> fourth pinion 8",
+   "centre_distance": 42.5,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 10.83,
+     "backlash_max": 10.91,
+     "error_range": 0.09,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 5.25,
+     "backlash_max": 6.13,
+     "error_range": 0.53,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 15.47,
+     "backlash_max": 15.88,
+     "error_range": 0.28,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 7.7,
+     "backlash_max": 9.96,
+     "error_range": 1.56,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 11.78,
+     "backlash_max": 12.26,
+     "error_range": 0.71,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 1.82,
+     "backlash_max": 5.04,
+     "error_range": 2.06,
+     "pitch": 45.0
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 16.41,
+     "backlash_max": 17.07,
+     "error_range": 0.78,
+     "pitch": 45.0
+    }
+   ]
+  },
+  {
+   "pair": "fourth wheel 48 -> escape pinion 24",
+   "centre_distance": 45.0,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 2.4,
+     "backlash_max": 2.41,
+     "error_range": 0.0,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 0.79,
+     "backlash_max": 0.85,
+     "error_range": 0.04,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 3.94,
+     "backlash_max": 3.96,
+     "error_range": 0.01,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 1.89,
+     "backlash_max": 2.11,
+     "error_range": 0.16,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 2.57,
+     "backlash_max": 2.64,
+     "error_range": 0.05,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 0.24,
+     "backlash_max": 0.52,
+     "error_range": 0.19,
+     "pitch": 15.0
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 4.11,
+     "backlash_max": 4.19,
+     "error_range": 0.05,
+     "pitch": 15.0
+    }
+   ]
+  },
+  {
+   "pair": "cannon 15 -> minute wheel 45",
+   "centre_distance": 37.5,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 1.6,
+     "backlash_max": 1.6,
+     "error_range": 0.0,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 0.74,
+     "backlash_max": 0.78,
+     "error_range": 0.04,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 2.42,
+     "backlash_max": 2.42,
+     "error_range": 0.0,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 1.32,
+     "backlash_max": 1.5,
+     "error_range": 0.13,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 1.67,
+     "backlash_max": 1.69,
+     "error_range": 0.01,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 0.45,
+     "backlash_max": 0.59,
+     "error_range": 0.17,
+     "pitch": 8.0
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 2.49,
+     "backlash_max": 2.51,
+     "error_range": 0.01,
+     "pitch": 8.0
+    }
+   ]
+  },
+  {
+   "pair": "minute pinion 12 -> hour wheel 48",
+   "centre_distance": 37.5,
+   "variants": [
+    {
+     "variant": "as designed",
+     "ok": true,
+     "backlash_min": 1.5,
+     "backlash_max": 1.5,
+     "error_range": 0.0,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.1 oversize",
+     "ok": true,
+     "backlash_min": 0.67,
+     "backlash_max": 0.73,
+     "error_range": 0.04,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.1 undersize",
+     "ok": true,
+     "backlash_min": 2.27,
+     "backlash_max": 2.27,
+     "error_range": 0.0,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.2 closer",
+     "ok": true,
+     "backlash_min": 1.16,
+     "backlash_max": 1.38,
+     "error_range": 0.16,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.2 apart",
+     "ok": true,
+     "backlash_min": 1.57,
+     "backlash_max": 1.58,
+     "error_range": 0.01,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.1 over + 0.2 closer",
+     "ok": true,
+     "backlash_min": 0.33,
+     "backlash_max": 0.61,
+     "error_range": 0.2,
+     "pitch": 7.5
+    },
+    {
+     "variant": "0.1 under + 0.2 apart",
+     "ok": true,
+     "backlash_min": 2.34,
+     "backlash_max": 2.35,
+     "error_range": 0.01,
+     "pitch": 7.5
+    }
+   ]
+  }
+ ],
+ "escapement": [
+  {
+   "name": "as designed",
+   "rounding": 0,
+   "growth": 0,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    2.25,
+    2.25
+   ],
+   "unlock": [
+    -0.4,
+    0.4
+   ],
+   "drop": [
+    2.58,
+    2.59
+   ],
+   "impulse": 3.41,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "printed (0.2 mm corner rounding)",
+   "rounding": 0.2,
+   "growth": 0,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    1.53,
+    1.61
+   ],
+   "unlock": [
+    -0.72,
+    0.72
+   ],
+   "drop": [
+    2.77,
+    2.71
+   ],
+   "impulse": 3.21,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "parts 0.1 mm oversize",
+   "rounding": 0.2,
+   "growth": 0.1,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    1.85,
+    1.85
+   ],
+   "unlock": [
+    -0.72,
+    0.72
+   ],
+   "drop": [
+    2.49,
+    2.62
+   ],
+   "impulse": 3.37,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "parts 0.15 mm oversize",
+   "rounding": 0.2,
+   "growth": 0.15,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    2.01,
+    2.01
+   ],
+   "unlock": [
+    -0.72,
+    0.72
+   ],
+   "drop": [
+    2.33,
+    2.47
+   ],
+   "impulse": 3.52,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "parts 0.1 mm undersize",
+   "rounding": 0.2,
+   "growth": -0.1,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    1.13,
+    1.21
+   ],
+   "unlock": [
+    -0.8,
+    0.8
+   ],
+   "drop": [
+    3.02,
+    3.01
+   ],
+   "impulse": 2.98,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "parts 0.15 mm undersize",
+   "rounding": 0.2,
+   "growth": -0.15,
+   "shift": 0,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    0.96,
+    1.04
+   ],
+   "unlock": [
+    -0.8,
+    0.8
+   ],
+   "drop": [
+    3.12,
+    3.13
+   ],
+   "impulse": 2.87,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "arbors 0.15 mm closer",
+   "rounding": 0.2,
+   "growth": 0,
+   "shift": -0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    1.85,
+    1.93
+   ],
+   "unlock": [
+    -0.56,
+    0.56
+   ],
+   "drop": [
+    3.11,
+    2.36
+   ],
+   "impulse": 3.19,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "arbors 0.15 mm apart",
+   "rounding": 0.2,
+   "growth": 0,
+   "shift": 0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    1.21,
+    1.29
+   ],
+   "unlock": [
+    -0.88,
+    0.88
+   ],
+   "drop": [
+    2.43,
+    3.06
+   ],
+   "impulse": 3.23,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "0.1 oversize + 0.15 closer",
+   "rounding": 0.2,
+   "growth": 0.1,
+   "shift": -0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    2.17,
+    2.17
+   ],
+   "unlock": [
+    -0.56,
+    0.56
+   ],
+   "drop": [
+    2.83,
+    2.28
+   ],
+   "impulse": 3.39,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "0.1 undersize + 0.15 apart",
+   "rounding": 0.2,
+   "growth": -0.1,
+   "shift": 0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    0.8,
+    0.96
+   ],
+   "unlock": [
+    -0.88,
+    0.96
+   ],
+   "drop": [
+    2.69,
+    3.35
+   ],
+   "impulse": 2.97,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "0.15 oversize + 0.15 closer",
+   "rounding": 0.2,
+   "growth": 0.15,
+   "shift": -0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    2.33,
+    2.33
+   ],
+   "unlock": [
+    -0.56,
+    0.56
+   ],
+   "drop": [
+    2.68,
+    2.13
+   ],
+   "impulse": 3.54,
+   "recoil": 0.0,
+   "max_swing": 9
+  },
+  {
+   "name": "0.15 undersize + 0.15 apart",
+   "rounding": 0.2,
+   "growth": -0.15,
+   "shift": 0.15,
+   "runs_3_4": true,
+   "runs_4_5": true,
+   "lock": [
+    0.64,
+    0.72
+   ],
+   "unlock": [
+    -0.96,
+    0.96
+   ],
+   "drop": [
+    2.79,
+    3.46
+   ],
+   "impulse": 2.86,
+   "recoil": 0.0,
+   "max_swing": 9
+  }
+ ],
+ "click": {
+  "lift_deg": 5.8,
+  "post_gap": 2.07,
+  "preload_mm": 0.8,
+  "spring_mm": 1.41,
+  "stress_petg": 14.4,
+  "stress_pla": 25.3,
+  "self_locking_lever": 4.6
+ },
+ "collisions": [],
+ "tight": [],
+ "gaps": [
+  [
+   "swing_A",
+   "back_plate",
+   0.8
+  ],
+  [
+   "weight",
+   "dial",
+   15.14
+  ],
+  [
+   "weight",
+   "front_plate",
+   15.92
+  ],
+  [
+   "rot_G",
+   "front_plate",
+   0.28
+  ],
+  [
+   "rot_C_minute_hand",
+   "dial",
+   4.8
+  ],
+  [
+   "rot_F_hand",
+   "dial",
+   1.2
+  ]
+ ],
+ "winding_blocked": {
+  "hour_hand_minutes": 61,
+  "around_hour": 9.0,
+  "minute_hand_minutes": 4,
+  "around_minute": 45
+ },
+ "power": {
+  "line_mm_per_hour": 47.1,
+  "drum_turns": 10,
+  "run_hours": 30.0,
+  "line_cut_m": 1.76,
+  "mW": {
+   "1.0": 0.12836874831802642,
+   "1.5": 0.19255312247703965,
+   "2.0": 0.25673749663605283
+  },
+  "loads": [
+   [
+    "great wheel teeth",
+    12.3,
+    6.8
+   ],
+   [
+    "centre pinion leaves",
+    12.3,
+    4.9
+   ],
+   [
+    "centre wheel teeth",
+    3.7,
+    2.5
+   ],
+   [
+    "third pinion leaves",
+    3.7,
+    1.8
+   ],
+   [
+    "third wheel teeth",
+    0.5,
+    0.3
+   ],
+   [
+    "fourth pinion leaves",
+    0.5,
+    0.2
+   ],
+   [
+    "ratchet tooth",
+    27.9,
+    9.7
+   ]
+  ],
+  "escape_torque_mNm_2kg": 1.23,
+  "weight_bottom_below_centre_m": 0.29,
+  "run_hours_by_centre_height": {
+   "1.5": 25.201654722124655,
+   "1.6": 27.323720630016595,
+   "1.7": 29.445786537908532,
+   "1.8": 30.0
+  }
+ },
+ "print": [
+  {
+   "name": "escape_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    76.0,
+    75.8,
+    9.6
+   ]
+  },
+  {
+   "name": "anchor",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    74.8,
+    36.9,
+    4.0
+   ]
+  },
+  {
+   "name": "fourth_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    64.3,
+    64.3,
+    9.6
+   ]
+  },
+  {
+   "name": "third_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    78.3,
+    78.3,
+    9.6
+   ]
+  },
+  {
+   "name": "centre_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    83.3,
+    83.3,
+    9.6
+   ]
+  },
+  {
+   "name": "great_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    76.8,
+    76.8,
+    8.4
+   ]
+  },
+  {
+   "name": "click",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    27.9,
+    16.3,
+    4.0
+   ]
+  },
+  {
+   "name": "ratchet",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    34.0,
+    34.0,
+    7.0
+   ]
+  },
+  {
+   "name": "drum",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 199.2,
+   "fits": true,
+   "size": [
+    53.0,
+    53.0,
+    39.2
+   ]
+  },
+  {
+   "name": "drive_collar",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    8.0,
+    8.0,
+    2.0
+   ]
+  },
+  {
+   "name": "cannon_pinion",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    22.0,
+    22.1,
+    18.6
+   ]
+  },
+  {
+   "name": "minute_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    59.7,
+    59.8,
+    8.2
+   ]
+  },
+  {
+   "name": "hour_wheel",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    63.3,
+    63.3,
+    11.0
+   ]
+  },
+  {
+   "name": "stud_washer",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    10.0,
+    10.0,
+    0.8
+   ]
+  },
+  {
+   "name": "minute_hand",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    102.1,
+    60.7,
+    2.0
+   ]
+  },
+  {
+   "name": "hour_hand",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    72.6,
+    52.2,
+    1.4
+   ]
+  },
+  {
+   "name": "seconds_hand",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.8,
+    30.7,
+    1.2
+   ]
+  },
+  {
+   "name": "end_cap",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 6.8,
+   "fits": true,
+   "size": [
+    7.2,
+    7.2,
+    3.6
+   ]
+  },
+  {
+   "name": "dial",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    200.0,
+    200.0,
+    3.0
+   ]
+  },
+  {
+   "name": "back_plate",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 204.4,
+   "fits": true,
+   "size": [
+    114.0,
+    227.0,
+    46.0
+   ]
+  },
+  {
+   "name": "front_plate",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 63.0,
+   "fits": true,
+   "size": [
+    144.5,
+    231.0,
+    17.8
+   ]
+  },
+  {
+   "name": "pillar",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 5.3,
+   "fits": true,
+   "size": [
+    10.0,
+    10.0,
+    47.0
+   ]
+  },
+  {
+   "name": "spacer_anchor_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    1.8
+   ]
+  },
+  {
+   "name": "spacer_anchor_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    40.8
+   ]
+  },
+  {
+   "name": "spacer_centre_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    16.2
+   ]
+  },
+  {
+   "name": "spacer_centre_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    20.8
+   ]
+  },
+  {
+   "name": "spacer_escape_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    1.8
+   ]
+  },
+  {
+   "name": "spacer_escape_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    35.2
+   ]
+  },
+  {
+   "name": "spacer_fourth_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    6.6
+   ]
+  },
+  {
+   "name": "spacer_fourth_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    30.4
+   ]
+  },
+  {
+   "name": "spacer_great_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    21.0
+   ]
+  },
+  {
+   "name": "spacer_third_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    11.4
+   ]
+  },
+  {
+   "name": "spacer_third_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    6.0,
+    6.0,
+    25.6
+   ]
+  },
+  {
+   "name": "pendulum_hub",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 129.9,
+   "fits": true,
+   "size": [
+    16.0,
+    43.0,
+    20.0
+   ]
+  },
+  {
+   "name": "bob_front",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 92.3,
+   "fits": true,
+   "size": [
+    80.0,
+    80.0,
+    12.0
+   ]
+  },
+  {
+   "name": "bob_back",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 76.3,
+   "fits": true,
+   "size": [
+    80.0,
+    80.0,
+    12.0
+   ]
+  },
+  {
+   "name": "fill_plug",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    9.2,
+    9.2,
+    4.2
+   ]
+  },
+  {
+   "name": "regulating_nut",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    24.0,
+    24.0,
+    8.0
+   ]
+  },
+  {
+   "name": "lock_nut",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    24.0,
+    24.0,
+    8.0
+   ]
+  },
+  {
+   "name": "weight_can",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 16.0,
+   "fits": true,
+   "size": [
+    54.0,
+    54.0,
+    190.0
+   ]
+  },
+  {
+   "name": "weight_lid",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 427.5,
+   "fits": true,
+   "size": [
+    54.0,
+    54.0,
+    26.4
+   ]
+  },
+  {
+   "name": "key",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    56.0,
+    16.0,
+    24.0
+   ]
+  },
+  {
+   "name": "fit_test",
+   "bodies": 1,
+   "watertight": true,
+   "overhang_mm2": 0.0,
+   "fits": true,
+   "size": [
+    66.0,
+    17.0,
+    5.0
+   ]
+  }
+ ],
+ "hardware": {
+  "rods": {
+   "A": 80,
+   "E": 52,
+   "T": 52,
+   "F": 72,
+   "C": 85,
+   "G": 68
+  },
+  "screws": {
+   "M3x10 button head": 8,
+   "M3x8 button head": 5
+  },
+  "bearings": 11
+ },
+ "fail": []
+}
